@@ -92,10 +92,9 @@ export default function GuessRow({ comparison, guessNumber, scheme = DEFAULT_TIL
 
   return (
     <div
-      className={`row-slide-in flex items-center gap-3 p-3 rounded-xl border transition-colors overflow-x-auto sm:overflow-x-visible ${
+      className={`row-slide-in flex items-center gap-3 p-3 rounded-xl border transition-colors ${
         isCorrect ? preset.correctRow : 'border-zinc-700/40 bg-zinc-900/40'
       }`}
-      style={{ WebkitOverflowScrolling: 'touch', scrollbarWidth: 'thin', scrollbarColor: '#52525b transparent' }}
     >
       {/* Agent info — fixed width so tiles always start at the same position */}
       <div className="flex items-center gap-2 shrink-0">
@@ -113,11 +112,8 @@ export default function GuessRow({ comparison, guessNumber, scheme = DEFAULT_TIL
         </div>
       </div>
 
-      {/* Tiles — on mobile the whole row scrolls (name included); on sm+ only the tiles scroll */}
-      <div
-        className="shrink-0 sm:shrink sm:flex-1 sm:min-w-0 sm:overflow-x-auto"
-        style={{ scrollbarWidth: 'thin', scrollbarColor: '#52525b transparent' }}
-      >
+      {/* Tiles — scrolling is handled by the shared container in GuessList */}
+      <div className="flex-1">
         <div className="flex sm:justify-end gap-2 pb-1">
           <Tile label="Faction"   value={agent.faction}           result={results.faction}    scheme={scheme} delay={0} />
           <Tile label="Element"   value={agent.attribute}         result={results.attribute}  scheme={scheme} delay={70} />
