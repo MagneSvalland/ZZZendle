@@ -96,11 +96,16 @@ export default function GuessRow({ comparison, guessNumber, scheme = DEFAULT_TIL
         isCorrect ? preset.correctRow : 'border-zinc-700/40 bg-zinc-900/40'
       }`}
     >
-      {/* Agent info — fixed width so tiles always start at the same position */}
-      <div className="flex items-center gap-2 shrink-0">
+      {/* Agent info — sticky on the left while the tiles swipe underneath. On
+          mobile only the portrait shows (name is its alt text); sm+ adds the name.
+          The negative margins let the background cover the row padding; it only
+          turns opaque once the list is scrolled (data-scrolled on GuessList). */}
+      <div
+        className="sticky left-0 z-10 self-stretch flex items-center gap-2 shrink-0 -my-3 py-3 -ml-3 pl-3 pr-1 rounded-l-xl transition-colors group-data-[scrolled=true]/guesses:bg-zinc-900 group-data-[scrolled=true]/guesses:shadow-[6px_0_8px_-4px_rgba(0,0,0,0.6)]"
+      >
         <span className="text-zinc-400 text-sm w-4 shrink-0">{guessNumber}.</span>
         <AgentAvatar agent={agent} />
-        <div className="flex flex-col">
+        <div className="hidden sm:flex flex-col">
           <span
             className={`text-sm font-semibold leading-tight whitespace-nowrap ${
               isCorrect ? preset.correctName : 'text-white'
