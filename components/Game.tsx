@@ -12,7 +12,7 @@ import { loadTileScheme, saveTileScheme, TILE_SCHEMES, DEFAULT_TILE_SCHEME, type
 import SocialLinks from './SocialLinks'
 import agentsRaw from '@/data/agents.json'
 import SearchInput from './SearchInput'
-import GuessRow from './GuessRow'
+import GuessList from './GuessList'
 import AgentIcon from './AgentIcon'
 import ModeNav from './ModeNav'
 import DailyCountdown from './DailyCountdown'
@@ -279,13 +279,7 @@ export default function Game() {
 
         {/* Guess history */}
         {comparisons.length > 0 && (
-          <div className="w-full">
-            <div className="flex flex-col gap-2">
-              {[...comparisons].reverse().map((c, i) => (
-                <GuessRow key={c.agent.id} comparison={c} guessNumber={comparisons.length - i} scheme={tileScheme} />
-              ))}
-            </div>
-          </div>
+          <GuessList comparisons={comparisons} scheme={tileScheme} />
         )}
 
         {/* Legend */}

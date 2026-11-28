@@ -7,7 +7,7 @@ import { compareAgents } from '@/lib/gameLogic'
 import { loadTileScheme, saveTileScheme, TILE_SCHEMES, DEFAULT_TILE_SCHEME, type TileColorScheme } from '@/lib/tileColorScheme'
 import agentsRaw from '@/data/agents.json'
 import SearchInput from './SearchInput'
-import GuessRow from './GuessRow'
+import GuessList from './GuessList'
 import ModeNav from './ModeNav'
 import ZZZdleLogo from './ZZZdleLogo'
 import SocialLinks from './SocialLinks'
@@ -239,11 +239,7 @@ export default function EndlessGame() {
 
         {/* Guess history */}
         {comparisons.length > 0 && (
-          <div className="w-full flex flex-col gap-2">
-            {[...comparisons].reverse().map((c, i) => (
-              <GuessRow key={c.agent.id} comparison={c} guessNumber={comparisons.length - i} scheme={tileScheme} />
-            ))}
-          </div>
+          <GuessList comparisons={comparisons} scheme={tileScheme} />
         )}
 
         {/* Legend */}
