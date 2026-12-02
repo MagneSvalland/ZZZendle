@@ -7,6 +7,7 @@ import VisitorAnalytics from "@/components/VisitorAnalytics";
 import Footer from "@/components/Footer";
 import BackgroundManager from "@/components/BackgroundManager";
 import { DEFAULT_BG_URL } from "@/lib/backgrounds";
+import { SEASON_SCRIPT } from "@/lib/season";
 import { preload } from "react-dom";
 import sprite from "@/data/agent-icon-sprite.json";
 import { SITE_URL } from "@/lib/links";
@@ -70,7 +71,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // SEASON_SCRIPT adds data-season before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SEASON_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"

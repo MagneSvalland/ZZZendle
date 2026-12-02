@@ -106,3 +106,7 @@ body::before {
 .hint-slide-in {
   animation: hint-in 0.25s ease-out both;
 }
+
+/* Seasonal decorations: only shown when <html data-season="xmas"> (lib/season.ts). */
+.xmas-only { display: none; }
+[data-season="xmas"] .xmas-only { display: block; }

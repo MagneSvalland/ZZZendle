@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { BACKGROUNDS, DEFAULT_KEY } from '@/lib/backgrounds'
+import Snowfall from './Snowfall'
 
 const LS_KEY = 'zzzendle-background'
 // Bumped whenever a new background should be force-shown to everyone once,
@@ -83,14 +84,17 @@ export default function BackgroundManager() {
           ))}
         </div>
       )}
-      <button
-        type="button"
-        onClick={() => setOpen(o => !o)}
-        title="Change background"
-        className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-[10px] text-yellow-500/80 backdrop-blur-sm transition-colors hover:text-yellow-300"
-      >
-        🖼 background
-      </button>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen(o => !o)}
+          title="Change background"
+          className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-[10px] text-yellow-500/80 backdrop-blur-sm transition-colors hover:text-yellow-300"
+        >
+          🖼 background
+        </button>
+        <Snowfall />
+      </div>
     </div>
   )
 }
