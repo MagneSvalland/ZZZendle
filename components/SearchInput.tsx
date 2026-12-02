@@ -33,7 +33,13 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
   const q = query.trim().toLowerCase()
   const displayed = !q ? [] : agents
     .filter((agent) => !guessedIds.includes(agent.id))
-    .map((agent) => ({ agent, rank: matchRank(agent.name, q) }))
+    .map((agent) => {
+      // Aliases (e.g. "Eldreda" for Sunbringer) count as a word match, so the
+      // agent's real name still sorts first when both match.
+      const aliasHit = agent.aliases?.some(alias => matchRank(alias, q) >= 0)
+      const rank = matchRank(agent.name, q)
+      return { agent, rank: rank >= 0 ? rank : aliasHit ? 1 : -1 }
+    })
     .filter((m) => m.rank >= 0)
     .sort((a, b) => a.rank - b.rank)
     .map((m) => m.agent)

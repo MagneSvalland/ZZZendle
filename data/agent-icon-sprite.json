@@ -1,5 +1,5 @@
 {
-  "url": "/images/agent-icons.webp?v=63e903ee85",
+  "url": "/images/agent-icons.webp?v=e04172dd7a",
   "cols": 10,
   "rows": 7,
   "index": {
@@ -64,6 +64,8 @@
     "claret": 58,
     "roxy": 59,
     "phoenix": 60,
-    "severian": 61
+    "severian": 61,
+    "sunbringer": 62,
+    "robin": 63
   }
 }

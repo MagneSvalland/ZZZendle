@@ -15,6 +15,8 @@ export interface Agent {
   icon_image: string | null
   splash_image: string | null
   splash_focus: string | null
+  /** Other names that should find this agent in search (e.g. Sunbringer's three forms). */
+  aliases?: string[]
   alt_splash_images?: string[]
   alt_splash_names?: string[]
   /** Uncropped version of a splash/alt splash, keyed by that image's path — shown once the round is over. */

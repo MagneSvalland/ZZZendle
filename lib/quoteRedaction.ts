@@ -38,6 +38,8 @@ function getGiveawayTokens(agent: Agent): string[] {
     if (clean.length > 2) tokens.add(clean)
   }
 
+  for (const alias of agent.aliases ?? []) tokens.add(alias)
+
   if (agent.faction) {
     tokens.add(agent.faction)
     for (const alias of FACTION_ALIASES[agent.faction] ?? []) tokens.add(alias)

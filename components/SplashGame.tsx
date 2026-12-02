@@ -211,6 +211,10 @@ function SplashChallenge({
   const fullSrc = portraitSrc ? targetAgent.splash_full_images?.[portraitSrc] : undefined
   const shownSrc = isOver && fullSrc ? fullSrc : portraitSrc
 
+  // Revealed after the round: which skin (or Sunbringer form) was shown.
+  const altIdx = portraitSrc ? (targetAgent.alt_splash_images ?? []).indexOf(portraitSrc) : -1
+  const variantName = altIdx >= 0 ? targetAgent.alt_splash_names?.[altIdx] : undefined
+
   const bgSize = isOver
     ? 'contain'
     : `${SPLASH_ZOOM_LEVELS[Math.min(wrongGuesses, SPLASH_ZOOM_LEVELS.length - 1)]}%`
@@ -271,6 +275,11 @@ function SplashChallenge({
         />
       </div>
 
+      {isOver && variantName && (
+        <div className="text-xs text-zinc-400">
+          {targetAgent.name} - {variantName}
+        </div>
+      )}
     </div>
   )
 }

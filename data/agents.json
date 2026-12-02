@@ -1726,5 +1726,82 @@
       "💡"
     ],
     "available_from": "2026-11-11"
+  },
+  {
+    "id": "sunbringer",
+    "name": "Sunbringer",
+    "aliases": [
+      "Eldreda",
+      "Lindverne",
+      "Dracaene"
+    ],
+    "faction": "Roscaelifer",
+    "attribute": "Genesis Flare",
+    "specialty": "Armorer",
+    "rank": "S",
+    "gender": "Female",
+    "release_date": "2026-12-02",
+    "release_version": "3.4",
+    "icon_image": "/images/agents/Agent_Sunbringer_Icon.png",
+    "splash_image": "/images/agents/Agent_Sunbringer_Portrait.png",
+    "splash_focus": "center 20%",
+    "alt_splash_images": [
+      "/images/agents/Agent_Sunbringer_Eldreda_Portrait.png",
+      "/images/agents/Agent_Sunbringer_Lindverne_Portrait.png",
+      "/images/agents/Agent_Sunbringer_Dracaene_Portrait.png",
+      "/images/agents/Agent_Sunbringer_Eldreda_Moonlit_Promenade_Portrait.png",
+      "/images/agents/Agent_Sunbringer_Lindverne_Moonlit_Promenade_Portrait.png",
+      "/images/agents/Agent_Sunbringer_Dracaene_Moonlit_Promenade_Portrait.png"
+    ],
+    "alt_splash_names": [
+      "Eldreda",
+      "Lindverne",
+      "Dracaene",
+      "Eldreda - Moonlit Promenade",
+      "Lindverne - Moonlit Promenade",
+      "Dracaene - Moonlit Promenade"
+    ],
+    "quotes": [
+      "\"Sunbringer\"... That name carries the world's hope, and the promise the three of us made while standing side by side."
+    ],
+    "emojis": [
+      "🔥",
+      "☀️",
+      "🚩",
+      "⚔️",
+      "👭"
+    ],
+    "available_from": "2026-12-02"
+  },
+  {
+    "id": "robin",
+    "name": "Robin",
+    "faction": "Unknown Realm",
+    "attribute": "Ether",
+    "specialty": "Defense",
+    "rank": "S",
+    "gender": "Female",
+    "release_date": "2026-12-02",
+    "release_version": "3.4",
+    "icon_image": "/images/agents/Agent_Robin_Icon.png",
+    "splash_image": "/images/agents/Agent_Robin_Portrait.png",
+    "splash_focus": "center 20%",
+    "alt_splash_images": [
+      "/images/agents/Agent_Robin_Cosmic_Beat_Portrait.png"
+    ],
+    "alt_splash_names": [
+      "Cosmic Beat"
+    ],
+    "quotes": [
+      "Don't be afraid of the stage — try to feel it instead. Start by counting your breaths. One, two, three... Feeling any better?"
+    ],
+    "emojis": [
+      "🎤",
+      "🎵",
+      "🐦",
+      "⭐",
+      "🛡️"
+    ],
+    "available_from": "2026-12-02"
   }
 ]
