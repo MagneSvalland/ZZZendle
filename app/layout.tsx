@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   icons: {
     icon: '/icon.png',
-    apple: '/icon.png',
+    apple: '/apple-icon.png',
   },
 };
 
