@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { GITHUB_URL } from '@/lib/links'
 
 export default function Footer() {
@@ -12,6 +13,11 @@ export default function Footer() {
           GitHub
         </a>{' '}
         · Suggest improvements!
+      </p>
+      <p className="text-[10px] text-yellow-500/70 mt-1">
+        <Link href="/privacy" prefetch={false} className="underline hover:text-yellow-300 transition-colors">
+          Privacy Policy
+        </Link>
       </p>
     </footer>
   )
