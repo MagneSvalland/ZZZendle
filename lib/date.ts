@@ -1,4 +1,6 @@
-export const DEBUG_DATE_KEY = 'zzzendle-debug-date'
+import { storageKey } from '@/lib/game'
+
+export const DEBUG_DATE_KEY = storageKey('debug-date')
 
 function getETDateStr(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date())

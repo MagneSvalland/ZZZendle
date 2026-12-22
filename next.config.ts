@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Separate build folder so both games can run side by side.
+  distDir: process.env.NEXT_PUBLIC_GAME === "wuwa" ? ".next-wuwa" : ".next",
   images: {
     // Agent images are already small (icons ~33 KB) and every <Image> in the
     // app points at /images/agents/. Serving them as plain static files avoids

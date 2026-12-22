@@ -1,14 +1,19 @@
+import { GAME, IS_WUWA } from '@/lib/game'
 import type { Metadata } from 'next'
 
 // Search wording is based on Google Search Console queries: people find the
 // site via "zzzdle", "zzz wordle", "zzz dle", "zenlessdle" and
 // "zenless zone zero wordle", so titles and descriptions use those terms.
 
-export const SITE_NAME = 'ZZZendle'
-export const DEFAULT_TITLE = 'ZZZendle – Zenless Zone Zero Wordle | Daily ZZZdle Guessing Game'
-export const DEFAULT_DESCRIPTION =
-  'Guess the daily Zenless Zone Zero agent in ZZZendle, a free ZZZ Wordle (ZZZdle). ' +
-  'Five modes: Classic, Quote, Emoji, Splash art and Endless. New agent every day!'
+export const SITE_NAME = GAME.siteName
+export const DEFAULT_TITLE = IS_WUWA
+  ? 'Resondle - Wuthering Waves Wordle | Daily WuWa Guessing Game'
+  : 'ZZZendle – Zenless Zone Zero Wordle | Daily ZZZdle Guessing Game'
+export const DEFAULT_DESCRIPTION = IS_WUWA
+  ? 'Guess the daily Wuthering Waves resonator in Resondle, a free WuWa Wordle. ' +
+    'Five modes: Classic, Quote, Emoji, Splash art and Endless. New resonator every day!'
+  : 'Guess the daily Zenless Zone Zero agent in ZZZendle, a free ZZZ Wordle (ZZZdle). ' +
+    'Five modes: Classic, Quote, Emoji, Splash art and Endless. New agent every day!'
 
 /**
  * Per-page metadata. Each page sets its own canonical URL and Open Graph

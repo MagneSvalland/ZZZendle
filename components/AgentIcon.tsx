@@ -2,9 +2,9 @@
 
 import Image from 'next/image'
 import type { Agent } from '@/lib/types'
-import sprite from '@/data/agent-icon-sprite.json'
+import { iconSprite as sprite } from '@/lib/gameData'
 
-const index = sprite.index as Record<string, number>
+const index = sprite.index
 
 export const AGENT_ICON_SPRITE_URL = sprite.url
 

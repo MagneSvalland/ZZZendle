@@ -1,3 +1,5 @@
+import { IS_WUWA } from './game'
+
 // Single source of truth for the selectable page backgrounds. Shared by the
 // root layout (server-rendered initial background) and BackgroundManager
 // (the picker), so the first paint already shows the default and visitors
@@ -8,7 +10,7 @@
 
 export type BackgroundOption = { key: string; label: string; url: string }
 
-export const BACKGROUNDS: BackgroundOption[] = [
+const ZZZ_BACKGROUNDS: BackgroundOption[] = [
   { key: 'sunbringer', label: 'Sunbringer', url: '/sunbringer_background.webp' },
   { key: 'severian', label: 'Severian', url: '/severian_background.webp' },
   { key: 'phoenix', label: 'Phoenix', url: '/phoenix_background.jpeg' },
@@ -19,6 +21,19 @@ export const BACKGROUNDS: BackgroundOption[] = [
   { key: 'original', label: 'Original', url: '/dhs8uis-2c9f5bda-287e-42a7-8d63-a51df778ead7.png' },
 ]
 
-export const DEFAULT_KEY = 'sunbringer'
+const wuwaBg = (key: string, label: string) => ({ key, label, url: `/images/wuwa/bg/${key}.webp` })
+
+const WUWA_BACKGROUNDS: BackgroundOption[] = [
+  wuwaBg('night-coast', 'Night coast'),
+  wuwaBg('sunken-hotel', 'Sunken hotel'),
+  wuwaBg('deep-reef', 'Deep reef'),
+  wuwaBg('stone-arch', 'Stone arch'),
+  wuwaBg('canyon-city', 'Canyon city'),
+  wuwaBg('crimson', 'Crimson'),
+]
+
+export const BACKGROUNDS = IS_WUWA ? WUWA_BACKGROUNDS : ZZZ_BACKGROUNDS
+
+export const DEFAULT_KEY = IS_WUWA ? 'night-coast' : 'sunbringer'
 
 export const DEFAULT_BG_URL = (BACKGROUNDS.find(b => b.key === DEFAULT_KEY) ?? BACKGROUNDS[0]).url

@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME, IS_WUWA } from '@/lib/game'
 import type { Agent } from '@/lib/types'
 import GenericModeGame, { type RenderChallengeProps } from './GenericModeGame'
 import { getEffectiveDate } from '@/lib/date'
@@ -47,7 +48,7 @@ function EmojiChallenge({
           i < emojisToShow ? (
             <span
               key={i}
-              className="text-5xl select-none filter drop-shadow-[0_0_6px_rgba(250,204,21,0.3)]"
+              className="text-5xl select-none filter drop-shadow-[0_0_6px_rgb(var(--glow)/0.3)]"
             >
               {emoji}
             </span>
@@ -84,7 +85,7 @@ export default function EmojiGame() {
       mode="emoji"
       renderChallenge={renderEmojiChallenge}
       getHints={getEmojiHints}
-      credit={<span className="text-[10px] text-zinc-600">Thanks to Oxymore for the emoji ideas 🙏</span>}
+      credit={IS_WUWA ? undefined : <span className="text-[10px] text-zinc-600">Thanks to Oxymore for the emoji ideas 🙏</span>}
     />
   )
 }

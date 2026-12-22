@@ -1,8 +1,9 @@
+import { GAME, IS_WUWA } from '@/lib/game'
 import { readdirSync } from 'fs'
 import path from 'path'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import agentsData from '@/data/agents.json'
+import { agents } from '@/lib/gameData'
 import type { Agent } from '@/lib/types'
 import SplashConfigurator from '@/components/SplashConfigurator'
 import DebugImageGrid from '@/components/DebugImageGrid'
@@ -11,13 +12,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const agents = agentsData as Agent[]
-
 function getImageFiles() {
   try {
-    const dir = path.join(process.cwd(), 'public', 'images', 'agents')
+    const dir = path.join(process.cwd(), 'public', 'images', IS_WUWA ? 'wuwa' : 'agents')
     return readdirSync(dir)
-      .filter(f => f.endsWith('.png') && f !== 'zzzlogo.png')
+      .filter(f => /\.(png|webp)$/.test(f) && f !== 'zzzlogo.png')
       .sort()
   } catch {
     return []
@@ -40,7 +39,7 @@ export default function DebugPage() {
         <div className="flex items-center gap-5">
           <Link href="/" className="text-yellow-400 hover:text-yellow-300 text-sm transition-colors">← Back</Link>
           <h1 className="text-lg font-bold tracking-tight">Image Debug</h1>
-          <span className="text-zinc-600 text-sm">{agents.length} agents · {allFiles.length} files</span>
+          <span className="text-zinc-600 text-sm">{agents.length} {GAME.noun}s · {allFiles.length} files</span>
         </div>
 
         {/* ── Splash configurator ── */}

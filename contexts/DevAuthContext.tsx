@@ -1,5 +1,6 @@
 'use client'
 
+import { storageKey } from '@/lib/game'
 import { createContext, useContext, useState, useEffect } from 'react'
 import { DEBUG_DATE_KEY } from '@/lib/date'
 
@@ -12,7 +13,7 @@ import { DEBUG_DATE_KEY } from '@/lib/date'
 // ask the server, which keeps regular players from triggering an
 // /api/dev-auth call (edge request + function invocation) on every page
 // load. The hint grants nothing — the server still verifies the cookie.
-const DEV_HINT_KEY = 'zzzendle-dev-hint'
+const DEV_HINT_KEY = storageKey('dev-hint')
 
 interface DevAuthCtx {
   isDevAuth: boolean
@@ -31,7 +32,7 @@ export function DevAuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Legacy client-side flag from the old hardcoded-password version
-    localStorage.removeItem('zzzendle-dev-auth')
+    localStorage.removeItem(storageKey('dev-auth'))
     if (localStorage.getItem(DEV_HINT_KEY) !== '1') return
     fetch('/api/dev-auth', { cache: 'no-store' })
       .then(r => r.json())

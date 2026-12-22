@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME } from '@/lib/game'
 import type { Agent } from '@/lib/types'
 import { getQuoteSegments } from '@/lib/quoteRedaction'
 import { getQuoteForDay } from '@/lib/getAgentOfTheDay'
@@ -33,7 +34,7 @@ function QuoteChallenge({ targetAgent, isOver, date }: { targetAgent: Agent; isO
         &rdquo;
       </blockquote>
       <p className="text-xs text-zinc-400">
-        Guess the Zenless Zone Zero agent who said this quote.
+        Guess the {GAME.gameName} {GAME.noun} who said this quote.
       </p>
     </div>
   )
@@ -41,10 +42,10 @@ function QuoteChallenge({ targetAgent, isOver, date }: { targetAgent: Agent; isO
 
 function getQuoteHints(agent: Agent): string[] {
   return [
-    `Rarity: ${agent.rank}-Rank`,
-    `Element: ${agent.attribute}`,
-    `Faction: ${agent.faction}`,
-    `Specialty: ${agent.specialty}`,
+    `Rarity: ${GAME.rankLabel(agent.rank)}`,
+    `${GAME.labels.attribute}: ${agent.attribute}`,
+    `${GAME.labels.faction}: ${agent.faction}`,
+    `${GAME.labels.specialty}: ${agent.specialty}`,
   ]
 }
 

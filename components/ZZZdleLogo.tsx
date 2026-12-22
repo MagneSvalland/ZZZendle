@@ -1,3 +1,5 @@
+import { IS_WUWA } from '@/lib/game'
+
 interface Props {
   className?: string
   zSize?: string
@@ -8,6 +10,7 @@ export default function ZZZdleLogo({
   zSize = 'text-4xl',
   dleSize = 'text-4xl',
 }: Props) {
+  if (IS_WUWA) return <ResondleLogo size={zSize} />
   // Rendered as the page's <h1> — it's the only heading at the top of each
   // game page (each page shows exactly one logo).
   return (
@@ -25,6 +28,25 @@ export default function ZZZdleLogo({
       >
         endle
       </span>
+    </h1>
+  )
+}
+
+// WuWa wordmark: the O is a resonance ring, echoing the game's Tacet Marks.
+function ResondleLogo({ size }: { size: string }) {
+  return (
+    <h1 aria-label="Resondle" className={`flex items-center leading-none select-none font-semibold uppercase ${size}`}>
+      <span aria-hidden="true" className="text-white" style={{ letterSpacing: '0.08em' }}>Res</span>
+      <svg aria-hidden="true" viewBox="0 0 64 64" className="-ml-[0.13em] -mr-[0.05em] h-[1.1em] w-[1.1em]" fill="none" strokeLinecap="round">
+        <g className="wuwa-ring stroke-yellow-400" strokeWidth="3">
+          <path d="M32 5a27 27 0 0 1 27 27" />
+          <path d="M32 59A27 27 0 0 1 5 32" />
+        </g>
+        <circle cx="32" cy="32" r="17" stroke="white" strokeWidth="6" />
+        <path d="M32 24l3 8-3 8-3-8z" fill="rgb(var(--glow-2))" />
+      </svg>
+      <span aria-hidden="true" className="text-white" style={{ letterSpacing: '0.08em' }}>n</span>
+      <span aria-hidden="true" className="text-yellow-400" style={{ letterSpacing: '0.08em' }}>dle</span>
     </h1>
   )
 }

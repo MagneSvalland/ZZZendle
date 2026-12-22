@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME, IS_WUWA } from '@/lib/game'
 import { useState, useRef, useEffect } from 'react'
 import AgentIcon from './AgentIcon'
 import type { Agent } from '@/lib/types'
@@ -99,13 +100,13 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={handleKeyDown}
-        placeholder={disabled ? 'Game over' : 'Search for an agent…'}
+        placeholder={disabled ? 'Game over' : IS_WUWA ? 'Search for a resonator…' : 'Search for an agent…'}
         className="
           w-full rounded-xl border border-zinc-700/60 bg-zinc-900/80 px-4 py-3
           text-white placeholder-zinc-600 outline-none backdrop-blur-sm
           transition-all duration-200
           focus:border-yellow-500/60 focus:ring-2 focus:ring-yellow-500/15
-          focus:shadow-[0_0_20px_rgba(250,204,21,0.10)]
+          focus:shadow-[0_0_20px_rgb(var(--glow)/0.10)]
           disabled:cursor-not-allowed disabled:opacity-40
         "
       />
@@ -147,14 +148,14 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
                 </div>
                 <span
                   className={`shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                    agent.rank === 'S'
+                    agent.rank === 'S' || agent.rank === '5'
                       ? 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/20'
-                      : agent.rank === 'I'
+                      : agent.rank === 'I' || agent.rank === '4'
                       ? 'bg-purple-500/15 text-purple-400 border border-purple-500/20'
                       : 'bg-blue-500/15 text-blue-400 border border-blue-500/20'
                   }`}
                 >
-                  {agent.rank}
+                  {IS_WUWA ? GAME.rankLabel(agent.rank) : agent.rank}
                 </span>
               </button>
             </li>

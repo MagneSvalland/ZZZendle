@@ -1,0 +1,1483 @@
+[
+  {
+    "id": "aalto",
+    "name": "Aalto",
+    "rank": "4",
+    "attribute": "Aero",
+    "specialty": "Pistols",
+    "faction": "The Black Shores",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Aalto_Icon.webp",
+    "splash_image": "/images/wuwa/Aalto_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "To live free as the mist and enjoy your life while it lasts. Sounds wonderful, doesn't it?",
+      "Credibility in the name, and customer satisfaction is the game.",
+      "Any detail along the way could become valuable intel."
+    ],
+    "emojis": [
+      "💰",
+      "🕶️",
+      "🔫",
+      "📰",
+      "🌫️"
+    ]
+  },
+  {
+    "id": "aemeath",
+    "name": "Aemeath",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Sword",
+    "faction": "Lahai-Roi",
+    "release_date": "2026-02-05",
+    "release_version": "3.1",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Aemeath_Icon.webp",
+    "splash_image": "/images/wuwa/Aemeath_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Nope. As long as it's food, me likey. Though... I don't really need to eat anymore, haha.",
+      "When you can't reason with the bad guys, let your weapons do the talking! That's why I've been working on new laser beam arrays!",
+      "Starlight over the seas. Scorch through the Void!"
+    ],
+    "emojis": [
+      "🤖",
+      "🌸",
+      "❄️",
+      "🌟",
+      "👻"
+    ]
+  },
+  {
+    "id": "augusta",
+    "name": "Augusta",
+    "rank": "5",
+    "attribute": "Electro",
+    "specialty": "Broadblade",
+    "faction": "Rinascita",
+    "release_date": "2025-08-28",
+    "release_version": "2.6",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Augusta_Icon.webp",
+    "splash_image": "/images/wuwa/Augusta_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "With the blazing sun as witness... Glory, bow before us.",
+      "Strike relentlessly. Again, and again... Each battle reforges my blade. Its true strength lies not in the steel, but in the will that commands it.",
+      "Deceit and vanity are the fragile facades I despise most. One must face their feelings in the light, be it joy, pain, ambition, or evil. That's why I admire you. You've never tried to hide the fire in your eyes. It's that honesty that made us comrades."
+    ],
+    "emojis": [
+      "⚡",
+      "👑",
+      "⚔️",
+      "🏛️",
+      "☀️"
+    ]
+  },
+  {
+    "id": "baizhi",
+    "name": "Baizhi",
+    "rank": "4",
+    "attribute": "Glacio",
+    "specialty": "Rectifier",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Baizhi_Icon.webp",
+    "splash_image": "/images/wuwa/Baizhi_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "In this world, there are only those things which are not yet known, not those which cannot be known. I seem to be one step closer to the truth I seek.",
+      "An unwavering faith will resonate with like-minded souls.",
+      "May this journey bring us closer to the truth."
+    ],
+    "emojis": [
+      "❄️",
+      "🥗",
+      "📖",
+      "💉",
+      "🔬"
+    ]
+  },
+  {
+    "id": "brant",
+    "name": "Brant",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Sword",
+    "faction": "Rinascita",
+    "release_date": "2025-03-06",
+    "release_version": "2.1",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Brant_Icon.webp",
+    "splash_image": "/images/wuwa/Brant_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "When sailing the seas, always remember to set your course first, and then... adapt to whatever comes your way!",
+      "With this, the stage is set for a grand opening. Come on, trim the sails!",
+      "For me, any food's fair game. C'mon, don't overthink it! When you're hungry enough, everything tastes amazing!"
+    ],
+    "emojis": [
+      "🔥",
+      "🎭",
+      "⚓",
+      "🎩",
+      "⛵"
+    ]
+  },
+  {
+    "id": "buling",
+    "name": "Buling",
+    "rank": "4",
+    "attribute": "Electro",
+    "specialty": "Rectifier",
+    "faction": "The Black Shores",
+    "release_date": "2025-12-11",
+    "release_version": "2.8",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Buling_Icon.webp",
+    "splash_image": "/images/wuwa/Buling_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Let me check the feng shui here… hmm… oh? Ah... Ha! I knew it!",
+      "Boss, what matter do you seek answers for today?",
+      "Seal script flows, Qi pulses through. Now I write talisman guided from above."
+    ],
+    "emojis": [
+      "⚡",
+      "🔔",
+      "📱",
+      "📜",
+      "🔮"
+    ]
+  },
+  {
+    "id": "calcharo",
+    "name": "Calcharo",
+    "rank": "5",
+    "attribute": "Electro",
+    "specialty": "Broadblade",
+    "faction": "New Federation",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Calcharo_Icon.webp",
+    "splash_image": "/images/wuwa/Calcharo_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Search, rescue, transportation, recon, group combat... Dogs are loyal and skilled in many ways. Me? I don't keep dogs. It's too dangerous... for the dogs, that is.",
+      "...Out in the wild, food preferences don't matter. I only care about what's edible.",
+      "Let's see if the gains will be worth the effort."
+    ],
+    "emojis": [
+      "⚡",
+      "🗡️",
+      "💰",
+      "👻",
+      "🐕"
+    ]
+  },
+  {
+    "id": "camellya",
+    "name": "Camellya",
+    "rank": "5",
+    "attribute": "Havoc",
+    "specialty": "Sword",
+    "faction": "The Black Shores",
+    "release_date": "2024-11-14",
+    "release_version": "1.4",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Camellya_Icon.webp",
+    "splash_image": "/images/wuwa/Camellya_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Napping in the sun on a warm afternoon is so cozy, I just need to find a quiet place. Sleeping in the warmth, nestled among branches and leaves...",
+      "Oops, watch out for my thorns. Don't get your fingers pierced. Hmm... on second thought, not much can harm you anyway.",
+      "Fruit juice. Fresh, raw, and tangy. That gentle sweetness lingers... You want some?"
+    ],
+    "emojis": [
+      "😈",
+      "🌱",
+      "🗡️",
+      "💃",
+      "🌺"
+    ]
+  },
+  {
+    "id": "cantarella",
+    "name": "Cantarella",
+    "rank": "5",
+    "attribute": "Havoc",
+    "specialty": "Rectifier",
+    "faction": "Rinascita",
+    "release_date": "2025-03-27",
+    "release_version": "2.2",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Cantarella_Icon.webp",
+    "splash_image": "/images/wuwa/Cantarella_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "The sea is a mirror. It reflects the shape of your soul in its tides.",
+      "I've spent too much time in the depths of the sea. At times, I wish for a breath of fresh air above the surface.",
+      "Apples soaked in poison for too long. They become sickeningly sweet. Even the glossy sugar shell cannot mask the scent of decay beneath."
+    ],
+    "emojis": [
+      "🌊",
+      "💜",
+      "💤",
+      "☠️",
+      "🧪"
+    ]
+  },
+  {
+    "id": "carlotta",
+    "name": "Carlotta",
+    "rank": "5",
+    "attribute": "Glacio",
+    "specialty": "Pistols",
+    "faction": "Rinascita",
+    "release_date": "2025-01-02",
+    "release_version": "2.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Carlotta_Icon.webp",
+    "splash_image": "/images/wuwa/Carlotta_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "To shine or to die? Merely two sides of the same coin.",
+      "New investments, new deals… I promise you won't be disappointed.",
+      "Fate has led you to me, and considering the terms I'm offering… You wouldn't refuse me, would you?"
+    ],
+    "emojis": [
+      "❄️",
+      "🔫",
+      "🎨",
+      "💼",
+      "💎"
+    ]
+  },
+  {
+    "id": "cartethyia",
+    "name": "Cartethyia",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Sword",
+    "faction": "Rinascita",
+    "release_date": "2025-06-12",
+    "release_version": "2.4",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Cartethyia_Icon.webp",
+    "splash_image": "/images/wuwa/Cartethyia_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "The crown of winds... has been engulfed by the sea. Tell me, are you the one who summoned this blade?",
+      "Can you feel it? The frequency of the wind... it's resonating between us.",
+      "...Whenever I transform into Fleurdelys for battle, I have to constantly remind myself - My manners, my tone... everything has to be composed and solemn... Ah! It's actually really hard, you know? Truly!"
+    ],
+    "emojis": [
+      "🌊",
+      "🙏",
+      "💨",
+      "👑",
+      "⚔️"
+    ]
+  },
+  {
+    "id": "changli",
+    "name": "Changli",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2024-07-22",
+    "release_version": "1.1",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Changli_Icon.webp",
+    "splash_image": "/images/wuwa/Changli_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Eons of time on this vast land, all encapsulated in a humble game... I am fortunate to have you as my opponent.",
+      "Plan with convention, then conquer by ingenuity.",
+      "The sword has no set form, it adapts along with its foes... Likewise, strategies must shift against different opponents."
+    ],
+    "emojis": [
+      "🔥",
+      "🗡️",
+      "🧠",
+      "🐦",
+      "♟️"
+    ]
+  },
+  {
+    "id": "chisa",
+    "name": "Chisa",
+    "rank": "5",
+    "attribute": "Havoc",
+    "specialty": "Broadblade",
+    "faction": "Lahai-Roi",
+    "release_date": "2025-11-20",
+    "release_version": "2.8",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Chisa_Icon.webp",
+    "splash_image": "/images/wuwa/Chisa_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Handcrafting, tailoring, plus... mathematics. Yes, I'd say I'm quite good at these.",
+      "The structure is more complex, but also... more distinctly identifiable.",
+      "...I don't have any grand ideals. I just know that if I see something happening, I can't pretend I didn't. If my abilities can help, even a little, then I'll keep using them."
+    ],
+    "emojis": [
+      "🎀",
+      "🧵",
+      "📐",
+      "👁️",
+      "✂️"
+    ]
+  },
+  {
+    "id": "chixia",
+    "name": "Chixia",
+    "rank": "4",
+    "attribute": "Fusion",
+    "specialty": "Pistols",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Chixia_Icon.webp",
+    "splash_image": "/images/wuwa/Chixia_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "I've always wanted to become a hero! A hero matching Speedster and Fiamma, bringing hope and courage to all!",
+      "Victor Savor! That sauce is so good, you'll munch an old shoe with it.",
+      "Everyone's safe and sound? Looks like I didn't practice for nothing, then!"
+    ],
+    "emojis": [
+      "🔥",
+      "🚓",
+      "🌶️",
+      "🔫",
+      "🦸"
+    ]
+  },
+  {
+    "id": "ciaccona",
+    "name": "Ciaccona",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Pistols",
+    "faction": "Rinascita",
+    "release_date": "2025-05-22",
+    "release_version": "2.3",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Ciaccona_Icon.webp",
+    "splash_image": "/images/wuwa/Ciaccona_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Hear that? A twinkling star just tinkled to the ground!",
+      "Off we go! May my poems light the way on your path ahead!",
+      "Isn't it amazing what miracles words and music can bring?"
+    ],
+    "emojis": [
+      "🍃",
+      "📖",
+      "✨",
+      "🎤",
+      "🎼"
+    ]
+  },
+  {
+    "id": "danjin",
+    "name": "Danjin",
+    "rank": "4",
+    "attribute": "Havoc",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Danjin_Icon.webp",
+    "splash_image": "/images/wuwa/Danjin_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "My Crimson Blades are lasting longer, and my whole body feels so light... I never knew this sword could feel so light in my hands.",
+      "Wherever I go, I swear to vanquish evil, whether it's out in the daylight or hiding in the dark.",
+      "Sometimes I get a little carried away in battles... I didn't startle you, did I?"
+    ],
+    "emojis": [
+      "🗡️",
+      "⚖️",
+      "💢",
+      "🔴",
+      "🩸"
+    ]
+  },
+  {
+    "id": "denia",
+    "name": "Denia",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Rectifier",
+    "faction": "Lahai-Roi",
+    "release_date": "2026-05-21",
+    "release_version": "3.3",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Denia_Icon.webp",
+    "splash_image": "/images/wuwa/Denia_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "A birthday cake, of course. The kind with tons of fresh fruit and way too much whipped cream. And candles on top, for sure... Why? Because I've never actually had one before.",
+      "Good sleep, good food, and... good friends together. Every single day.",
+      "I'm not much of a fighter... Can I just slack off?"
+    ],
+    "emojis": [
+      "🎓",
+      "🎂",
+      "🥤",
+      "🕵️",
+      "🕳️"
+    ]
+  },
+  {
+    "id": "encore",
+    "name": "Encore",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Rectifier",
+    "faction": "The Black Shores",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Encore_Icon.webp",
+    "splash_image": "/images/wuwa/Encore_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "One sheep, two sheep... Three... Um? Where was I?",
+      "Ooh… Watch out! The ghosts of food you didn't finish will crawl out of your tummy and give you bad dreams... Boo! Gotcha!",
+      "Cosmos and Cloudy are presents from mommy. They're my best buddies! Don't worry, they're nice Woolies, they tell me lots and lots of stories!"
+    ],
+    "emojis": [
+      "🔥",
+      "🧒",
+      "📖",
+      "🖤",
+      "🐑"
+    ]
+  },
+  {
+    "id": "galbrena",
+    "name": "Galbrena",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Pistols",
+    "faction": "The Black Shores",
+    "release_date": "2025-10-09",
+    "release_version": "2.7",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Galbrena_Icon.webp",
+    "splash_image": "/images/wuwa/Galbrena_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "Sorbet, shaved ice, gelato… they're pretty much the same. The hellfire inside me never dies down. Cold things help keep it in check. But an added bit of sweetness works even better.",
+      "Hah... what now? Trying to make a pact with the \"devil\"?",
+      "The sky offers a wide, unbroken view. From up there, I see everything - prey included. The moment they slip up, I strike, swift and silent. There's something... in watching from above. Keeps me away from crowds, too... I bring fear only when it's called for."
+    ],
+    "emojis": [
+      "🔫",
+      "🍨",
+      "👼",
+      "🔥",
+      "👿"
+    ]
+  },
+  {
+    "id": "hiyuki",
+    "name": "Hiyuki",
+    "rank": "5",
+    "attribute": "Glacio",
+    "specialty": "Sword",
+    "faction": "Lahai-Roi",
+    "release_date": "2026-04-30",
+    "release_version": "3.3",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Hiyuki_Icon.webp",
+    "splash_image": "/images/wuwa/Hiyuki_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "You hear the ring of my blade, do you not? It is the sound of my conviction to see through your wishes. Any of them.",
+      "To refine one's skill is a lifelong pursuit. Perhaps we may reach greater heights together.",
+      "With this strength, I shall safeguard more wishes."
+    ],
+    "emojis": [
+      "❄️",
+      "🗡️",
+      "🎐",
+      "🌸",
+      "⛩️"
+    ]
+  },
+  {
+    "id": "hsin",
+    "name": "Hsin",
+    "rank": "5",
+    "attribute": "Electro",
+    "specialty": "Rectifier",
+    "faction": "Huanglong",
+    "release_date": "2026-09-30",
+    "release_version": "3.7",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Hsin_Icon.webp",
+    "splash_image": "/images/wuwa/Hsin_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Oh... Shedding again.... Hm? Mischievous little thing... Off you go.",
+      "To walk among their joys, and stand guard... over the everglowing lanterns.",
+      "If I do not stir myself from time to time, I fear I shall rust."
+    ],
+    "emojis": [
+      "⚡",
+      "🏮",
+      "❤️",
+      "🌕",
+      "🦊"
+    ]
+  },
+  {
+    "id": "iuno",
+    "name": "Iuno",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Gauntlets",
+    "faction": "Rinascita",
+    "release_date": "2025-09-17",
+    "release_version": "2.6",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Iuno_Icon.webp",
+    "splash_image": "/images/wuwa/Iuno_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "I am the moon that never falls, here to rewrite the ending.",
+      "From one moon to another, through endless cycles... until it's beyond measurement.",
+      "Beyond myself. Beyond every written start and end of the story. Till we rewrite our fate."
+    ],
+    "emojis": [
+      "💨",
+      "🏛️",
+      "🔮",
+      "😤",
+      "🌙"
+    ]
+  },
+  {
+    "id": "jianxin",
+    "name": "Jianxin",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Gauntlets",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Jianxin_Icon.webp",
+    "splash_image": "/images/wuwa/Jianxin_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Release the wants, and the mind quiets. Cleanse the thoughts, and the soul clears.",
+      "Unite the strengths that are both seen and unseen, and purge oneself of all that is unclean. Only then may one know the Tao's grandness; it is the final test every true Taoist must take.",
+      "You're a seasoned fighter, I can tell. Let's have a bout sometime soon, shall we? Sparring is my passion, and I can't pass up an opportunity to fight someone like you!"
+    ],
+    "emojis": [
+      "👊",
+      "⛰️",
+      "🍑",
+      "💨",
+      "☯️"
+    ]
+  },
+  {
+    "id": "jingran",
+    "name": "Jingran",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Broadblade",
+    "faction": "Huanglong",
+    "release_date": "2026-09-10",
+    "release_version": "3.6",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Jingran_Icon.webp",
+    "splash_image": "/images/wuwa/Jingran_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "Spirits kneel at my feet. Illusory dread can't take hold of me.",
+      "The flame in the Life Lamp is fueled by my life. Don't pity me. I'd sooner burn through my years than save them.",
+      "Mm... look at that chili oil soaking through. That's the stuff! Want some? Don't look at me like that. Your problem if you can't snatch it. Tsk. If you can't handle the spice, why act like you could? Just get back in the lamp."
+    ],
+    "emojis": [
+      "🔥",
+      "👻",
+      "🌶️",
+      "💀",
+      "🏮"
+    ]
+  },
+  {
+    "id": "jinhsi",
+    "name": "Jinhsi",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Broadblade",
+    "faction": "Huanglong",
+    "release_date": "2024-06-28",
+    "release_version": "1.1",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Jinhsi_Icon.webp",
+    "splash_image": "/images/wuwa/Jinhsi_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Walking alone may lead to a faster pace, but a group can cover greater distances. Moving forward, I will stand by my companions… and I will stand by you as we face whatever the future holds, together.",
+      "Have you been to the Jinzhou Theater? It's a place of endless joy and laughter, especially when a show concludes on a happy note. I've always cherished that sight, which is why I want to ensure everyone finds their own happy ending."
+    ],
+    "emojis": [
+      "✨",
+      "👑",
+      "🏯",
+      "🕰️",
+      "🐉"
+    ]
+  },
+  {
+    "id": "jiyan",
+    "name": "Jiyan",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Broadblade",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Jiyan_Icon.webp",
+    "splash_image": "/images/wuwa/Jiyan_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Should you find yourself lost, follow the banner of the Qingloong.",
+      "I have never regretted braving the long night.",
+      "If one day, the borderlands no longer need a general, I suppose my wish will have come true."
+    ],
+    "emojis": [
+      "💨",
+      "💊",
+      "🎖️",
+      "🔱",
+      "🐲"
+    ]
+  },
+  {
+    "id": "lily",
+    "name": "Lily",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Pistols",
+    "faction": "New Federation",
+    "release_date": "2026-11-12",
+    "release_version": "3.8",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Lily_Icon.webp",
+    "splash_image": "/images/wuwa/Lily_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Past sorrows scatter with the wind. I pray this fragrance guides you forward.",
+      "In your dream, I'll be there to light the way.",
+      "May every dream from here on become a beautiful memory."
+    ],
+    "emojis": [
+      "🔫",
+      "💊",
+      "🚂",
+      "💤",
+      "💐"
+    ]
+  },
+  {
+    "id": "lingyang",
+    "name": "Lingyang",
+    "rank": "5",
+    "attribute": "Glacio",
+    "specialty": "Gauntlets",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Lingyang_Icon.webp",
+    "splash_image": "/images/wuwa/Lingyang_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Awoo - Lion up! Victory is mine at this year's Greens-plucking Tournament!",
+      "Opening greeting - Foul spirits begone, all safe and sound!",
+      "Hmm? Did I just hear something? It feels off to not hear the drums..."
+    ],
+    "emojis": [
+      "❄️",
+      "👊",
+      "🥁",
+      "🤸",
+      "🦁"
+    ]
+  },
+  {
+    "id": "lucilla",
+    "name": "Lucilla",
+    "rank": "5",
+    "attribute": "Glacio",
+    "specialty": "Rectifier",
+    "faction": "Lahai-Roi",
+    "release_date": "2026-06-13",
+    "release_version": "3.4",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Lucilla_Icon.webp",
+    "splash_image": "/images/wuwa/Lucilla_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "Life's a reel of memories. And memories? Life, recut.",
+      "I swear, the new jokes and memes around campus are evolving faster than I can keep up...",
+      "My dream now is just to see all my students' dreams come true."
+    ],
+    "emojis": [
+      "❄️",
+      "🎓",
+      "👒",
+      "📝",
+      "🎞️"
+    ]
+  },
+  {
+    "id": "lucy",
+    "name": "Lucy",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Pistols",
+    "faction": "Night City",
+    "release_date": "2026-06-08",
+    "release_version": "3.4",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Lucy_Icon.webp",
+    "splash_image": "/images/wuwa/Lucy_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "Used to dream of going to the Moon. Escape there, I thought, and I could leave everything behind. That dream came true... just not in any way I would've ever wanted.",
+      "...Askin' about my cyberware? Guess you're not sportin' a scanner. Sorry, but I ain't interested in talking about me or my specs... Rather change the subject.",
+      "Well, well... Don't think I've ever seen a score that high."
+    ],
+    "emojis": [
+      "💻",
+      "🔫",
+      "🌃",
+      "🚀",
+      "🌕"
+    ]
+  },
+  {
+    "id": "lumi",
+    "name": "Lumi",
+    "rank": "4",
+    "attribute": "Electro",
+    "specialty": "Broadblade",
+    "faction": "Huanglong",
+    "release_date": "2024-12-12",
+    "release_version": "1.4",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Lumi_Icon.webp",
+    "splash_image": "/images/wuwa/Lumi_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Is it just me, or is the light bulb on my tail brighter than before?",
+      "I jot down all the interesting sights, people, and events in my travel journal. If words don't cut it, I sketch it out. I've filled up so many journals since joining Lollo Logistics!",
+      "There's never enough time! Delivering packages, planning new routes, catching up with friends, keeping my journal... Oh I wish I could be in a million places at once!"
+    ],
+    "emojis": [
+      "⚡",
+      "🗺️",
+      "📦",
+      "💡",
+      "🐭"
+    ]
+  },
+  {
+    "id": "lupa",
+    "name": "Lupa",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Broadblade",
+    "faction": "Rinascita",
+    "release_date": "2025-07-03",
+    "release_version": "2.4",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Lupa_Icon.webp",
+    "splash_image": "/images/wuwa/Lupa_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Every winter, my tail becomes a hive of static... Very annoying when I'm grooming...",
+      "More... Get me more... One more round, Warrior! I want a rematch!",
+      "I love going to the Septimont baths after a training session. The warm water does wonders for easing weariness. You should give it a try."
+    ],
+    "emojis": [
+      "🔥",
+      "🏟️",
+      "🏆",
+      "🚩",
+      "🐺"
+    ]
+  },
+  {
+    "id": "luuk-herssen",
+    "name": "Luuk Herssen",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Gauntlets",
+    "faction": "Lahai-Roi",
+    "release_date": "2026-02-26",
+    "release_version": "3.1",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Luuk_Herssen_Icon.webp",
+    "splash_image": "/images/wuwa/Luuk_Herssen_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "I won't break. I am the bone that endures blizzards, the white-hot lamp over a surgical table. I burn, but my scalpel never falters.",
+      "May this gold become your most reliable blade.",
+      "Strength isn't only for battle. It also finds its way to those who, caught between ruin and recovery, still choose to reach out a hand."
+    ],
+    "emojis": [
+      "👊",
+      "🎓",
+      "✨",
+      "💉",
+      "👨‍⚕️"
+    ]
+  },
+  {
+    "id": "lynae",
+    "name": "Lynae",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Pistols",
+    "faction": "Lahai-Roi",
+    "release_date": "2025-12-25",
+    "release_version": "3.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Lynae_Icon.webp",
+    "splash_image": "/images/wuwa/Lynae_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Outlaw Blue, Apollo Orange, Hazard Yellow, Acid Green... Wanna guess what color is my next pick?",
+      "The spectrum I'm seeing got a whole lot clearer...!",
+      "Heh. Time to shake off the rust... Good. Still got it."
+    ],
+    "emojis": [
+      "✨",
+      "🎓",
+      "🍬",
+      "🌈",
+      "🎨"
+    ]
+  },
+  {
+    "id": "mornye",
+    "name": "Mornye",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Broadblade",
+    "faction": "Lahai-Roi",
+    "release_date": "2026-01-15",
+    "release_version": "3.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Mornye_Icon.webp",
+    "splash_image": "/images/wuwa/Mornye_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "I need not wait for a starry night, nor tilt my gaze to seek the sky. For I have placed it at my back, in my hands, and upon my eyelids.",
+      "Constructing reality mapping for accumulated theories. Rest assured, I'm quite proficient at this.",
+      "Variable parameters, empirical data, potential probabilities... I'll take all of these into consideration to improve our efficiency."
+    ],
+    "emojis": [
+      "🔥",
+      "🎓",
+      "💻",
+      "🤖",
+      "🔭"
+    ]
+  },
+  {
+    "id": "mortefi",
+    "name": "Mortefi",
+    "rank": "4",
+    "attribute": "Fusion",
+    "specialty": "Pistols",
+    "faction": "New Federation",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Mortefi_Icon.webp",
+    "splash_image": "/images/wuwa/Mortefi_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Precision, elegance, and harmony... These are the beautiful parallels between classical music and science.",
+      "I still have much experiment data to process...",
+      "Dragging me out of my lab for this... You better have a good reason."
+    ],
+    "emojis": [
+      "🔥",
+      "🔫",
+      "😒",
+      "🎻",
+      "🥼"
+    ]
+  },
+  {
+    "id": "phoebe",
+    "name": "Phoebe",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Rectifier",
+    "faction": "Rinascita",
+    "release_date": "2025-02-13",
+    "release_version": "2.1",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Phoebe_Icon.webp",
+    "splash_image": "/images/wuwa/Phoebe_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Do I have what it takes to fight the forces of darkness?",
+      "Thanks to you, my light will shine upon those in need.",
+      "I saw shadows where light could not reach. What if the path I once believed in so fervently was never the right one? Then... No, never mind. Please don't mind me..."
+    ],
+    "emojis": [
+      "✨",
+      "👒",
+      "📖",
+      "🙏",
+      "⛪"
+    ]
+  },
+  {
+    "id": "phrolova",
+    "name": "Phrolova",
+    "rank": "5",
+    "attribute": "Havoc",
+    "specialty": "Rectifier",
+    "faction": "Ostina",
+    "release_date": "2025-07-24",
+    "release_version": "2.5",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Phrolova_Icon.webp",
+    "splash_image": "/images/wuwa/Phrolova_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Come, let us finish this performance we've all been waiting for. Together.",
+      "The shadowed, sorrowful second movement conceals unease and terror. Are you not afraid? It will raise its dagger with force, tearing through the veil between life and death.",
+      "I wish to comprehend the cycle of life by experiencing it over and over again."
+    ],
+    "emojis": [
+      "🥀",
+      "💀",
+      "♾️",
+      "🎼",
+      "🎻"
+    ]
+  },
+  {
+    "id": "qingxiao",
+    "name": "Qingxiao",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2026-08-20",
+    "release_version": "3.6",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Qingxiao_Icon.webp",
+    "splash_image": "/images/wuwa/Qingxiao_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "On the qin strings do eons sing, eternal peace my blade shall bring.",
+      "Cultivation takes time. Practice daily, and progress will follow.",
+      "My Heart Lake has grown clearer... With you beside me, I no longer fear the tangled shadows of my own heart."
+    ],
+    "emojis": [
+      "💨",
+      "⛰️",
+      "🎶",
+      "🧘",
+      "🗡️"
+    ]
+  },
+  {
+    "id": "qiuyuan",
+    "name": "Qiuyuan",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2025-10-30",
+    "release_version": "2.7",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Qiuyuan_Icon.webp",
+    "splash_image": "/images/wuwa/Qiuyuan_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "A sharp sword is honed on whetstones, clashing blades, and shattered armor, then tempered in the fire of life. Even if it breaks, it must remain sharp.",
+      "Clarity within, precision without. You've learned this well.",
+      "Curious about my past? Heh... if that's what you want, I've no intention to hide. But maybe we should talk over a good pot of wine."
+    ],
+    "emojis": [
+      "💨",
+      "🍶",
+      "🗡️",
+      "🕶️",
+      "🎋"
+    ]
+  },
+  {
+    "id": "rebecca",
+    "name": "Rebecca",
+    "rank": "5",
+    "attribute": "Electro",
+    "specialty": "Pistols",
+    "faction": "Night City",
+    "release_date": "2026-06-08",
+    "release_version": "3.4",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Rebecca_Icon.webp",
+    "splash_image": "/images/wuwa/Rebecca_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "Ya like Guts? My own custom job. Talks the talk, packs a mean punch. Before I chromed up my arms, the recoil would send me flyin'. Total pain in the buns.",
+      "Pizza is peak. Cheap, easy and, most importantly, it's great party fuel. Perfect for sharin' while kickin' it with the crew.",
+      "Thanks, choom! Now that's what I call a solid tune-up!"
+    ],
+    "emojis": [
+      "⚡",
+      "🍕",
+      "😜",
+      "🌃",
+      "🔫"
+    ]
+  },
+  {
+    "id": "roccia",
+    "name": "Roccia",
+    "rank": "5",
+    "attribute": "Havoc",
+    "specialty": "Gauntlets",
+    "faction": "Rinascita",
+    "release_date": "2025-01-23",
+    "release_version": "2.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Roccia_Icon.webp",
+    "splash_image": "/images/wuwa/Roccia_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "All the world's a stage, and we are mere players.",
+      "Tornado makers, dimension-warping lamps... I've got all kinds of props if you're interested.",
+      "Every time I see the mess those drunkards leave behind... Ugh, I just want to dump all the booze into the ocean."
+    ],
+    "emojis": [
+      "👊",
+      "🍝",
+      "🧰",
+      "🎪",
+      "🤡"
+    ]
+  },
+  {
+    "id": "sanhua",
+    "name": "Sanhua",
+    "rank": "4",
+    "attribute": "Glacio",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Sanhua_Icon.webp",
+    "splash_image": "/images/wuwa/Sanhua_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Beautiful beings are beautiful... precisely because of their transiency.",
+      "Liberation comes from accepting change and transience.",
+      "I should try to smile more, you say? ...Like this? No? ...Maybe like this? Hmm... I may have overdone it. Forget about it."
+    ],
+    "emojis": [
+      "❄️",
+      "🗡️",
+      "😐",
+      "👁️",
+      "🛡️"
+    ]
+  },
+  {
+    "id": "shorekeeper",
+    "name": "Shorekeeper",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Rectifier",
+    "faction": "The Black Shores",
+    "release_date": "2024-09-29",
+    "release_version": "1.3",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Shorekeeper_Icon.webp",
+    "splash_image": "/images/wuwa/Shorekeeper_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "The stars rest in silence, awaiting their fated journey.",
+      "I'll fulfill it, be it a direct command or any other wish you have.",
+      "I believe I have received an invaluable treasure from you... Something infinitely close to what humans call a \"soul.\""
+    ],
+    "emojis": [
+      "✨",
+      "⭐",
+      "💙",
+      "🏝️",
+      "🦋"
+    ]
+  },
+  {
+    "id": "sigrika",
+    "name": "Sigrika",
+    "rank": "5",
+    "attribute": "Aero",
+    "specialty": "Gauntlets",
+    "faction": "Lahai-Roi",
+    "release_date": "2026-03-19",
+    "release_version": "3.2",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Sigrika_Icon.webp",
+    "splash_image": "/images/wuwa/Sigrika_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "When the True Name is unveiled, the rune illuminates.",
+      "From something flat to something with great depth, the meaning of the runes unfolds before my eyes. It feels infinite...",
+      "If possible, I really wish we could all stay friends for a long, long time. But... I know time has a will of its own."
+    ],
+    "emojis": [
+      "💨",
+      "🎓",
+      "🍯",
+      "🐦",
+      "📜"
+    ]
+  },
+  {
+    "id": "suisui",
+    "name": "Suisui",
+    "rank": "5",
+    "attribute": "Glacio",
+    "specialty": "Rectifier",
+    "faction": "Huanglong",
+    "release_date": "2026-07-30",
+    "release_version": "3.5",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Suisui_Icon.webp",
+    "splash_image": "/images/wuwa/Suisui_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "I want wealth that knows no border. I want goods to find their way, people to find their place. I want the warm light of every home burning, always burning, forever.",
+      "May peace and plenty bless this land for good.",
+      "Where clear streams flow, there spring awaits."
+    ],
+    "emojis": [
+      "❄️",
+      "🌸",
+      "🏠",
+      "🌾",
+      "💰"
+    ]
+  },
+  {
+    "id": "suoming",
+    "name": "Suoming",
+    "rank": "5",
+    "attribute": "Electro",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2026-10-22",
+    "release_version": "3.7",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Suoming_Icon.webp",
+    "splash_image": "/images/wuwa/Suoming_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "When the Blight Rain and Miasmic Thunder fade, what remains is only... locked obsessions.",
+      "Each form of the Nine Shadows demanded rigorous practice to master. Ah, those old training days are coming back to me.",
+      "My past? Mm... it's been ages since I last spoke of it. Very well, then. I will share it with you one rainy day."
+    ],
+    "emojis": [
+      "⚡",
+      "🗡️",
+      "🌧️",
+      "🔒",
+      "☂️"
+    ]
+  },
+  {
+    "id": "taoqi",
+    "name": "Taoqi",
+    "rank": "4",
+    "attribute": "Havoc",
+    "specialty": "Broadblade",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Taoqi_Icon.webp",
+    "splash_image": "/images/wuwa/Taoqi_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Had a great sleep. Ugh... time for work... Gotta get up... but... still 'eepy... Just one more nap...",
+      "More paperwork? Let's see... All set. Now, what should I have for dinner?",
+      "I wasn't slacking off, really. I just needed to recharge a little... Aww, you don't believe me? Don't say that. I'll be so hurt."
+    ],
+    "emojis": [
+      "🛡️",
+      "📋",
+      "🥣",
+      "🗡️",
+      "😴"
+    ]
+  },
+  {
+    "id": "verina",
+    "name": "Verina",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Rectifier",
+    "faction": "New Federation",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Verina_Icon.webp",
+    "splash_image": "/images/wuwa/Verina_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Can you hear it? Shh... That's the sound of sprouting.",
+      "Look, it's bearing tiny fruits! Another miracle, but the journey of a plant doesn't end here.",
+      "This flower is for you. I hope it makes you happy!"
+    ],
+    "emojis": [
+      "✨",
+      "🥛",
+      "👧",
+      "🌼",
+      "🌱"
+    ]
+  },
+  {
+    "id": "xiangli-yao",
+    "name": "Xiangli Yao",
+    "rank": "5",
+    "attribute": "Electro",
+    "specialty": "Gauntlets",
+    "faction": "Huanglong",
+    "release_date": "2024-09-07",
+    "release_version": "1.2",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Xiangli_Yao_Icon.webp",
+    "splash_image": "/images/wuwa/Xiangli_Yao_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "As truthseekers, we gauge the universe from within a nutshell. I'd love to hear your insights.",
+      "Amidst disruptions, let's find our way to the right path.",
+      "An interesting new perspective. Thank you. Now I should be able to further improve my prosthetic arm's energy output."
+    ],
+    "emojis": [
+      "⚡",
+      "👊",
+      "🤓",
+      "⚙️",
+      "🦾"
+    ]
+  },
+  {
+    "id": "yangyang",
+    "name": "Yangyang",
+    "rank": "4",
+    "attribute": "Aero",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Yangyang_Icon.webp",
+    "splash_image": "/images/wuwa/Yangyang_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Buoyant and languid... where will the wind take you?",
+      "The Streams are getting louder. What do they have to tell me?",
+      "Songs are resonating thoughts from the bottom of our hearts. They represent a person's truest feelings."
+    ],
+    "emojis": [
+      "💨",
+      "🗡️",
+      "😊",
+      "🎵",
+      "🕊️"
+    ]
+  },
+  {
+    "id": "yangyang-xuanling",
+    "name": "Yangyang: Xuanling",
+    "rank": "5",
+    "attribute": "Havoc",
+    "specialty": "Sword",
+    "faction": "Huanglong",
+    "release_date": "2026-07-10",
+    "release_version": "3.5",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Yangyang_Xuanling_Icon.webp",
+    "splash_image": "/images/wuwa/Yangyang_Xuanling_Portrait.webp",
+    "splash_focus": "center 25%",
+    "quotes": [
+      "These wings will soar across the skies and the wilds, reach shores no one has set foot on before... and build a bridge that channels all voices of the world.",
+      "Sounds could be weighty. Jadeite could be made light.",
+      "...Phew, a long journey starts with a single step."
+    ],
+    "emojis": [
+      "🗡️",
+      "🖤",
+      "🔊",
+      "💎",
+      "🦚"
+    ]
+  },
+  {
+    "id": "yinlin",
+    "name": "Yinlin",
+    "rank": "5",
+    "attribute": "Electro",
+    "specialty": "Rectifier",
+    "faction": "Huanglong",
+    "release_date": "2024-06-06",
+    "release_version": "1.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Yinlin_Icon.webp",
+    "splash_image": "/images/wuwa/Yinlin_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "This puppet? I call it Zapstring. It used to be a basic puppet made by some novice, but I've revamped it for battle. It hasn't let me down yet, despite its wear and tear.",
+      "No rush. The impatient ones will fall right into our lap.",
+      "For us undercover agents, fighting skills are just the bare minimum. The key to success is having an unbreakable will."
+    ],
+    "emojis": [
+      "⚡",
+      "💋",
+      "🚓",
+      "🕵️",
+      "🎎"
+    ]
+  },
+  {
+    "id": "youhu",
+    "name": "Youhu",
+    "rank": "4",
+    "attribute": "Glacio",
+    "specialty": "Gauntlets",
+    "faction": "Huanglong",
+    "release_date": "2024-10-24",
+    "release_version": "1.3",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Youhu_Icon.webp",
+    "splash_image": "/images/wuwa/Youhu_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "Huh, you're lucky to have come across me - the undisputed master of antique appraisal! Now, what do we have here? Hand over your goodies and I'll take a look!",
+      "Just so you know, while I charge little for antique appraisals, fighting's gonna be a different price!",
+      "Ugh, plain tea is so bitter! Who even likes that? I'll just find a chance to dump it in the cup of whoever bothers me next time. Hehe!"
+    ],
+    "emojis": [
+      "❄️",
+      "👊",
+      "🎲",
+      "🔍",
+      "🏺"
+    ]
+  },
+  {
+    "id": "yuanwu",
+    "name": "Yuanwu",
+    "rank": "4",
+    "attribute": "Electro",
+    "specialty": "Gauntlets",
+    "faction": "Huanglong",
+    "release_date": "2024-05-23",
+    "release_version": "1.0",
+    "gender": "Male",
+    "icon_image": "/images/wuwa/Yuanwu_Icon.webp",
+    "splash_image": "/images/wuwa/Yuanwu_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "A steaming cup of tea makes an excellent remedy for sore muscles after an intense workout. It's quite effective, you should give it a try.",
+      "Have I been keeping some kind of secret healthy drink in this flask, you ask? It's really just regular hot tea.",
+      "Whether you need help with working out or maintaining your health, feel free to come by my gym. We welcome all visitors."
+    ],
+    "emojis": [
+      "⚡",
+      "👊",
+      "🥁",
+      "🎩",
+      "🍵"
+    ]
+  },
+  {
+    "id": "zani",
+    "name": "Zani",
+    "rank": "5",
+    "attribute": "Spectro",
+    "specialty": "Gauntlets",
+    "faction": "Rinascita",
+    "release_date": "2025-04-29",
+    "release_version": "2.3",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Zani_Icon.webp",
+    "splash_image": "/images/wuwa/Zani_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "I love my job! Really. No joke. Was I smiling? No? Then you get the idea.",
+      "Alright, what's the first thing on today's to-do list?",
+      "Hmm? Have I become more... productive? How am I supposed to act busy now..."
+    ],
+    "emojis": [
+      "✨",
+      "🛡️",
+      "💼",
+      "😑",
+      "🏦"
+    ]
+  },
+  {
+    "id": "zhezhi",
+    "name": "Zhezhi",
+    "rank": "5",
+    "attribute": "Glacio",
+    "specialty": "Rectifier",
+    "faction": "Huanglong",
+    "release_date": "2024-08-15",
+    "release_version": "1.2",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Zhezhi_Icon.webp",
+    "splash_image": "/images/wuwa/Zhezhi_Portrait.webp",
+    "splash_focus": "center 35%",
+    "quotes": [
+      "My family's debt… It'll probably take me my whole life to pay it off by myself…",
+      "I hope… that one day, I can spend all my time painting what I truly want, leaving a piece of the real me in this world.",
+      "Now I've got the energy to work on my commissions."
+    ],
+    "emojis": [
+      "❄️",
+      "😳",
+      "💸",
+      "🍬",
+      "🖌️"
+    ]
+  }
+]

@@ -15,10 +15,13 @@ import path from 'path'
 const ROOT = process.cwd()
 const CELL = 80 // px per icon: 2x the largest sprite use (40px guess-row avatar)
 const COLS = 10
-const OUT_IMAGE = 'public/images/agent-icons.webp'
-const OUT_MAP = 'data/agent-icon-sprite.json'
+// Same switch as lib/game.ts
+const WUWA = process.env.NEXT_PUBLIC_GAME === 'wuwa'
+const DATA_DIR = WUWA ? 'data/wuwa' : 'data'
+const OUT_IMAGE = WUWA ? 'public/images/wuwa/icons.webp' : 'public/images/agent-icons.webp'
+const OUT_MAP = `${DATA_DIR}/agent-icon-sprite.json`
 
-const agents = JSON.parse(await readFile(path.join(ROOT, 'data/agents.json'), 'utf-8'))
+const agents = JSON.parse(await readFile(path.join(ROOT, DATA_DIR, 'agents.json'), 'utf-8'))
 const withIcon = agents.filter(a => a.icon_image)
 
 const tiles = await Promise.all(

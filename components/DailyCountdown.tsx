@@ -1,9 +1,10 @@
 'use client'
 
+import { GAME, storageKey } from '@/lib/game'
 import { useState, useEffect } from 'react'
 import { advanceDebugDate } from '@/lib/date'
 
-export const DEBUG_RESET_KEY = 'zzzendle-debug-reset-at'
+export const DEBUG_RESET_KEY = storageKey('debug-reset-at')
 
 function getNextReset(): Date {
   // Dev override: a custom timestamp set in localStorage
@@ -52,7 +53,7 @@ export default function DailyCountdown() {
           localStorage.removeItem(DEBUG_RESET_KEY)
           // Clear per-mode debug agents so they re-derive from the new date
           ;['classic', 'emoji', 'quote', 'splash'].forEach(m =>
-            localStorage.removeItem(`zzzendle-debug-agent-${m}`)
+            localStorage.removeItem(`${GAME.storagePrefix}-debug-agent-${m}`)
           )
         }
         window.location.reload()

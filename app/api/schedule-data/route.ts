@@ -1,3 +1,4 @@
+import { DATA_DIR } from '@/lib/gameData'
 import { NextResponse } from 'next/server'
 import { readFile } from 'fs/promises'
 import path from 'path'
@@ -12,8 +13,8 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   const root = path.join(process.cwd())
   const [schedule, splashConfig] = await Promise.all([
-    readFile(path.join(root, 'data', 'schedule.json'), 'utf-8').then(JSON.parse),
-    readFile(path.join(root, 'data', 'splash-config.json'), 'utf-8').then(JSON.parse),
+    readFile(path.join(root, DATA_DIR, 'schedule.json'), 'utf-8').then(JSON.parse),
+    readFile(path.join(root, DATA_DIR, 'splash-config.json'), 'utf-8').then(JSON.parse),
   ])
   return NextResponse.json(
     { schedule, splashConfig },

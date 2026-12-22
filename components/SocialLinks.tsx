@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME } from '@/lib/game'
 import { useState } from 'react'
 import { GITHUB_URL } from '@/lib/links'
 
@@ -64,7 +65,7 @@ export default function SocialLinks() {
         href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
-        title="ZZZendle is open source on GitHub"
+        title={`${GAME.siteName} is open source on GitHub`}
         className="flex items-center gap-1.5 text-zinc-600 hover:text-white transition-colors text-[10px]"
       >
         <GitHubIcon />

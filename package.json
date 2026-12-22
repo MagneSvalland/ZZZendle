@@ -5,8 +5,11 @@
   "scripts": {
     "predev": "npm run sprite && npm run freeze-picks",
     "dev": "next dev",
+    "dev:wuwa": "node scripts/with-game.mjs wuwa \"npm run sprite && next dev -p 3001\"",
     "prebuild": "npm run sprite",
     "build": "next build",
+    "build:wuwa": "node scripts/with-game.mjs wuwa \"npm run sprite && next build\"",
+    "start:wuwa": "node scripts/with-game.mjs wuwa \"next start -p 3001\"",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",

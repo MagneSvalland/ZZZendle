@@ -1,5 +1,7 @@
 'use client'
 
+import SectionDivider from './SectionDivider'
+import { GAME, storageKey, IS_WUWA } from '@/lib/game'
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import type { Agent, GameState, StreakData } from '@/lib/types'
@@ -14,13 +16,11 @@ import StatsModal from './StatsModal'
 import ShareButtons from './ShareButtons'
 import { loadTileScheme } from '@/lib/tileColorScheme'
 import DailyCountdown from './DailyCountdown'
-import agentsRaw from '@/data/agents.json'
+import { agents as allAgents } from '@/lib/gameData'
 import SearchInput from './SearchInput'
 import ModeNav from './ModeNav'
 import { KOFI_URL } from './KofiBanner'
 import GlobalStatsLine from './GlobalStatsLine'
-
-const allAgents = agentsRaw as Agent[]
 
 export interface RenderChallengeProps {
   wrongGuesses: number
@@ -49,7 +49,7 @@ export default function GenericModeGame({
   credit,
 }: Props) {
   const { isDevAuth } = useDevAuth()
-  const streakKey = `zzzendle-${mode}-streak`
+  const streakKey = `${GAME.storagePrefix}-${mode}-streak`
 
   const [todayStr, setTodayStr] = useState<string | null>(null)
   const [targetAgent, setTargetAgent] = useState<Agent | null | undefined>(undefined)
@@ -66,8 +66,8 @@ export default function GenericModeGame({
     const today = getEffectiveDate()
     setTodayStr(today)
 
-    const debugId = localStorage.getItem(`zzzendle-debug-agent-${mode}`)
-    const gk = debugId ? `zzzendle-debug-${mode}-game` : `zzzendle-${mode}-game-${today}`
+    const debugId = localStorage.getItem(`${GAME.storagePrefix}-debug-agent-${mode}`)
+    const gk = debugId ? `${GAME.storagePrefix}-debug-${mode}-game` : `${GAME.storagePrefix}-${mode}-game-${today}`
     gameKeyRef.current = gk
 
     if (debugId) {
@@ -130,7 +130,7 @@ export default function GenericModeGame({
         statsRecordedRef.current = true
         setStats(recordResult(mode, true, newGuesses.length))
       }
-      window.dispatchEvent(new CustomEvent('zzzendle-mode-complete'))
+      window.dispatchEvent(new CustomEvent(storageKey('mode-complete')))
     }
   }
 
@@ -139,8 +139,8 @@ export default function GenericModeGame({
     const eligible = allAgents.filter(a => !recentIds.has(a.id))
     const pool = eligible.length > 0 ? eligible : allAgents
     const pick = pool[Math.floor(Math.random() * pool.length)]
-    localStorage.setItem(`zzzendle-debug-agent-${mode}`, pick.id)
-    localStorage.removeItem(`zzzendle-debug-${mode}-game`)
+    localStorage.setItem(`${GAME.storagePrefix}-debug-agent-${mode}`, pick.id)
+    localStorage.removeItem(`${GAME.storagePrefix}-debug-${mode}-game`)
     window.location.reload()
   }
 
@@ -157,7 +157,7 @@ export default function GenericModeGame({
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4">
         <ZZZdleLogo />
         <p className="text-zinc-400 text-center">
-          No agent scheduled for today ({todayStr}).
+          No {GAME.noun} scheduled for today ({todayStr}).
         </p>
       </div>
     )
@@ -176,9 +176,9 @@ export default function GenericModeGame({
     <div className="flex-1 flex items-start justify-center px-4 py-8 sm:py-12">
       <div className="
         w-full max-w-5xl flex flex-col gap-5
-        rounded-2xl border border-yellow-500/10
+        game-panel rounded-2xl border border-yellow-500/10
         bg-white/[0.018] backdrop-blur-sm
-        shadow-[0_0_60px_rgba(250,204,21,0.04),0_0_120px_rgba(163,230,53,0.02)]
+        shadow-[0_0_60px_rgb(var(--glow)/0.04),0_0_120px_rgb(var(--glow-2)/0.02)]
         p-4 sm:p-8
       ">
         {/* Header */}
@@ -209,7 +209,7 @@ export default function GenericModeGame({
         {/* Mode navigation */}
         <ModeNav />
 
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-zinc-700/60 to-transparent" />
+        <SectionDivider />
 
         {/* Challenge content */}
         <div className="w-full flex justify-center">
@@ -276,7 +276,7 @@ export default function GenericModeGame({
                   key={id}
                   className={`row-slide-in flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-colors ${
                     isCorrect
-                      ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_12px_rgba(250,204,21,0.06)]'
+                      ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_12px_rgb(var(--glow)/0.06)]'
                       : 'border-zinc-700/30 bg-zinc-900/40'
                   }`}
                 >
@@ -363,7 +363,7 @@ function ModeResultPanel({
     <div
       className={`w-full rounded-xl border p-5 flex items-center gap-5 ${
         won
-          ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_20px_rgba(250,204,21,0.07)]'
+          ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_20px_rgb(var(--glow)/0.07)]'
           : 'border-red-500/35 bg-red-950/15'
       }`}
     >

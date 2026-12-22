@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME } from '@/lib/game'
 import { useState, useEffect } from 'react'
 import { useDevAuth } from '@/contexts/DevAuthContext'
 import { DEBUG_RESET_KEY } from './DailyCountdown'
@@ -43,7 +44,7 @@ export default function DevLoginButton() {
   function handleClearDate() {
     clearDebugDate()
     ;['classic', 'emoji', 'quote', 'splash'].forEach(m =>
-      localStorage.removeItem(`zzzendle-debug-agent-${m}`)
+      localStorage.removeItem(`${GAME.storagePrefix}-debug-agent-${m}`)
     )
     setDebugDate(null)
     window.location.reload()

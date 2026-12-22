@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME } from '@/lib/game'
 import { useState, useEffect } from 'react'
 import { getEffectiveDate } from '@/lib/date'
 
@@ -10,13 +11,13 @@ export default function KofiBanner() {
 
   useEffect(() => {
     const today = getEffectiveDate()
-    if (localStorage.getItem(`zzzendle-kofi-shown-${today}`)) return
+    if (localStorage.getItem(`${GAME.storagePrefix}-kofi-shown-${today}`)) return
     const t = setTimeout(() => setVisible(true), 45000)
     return () => clearTimeout(t)
   }, [])
 
   function handleDismiss() {
-    localStorage.setItem(`zzzendle-kofi-shown-${getEffectiveDate()}`, '1')
+    localStorage.setItem(`${GAME.storagePrefix}-kofi-shown-${getEffectiveDate()}`, '1')
     setVisible(false)
   }
 
@@ -26,7 +27,7 @@ export default function KofiBanner() {
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-4 pointer-events-none">
       <div className="pointer-events-auto flex items-center gap-3 rounded-xl border border-zinc-700/60 bg-zinc-900/95 backdrop-blur-sm px-4 py-3 shadow-xl">
         <span className="text-sm text-zinc-300 flex-1 leading-snug">
-          Enjoying ZZZendle? Support the project ☕
+          Enjoying {GAME.siteName}? Support the project ☕
         </span>
         <a
           href={KOFI_URL}

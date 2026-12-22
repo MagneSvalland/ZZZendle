@@ -1,8 +1,9 @@
+import { GAME } from '@/lib/game'
 import type { GuessComparison, StreakData } from './types'
 import { DEFAULT_TILE_SCHEME, type TileColorScheme } from './tileColorScheme'
 import { SITE_URL } from './links'
 
-const START_DATE = '2026-06-20'
+const START_DATE = GAME.launchDate
 
 export interface StatsData {
   played: number
@@ -20,7 +21,7 @@ export function defaultStats(): StatsData {
 
 export function loadStats(mode: string): StatsData {
   try {
-    const raw = localStorage.getItem(`zzzendle-${mode}-stats`)
+    const raw = localStorage.getItem(`${GAME.storagePrefix}-${mode}-stats`)
     if (raw) return { ...defaultStats(), ...JSON.parse(raw) }
   } catch { /* ignore */ }
   return defaultStats()
@@ -36,7 +37,7 @@ export function recordResult(mode: string, won: boolean, guessCount: number): St
   } else {
     s.distribution.X = (s.distribution.X ?? 0) + 1
   }
-  localStorage.setItem(`zzzendle-${mode}-stats`, JSON.stringify(s))
+  localStorage.setItem(`${GAME.storagePrefix}-${mode}-stats`, JSON.stringify(s))
   return s
 }
 
@@ -119,7 +120,7 @@ export function buildShareText(opts: {
   }
 
   const streakPart = streak && streak > 0 ? ` · 🔥 ${streak}` : ''
-  const header = `#ZZZendle ${icon} #${puzzleNumber} - ${score} guess${score === '1' ? '' : 'es'}${streakPart}`
+  const header = `#${GAME.siteName} ${icon} #${puzzleNumber} - ${score} guess${score === '1' ? '' : 'es'}${streakPart}`
   return `${header}\n${grid}\n${SITE_URL}`
 }
 
@@ -133,7 +134,7 @@ export interface DailyResult {
 
 // Classic predates the per-mode key naming, hence the special case.
 export function gameStorageKey(mode: string, date: string): string {
-  return mode === 'classic' ? `zzzendle-game-${date}` : `zzzendle-${mode}-game-${date}`
+  return mode === 'classic' ? `${GAME.storagePrefix}-game-${date}` : `${GAME.storagePrefix}-${mode}-game-${date}`
 }
 
 /** Finished daily games for `date`, read from the per-mode saved game state. */
@@ -161,7 +162,7 @@ export function buildDailySummary(puzzleNumber: number, results: DailyResult[]):
     return `${MODE_ICONS[mode]} ${MODE_NAMES[mode]} ${score}`
   })
   return [
-    `#ZZZendle #${puzzleNumber} - ${solved}/${DAILY_MODES.length} solved`,
+    `#${GAME.siteName} #${puzzleNumber} - ${solved}/${DAILY_MODES.length} solved`,
     `${parts[0]} · ${parts[1]}`,
     `${parts[2]} · ${parts[3]}`,
     SITE_URL,

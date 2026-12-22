@@ -1,21 +1,21 @@
 'use client'
 
+import SectionDivider from './SectionDivider'
+import { GAME, storageKey, IS_WUWA } from '@/lib/game'
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import type { Agent, GuessComparison } from '@/lib/types'
 import { compareAgents } from '@/lib/gameLogic'
 import { loadTileScheme, saveTileScheme, TILE_SCHEMES, DEFAULT_TILE_SCHEME, type TileColorScheme } from '@/lib/tileColorScheme'
-import agentsRaw from '@/data/agents.json'
+import { agents as allAgents } from '@/lib/gameData'
 import SearchInput from './SearchInput'
 import GuessList from './GuessList'
 import ModeNav from './ModeNav'
 import ZZZdleLogo from './ZZZdleLogo'
 import SocialLinks from './SocialLinks'
 
-const allAgents = agentsRaw as Agent[]
-
-const STATS_KEY = 'zzzendle-endless-stats'
-const CURRENT_KEY = 'zzzendle-endless-current'
+const STATS_KEY = storageKey('endless-stats')
+const CURRENT_KEY = storageKey('endless-current')
 
 // Avoid repeating any of the last N targets when picking the next one.
 const RECENT_WINDOW = 15
@@ -143,7 +143,7 @@ export default function EndlessGame() {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4">
         <ZZZdleLogo />
-        <p className="text-zinc-400 text-center">No agents available.</p>
+        <p className="text-zinc-400 text-center">No {GAME.noun}s available.</p>
       </div>
     )
   }
@@ -158,9 +158,9 @@ export default function EndlessGame() {
     <div className="flex-1 flex items-start justify-center px-4 py-8 sm:py-12">
       <div className="
         w-full max-w-5xl flex flex-col gap-6
-        rounded-2xl border border-yellow-500/10
+        game-panel rounded-2xl border border-yellow-500/10
         bg-white/[0.018] backdrop-blur-sm
-        shadow-[0_0_60px_rgba(250,204,21,0.04),0_0_120px_rgba(163,230,53,0.02)]
+        shadow-[0_0_60px_rgb(var(--glow)/0.04),0_0_120px_rgb(var(--glow-2)/0.02)]
         p-4 sm:p-8
       ">
         {/* Header */}
@@ -193,14 +193,14 @@ export default function EndlessGame() {
         {/* Mode navigation */}
         <ModeNav />
 
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-zinc-700/60 to-transparent" />
+        <SectionDivider />
 
         {/* Prompt */}
         {!showResult && (
           <div className="text-center">
             <p className="text-zinc-300 text-sm">
               Guess a{' '}
-              <span className="text-yellow-400 font-semibold">random</span> agent.
+              <span className="text-yellow-400 font-semibold">random</span> {GAME.noun}.
               Keep going as long as you like
             </p>
           </div>
@@ -248,25 +248,29 @@ export default function EndlessGame() {
             <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendExact}`} />
             Exact match
           </span>
-          <span className="flex items-center gap-1.5">
-            <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendPartial}`} />
-            Partial match
-          </span>
+          {!IS_WUWA && (
+            <span className="flex items-center gap-1.5">
+              <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendPartial}`} />
+              Partial match
+            </span>
+          )}
           <span className="flex items-center gap-1.5">
             <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendNone}`} />
             No match
           </span>
-          <button
-            type="button"
-            onClick={() => {
-              const next = tileScheme === 'vivid' ? 'classic' : 'vivid'
-              setTileScheme(next)
-              saveTileScheme(next)
-            }}
-            className="text-zinc-600 hover:text-yellow-400 transition-colors underline decoration-dotted"
-          >
-            {tileScheme === 'vivid' ? 'Miss the old yellow/gray colors? Switch back' : 'Prefer the new colors? Switch back'}
-          </button>
+          {!IS_WUWA && (
+            <button
+              type="button"
+              onClick={() => {
+                const next = tileScheme === 'vivid' ? 'classic' : 'vivid'
+                setTileScheme(next)
+                saveTileScheme(next)
+              }}
+              className="text-zinc-600 hover:text-yellow-400 transition-colors underline decoration-dotted"
+            >
+              {tileScheme === 'vivid' ? 'Miss the old yellow/gray colors? Switch back' : 'Prefer the new colors? Switch back'}
+            </button>
+          )}
         </div>
 
         <SocialLinks />
@@ -306,7 +310,7 @@ function NextPanel({
     <div
       className={`w-full rounded-xl border p-6 flex flex-col sm:flex-row items-center gap-6 ${
         won
-          ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_30px_rgba(250,204,21,0.05)]'
+          ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_30px_rgb(var(--glow)/0.05)]'
           : 'border-zinc-600/40 bg-zinc-900/40'
       }`}
     >
@@ -354,7 +358,7 @@ function NextPanel({
             targetAgent.faction,
             targetAgent.attribute,
             targetAgent.specialty,
-            `${targetAgent.rank}-Rank`,
+            GAME.rankLabel(targetAgent.rank),
             targetAgent.gender,
             `v${targetAgent.release_version}`,
           ].map((attr) => (
@@ -372,10 +376,10 @@ function NextPanel({
             onClick={onNext}
             className="px-6 py-2 rounded-lg text-sm font-bold bg-yellow-500 text-black hover:bg-yellow-400 transition-colors"
           >
-            Next agent →
+            Next {GAME.noun} →
           </button>
         </div>
-        <p className="text-zinc-600 text-[10px] mt-1">Press Enter for the next agent</p>
+        <p className="text-zinc-600 text-[10px] mt-1">Press Enter for the next {GAME.noun}</p>
       </div>
     </div>
   )
