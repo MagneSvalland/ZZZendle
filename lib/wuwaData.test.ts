@@ -3,6 +3,7 @@ import { existsSync } from 'fs'
 import path from 'path'
 import agentsData from '@/data/wuwa/agents.json'
 import schedule from '@/data/wuwa/schedule.json'
+import splashConfig from '@/data/wuwa/splash-config.json'
 import dailyPicksData from '@/data/wuwa/daily-picks.json'
 import type { Agent } from './types'
 import { computePickIds, type FrozenPicks } from './getAgentOfTheDay'
@@ -28,6 +29,17 @@ describe('WuWa data', () => {
 
   it('only schedules resonators that exist', () => {
     expect(Object.values(schedule).filter(id => !ids.has(id))).toEqual([])
+  })
+
+  it('only plans outfits that belong to that day\'s answer and have both images', () => {
+    for (const [date, day] of Object.entries(splashConfig)) {
+      const agent = agents.find(a => a.id === (schedule as Record<string, string>)[date])
+      expect([agent?.splash_image, ...(agent?.alt_splash_images ?? [])], date).toContain(day.portrait)
+    }
+    const outfits = agents.flatMap(a => (a.alt_splash_images ?? []).map(src => [src, a.splash_full_images?.[src] ?? null]))
+    expect(outfits.filter(([cutout, full]) => !inPublic(cutout) || !inPublic(full))).toEqual([])
+    // The reveal should only say the resonator's name, not the outfit's.
+    expect(agents.filter(a => a.alt_splash_names).map(a => a.name)).toEqual([])
   })
 
   it('fills classic, emoji and quote every day with different resonators', () => {

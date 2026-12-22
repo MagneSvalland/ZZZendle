@@ -336,10 +336,14 @@
       "💎"
     ],
     "splash_full_images": {
-      "/images/wuwa/Carlotta_Cutout_Portrait.webp": "/images/wuwa/Carlotta_Full_Portrait.webp"
+      "/images/wuwa/Carlotta_Cutout_Portrait.webp": "/images/wuwa/Carlotta_Full_Portrait.webp",
+      "/images/wuwa/Carlotta_Splashing_Summer_Cutout_Portrait.webp": "/images/wuwa/Carlotta_Splashing_Summer_Full_Portrait.webp"
     },
     "aliases": [
       "Montelli"
+    ],
+    "alt_splash_images": [
+      "/images/wuwa/Carlotta_Splashing_Summer_Cutout_Portrait.webp"
     ]
   },
   {
@@ -401,8 +405,12 @@
       "♟️"
     ],
     "splash_full_images": {
-      "/images/wuwa/Changli_Cutout_Portrait.webp": "/images/wuwa/Changli_Full_Portrait.webp"
-    }
+      "/images/wuwa/Changli_Cutout_Portrait.webp": "/images/wuwa/Changli_Full_Portrait.webp",
+      "/images/wuwa/Changli_Laurel_Nymph_Cutout_Portrait.webp": "/images/wuwa/Changli_Laurel_Nymph_Full_Portrait.webp"
+    },
+    "alt_splash_images": [
+      "/images/wuwa/Changli_Laurel_Nymph_Cutout_Portrait.webp"
+    ]
   },
   {
     "id": "chisa",
@@ -646,8 +654,12 @@
       "⛩️"
     ],
     "splash_full_images": {
-      "/images/wuwa/Hiyuki_Cutout_Portrait.webp": "/images/wuwa/Hiyuki_Full_Portrait.webp"
-    }
+      "/images/wuwa/Hiyuki_Cutout_Portrait.webp": "/images/wuwa/Hiyuki_Full_Portrait.webp",
+      "/images/wuwa/Hiyuki_Lune_Noire_Cutout_Portrait.webp": "/images/wuwa/Hiyuki_Lune_Noire_Full_Portrait.webp"
+    },
+    "alt_splash_images": [
+      "/images/wuwa/Hiyuki_Lune_Noire_Cutout_Portrait.webp"
+    ]
   },
   {
     "id": "hsin",
@@ -797,10 +809,14 @@
       "🐉"
     ],
     "splash_full_images": {
-      "/images/wuwa/Jinhsi_Cutout_Portrait.webp": "/images/wuwa/Jinhsi_Full_Portrait.webp"
+      "/images/wuwa/Jinhsi_Cutout_Portrait.webp": "/images/wuwa/Jinhsi_Full_Portrait.webp",
+      "/images/wuwa/Jinhsi_Peach_Blossom_Cutout_Portrait.webp": "/images/wuwa/Jinhsi_Peach_Blossom_Full_Portrait.webp"
     },
     "aliases": [
       "Jinxi"
+    ],
+    "alt_splash_images": [
+      "/images/wuwa/Jinhsi_Peach_Blossom_Cutout_Portrait.webp"
     ]
   },
   {
@@ -1102,8 +1118,12 @@
       "🔭"
     ],
     "splash_full_images": {
-      "/images/wuwa/Mornye_Cutout_Portrait.webp": "/images/wuwa/Mornye_Full_Portrait.webp"
-    }
+      "/images/wuwa/Mornye_Cutout_Portrait.webp": "/images/wuwa/Mornye_Full_Portrait.webp",
+      "/images/wuwa/Mornye_Plush_Dream_Cutout_Portrait.webp": "/images/wuwa/Mornye_Plush_Dream_Full_Portrait.webp"
+    },
+    "alt_splash_images": [
+      "/images/wuwa/Mornye_Plush_Dream_Cutout_Portrait.webp"
+    ]
   },
   {
     "id": "mortefi",
@@ -1340,8 +1360,12 @@
       "🛡️"
     ],
     "splash_full_images": {
-      "/images/wuwa/Sanhua_Cutout_Portrait.webp": "/images/wuwa/Sanhua_Full_Portrait.webp"
-    }
+      "/images/wuwa/Sanhua_Cutout_Portrait.webp": "/images/wuwa/Sanhua_Full_Portrait.webp",
+      "/images/wuwa/Sanhua_Exorcistic_Adjuration_Cutout_Portrait.webp": "/images/wuwa/Sanhua_Exorcistic_Adjuration_Full_Portrait.webp"
+    },
+    "alt_splash_images": [
+      "/images/wuwa/Sanhua_Exorcistic_Adjuration_Cutout_Portrait.webp"
+    ]
   },
   {
     "id": "shorekeeper",
@@ -1720,8 +1744,12 @@
       "🏦"
     ],
     "splash_full_images": {
-      "/images/wuwa/Zani_Cutout_Portrait.webp": "/images/wuwa/Zani_Full_Portrait.webp"
-    }
+      "/images/wuwa/Zani_Cutout_Portrait.webp": "/images/wuwa/Zani_Full_Portrait.webp",
+      "/images/wuwa/Zani_Downtown_Repose_Cutout_Portrait.webp": "/images/wuwa/Zani_Downtown_Repose_Full_Portrait.webp"
+    },
+    "alt_splash_images": [
+      "/images/wuwa/Zani_Downtown_Repose_Cutout_Portrait.webp"
+    ]
   },
   {
     "id": "zhezhi",
