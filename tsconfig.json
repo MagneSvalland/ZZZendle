@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "active-game-data": ["./lib/data/zzz"]
     }
   },
   "include": [

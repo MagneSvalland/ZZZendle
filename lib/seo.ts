@@ -7,10 +7,10 @@ import type { Metadata } from 'next'
 
 export const SITE_NAME = GAME.siteName
 export const DEFAULT_TITLE = IS_WUWA
-  ? 'Resondle - Wuthering Waves Wordle | Daily WuWa Guessing Game'
+  ? 'WuWandle - Wuthering Waves Wordle | Daily WuWa Guessing Game'
   : 'ZZZendle – Zenless Zone Zero Wordle | Daily ZZZdle Guessing Game'
 export const DEFAULT_DESCRIPTION = IS_WUWA
-  ? 'Guess the daily Wuthering Waves resonator in Resondle, a free WuWa Wordle. ' +
+  ? 'Guess the daily Wuthering Waves resonator in WuWandle, a free WuWa Wordle. ' +
     'Five modes: Classic, Quote, Emoji, Splash art and Endless. New resonator every day!'
   : 'Guess the daily Zenless Zone Zero agent in ZZZendle, a free ZZZ Wordle (ZZZdle). ' +
     'Five modes: Classic, Quote, Emoji, Splash art and Endless. New agent every day!'

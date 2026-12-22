@@ -1,6 +1,6 @@
 'use client'
 
-import { GAME } from '@/lib/game'
+import { IS_WUWA, GAME } from '@/lib/game'
 import { useState, useEffect } from 'react'
 import type { Agent } from '@/lib/types'
 import GenericModeGame, { type RenderChallengeProps } from './GenericModeGame'
@@ -183,6 +183,9 @@ function SplashChallenge({
 
       // 4. Auto skin-detection
       if (!src) { setConfigLoaded(true); return }
+      // Skin detection is tuned for ZZZ's art style. WuWa characters have a
+      // checked focus point each, so use that.
+      if (IS_WUWA) { setConfigLoaded(true); return }
       const cacheKey = src
       if (focusCache.has(cacheKey)) {
         setFocusPos(focusCache.get(cacheKey)!)

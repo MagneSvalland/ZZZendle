@@ -57,6 +57,10 @@ body::before {
   }
 }
 
+@keyframes popup-in { from { opacity: 0; transform: translateY(110%); } }
+.popup-in { animation: popup-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .popup-in { animation: none; } }
+
 @keyframes row-in {
   from { opacity: 0; transform: translateX(-14px); }
   to   { opacity: 1; transform: translateX(0); }
@@ -114,6 +118,16 @@ body::before {
 .xmas-only { display: none; }
 [data-season="xmas"] .xmas-only { display: block; }
 
+/* Page background image, positioned per image (lib/backgrounds.ts). */
+.bg-image {
+  background-size: cover;
+  background-position: var(--bg-x, 50%) center;
+  background-attachment: fixed;
+}
+@media (max-aspect-ratio: 1/1) {
+  .bg-image { background-position-x: var(--bg-x-narrow, 50%); }
+}
+
 /* Darkens the page background image so text stays readable. */
 .bg-shade { background: rgba(0, 0, 0, 0.75); }
 
@@ -163,8 +177,12 @@ body::before {
 
 [data-game="wuwa"] .bg-shade {
   background:
-    radial-gradient(ellipse 60% 85% at 50% 45%, rgba(5, 13, 18, 0.62), transparent),
-    linear-gradient(180deg, rgba(5, 13, 18, 0.35), rgba(5, 13, 18, 0.8));
+    linear-gradient(180deg, rgba(5, 13, 18, 0.35), rgba(5, 13, 18, 0.1) 30%, rgba(5, 13, 18, 0.5));
+}
+
+/* Small print stays readable on top of bright art. */
+[data-game="wuwa"] footer {
+  background: linear-gradient(transparent, rgba(5, 13, 18, 0.8) 45%);
 }
 
 [data-game="wuwa"] .game-panel {
@@ -220,7 +238,8 @@ body::before {
 
 @media (max-width: 639px) {
   [data-game="wuwa"] .mode-nav { flex-wrap: nowrap; }
-  [data-game="wuwa"] .mode-nav a { padding-inline: 0.55rem; font-size: 0.8rem; letter-spacing: 0; }
+  [data-game="wuwa"] .mode-nav a { flex-direction: column; gap: 0.25rem; padding-inline: 0.55rem; font-size: 0.8rem; letter-spacing: 0; }
+  [data-game="wuwa"] .mode-nav svg { width: 1.4em; height: 1.4em; }
   /* "Broadblade" has to fit on one line */
   [data-game="wuwa"] .guess-tile { padding-inline: 1px; font-size: 9.5px; letter-spacing: -0.01em; }
 }
@@ -229,18 +248,15 @@ body::before {
   0%, 100% { transform: scaleY(1); }
   50% { transform: scaleY(0.55); }
 }
-@keyframes wuwa-ring { to { transform: rotate(360deg); } }
+@keyframes wuwa-gem { 50% { opacity: 0.45; } }
 
 .wuwa-wave rect {
   transform-box: fill-box;
   transform-origin: center;
   animation: wuwa-wave 2.6s ease-in-out infinite;
 }
-.wuwa-ring {
-  transform-origin: 32px 32px;
-  animation: wuwa-ring 14s linear infinite;
-}
+.wuwa-gem { animation: wuwa-gem 3.2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .wuwa-wave rect, .wuwa-ring { animation: none; }
+  .wuwa-wave rect, .wuwa-gem { animation: none; }
 }

@@ -1,7 +1,7 @@
 import { GAME } from '@/lib/game'
 import { NextRequest, NextResponse } from 'next/server'
 import { redisEnabled, redisPipeline } from '@/lib/redis'
-import { parseHash, summarize } from '@/lib/globalStats'
+import { parseHash, statsKey, summarize } from '@/lib/globalStats'
 import { DAILY_MODES } from '@/lib/stats'
 import { agents } from '@/lib/gameData'
 
@@ -26,7 +26,6 @@ function shiftDate(date: string, days: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-const key = (mode: string, date: string) => `stats:${mode}:${date}`
 const cookieName = (mode: string) => `${GAME.storagePrefix}-stats-${mode}`
 
 interface Input { mode: string; date: string; guesses: number }
@@ -42,9 +41,9 @@ function validate(mode: unknown, date: unknown, guesses: unknown): Input | null 
 
 async function summary({ mode, date, guesses }: Input, record: boolean) {
   const writes = record
-    ? [['HINCRBY', key(mode, date), guesses, 1], ['EXPIRE', key(mode, date), KEY_TTL_SECONDS]]
+    ? [['HINCRBY', statsKey(mode, date), guesses, 1], ['EXPIRE', statsKey(mode, date), KEY_TTL_SECONDS]]
     : []
-  const results = await redisPipeline([...writes, ['HGETALL', key(mode, date)]])
+  const results = await redisPipeline([...writes, ['HGETALL', statsKey(mode, date)]])
   return summarize(parseHash(results[writes.length]), guesses)
 }
 

@@ -10,10 +10,10 @@
     "release_version": "1.0",
     "gender": "Male",
     "icon_image": "/images/wuwa/Aalto_Icon.webp",
-    "splash_image": "/images/wuwa/Aalto_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Aalto_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
-      "To live free as the mist and enjoy your life while it lasts. Sounds wonderful, doesn't it?",
+      "To live free as the mist and enjoy life while it lasts. Sounds wonderful, doesn't it?",
       "Credibility in the name, and customer satisfaction is the game.",
       "Any detail along the way could become valuable intel."
     ],
@@ -23,6 +23,12 @@
       "🔫",
       "📰",
       "🌫️"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Aalto_Cutout_Portrait.webp": "/images/wuwa/Aalto_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Alto"
     ]
   },
   {
@@ -36,8 +42,8 @@
     "release_version": "3.1",
     "gender": "Female",
     "icon_image": "/images/wuwa/Aemeath_Icon.webp",
-    "splash_image": "/images/wuwa/Aemeath_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Aemeath_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Nope. As long as it's food, me likey. Though... I don't really need to eat anymore, haha.",
       "When you can't reason with the bad guys, let your weapons do the talking! That's why I've been working on new laser beam arrays!",
@@ -46,9 +52,47 @@
     "emojis": [
       "🤖",
       "🌸",
-      "❄️",
+      "🎤",
       "🌟",
       "👻"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Aemeath_Cutout_Portrait.webp": "/images/wuwa/Aemeath_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Fleet Snowfluff"
+    ]
+  },
+  {
+    "id": "anna",
+    "name": "Anna",
+    "rank": "5",
+    "attribute": "Fusion",
+    "specialty": "Rectifier",
+    "faction": "New Federation",
+    "release_date": "2026-12-22",
+    "release_version": "4.0",
+    "gender": "Female",
+    "icon_image": "/images/wuwa/Anna_Icon.webp",
+    "splash_image": "/images/wuwa/Anna_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
+    "quotes": [
+      "Flowers bloom and fall, but desire springs eternal. Will you take my hand and dance with me?",
+      "The night is long, and your desires are like wine.",
+      "Dusk bleeds red. Drown smiling in moonlight."
+    ],
+    "emojis": [
+      "💃",
+      "🍷",
+      "🌕",
+      "👒",
+      "🌹"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Anna_Cutout_Portrait.webp": "/images/wuwa/Anna_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Queen of the Deep"
     ]
   },
   {
@@ -62,8 +106,8 @@
     "release_version": "2.6",
     "gender": "Female",
     "icon_image": "/images/wuwa/Augusta_Icon.webp",
-    "splash_image": "/images/wuwa/Augusta_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Augusta_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "With the blazing sun as witness... Glory, bow before us.",
       "Strike relentlessly. Again, and again... Each battle reforges my blade. Its true strength lies not in the steel, but in the will that commands it.",
@@ -75,7 +119,10 @@
       "⚔️",
       "🏛️",
       "☀️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Augusta_Cutout_Portrait.webp": "/images/wuwa/Augusta_Full_Portrait.webp"
+    }
   },
   {
     "id": "baizhi",
@@ -88,8 +135,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Baizhi_Icon.webp",
-    "splash_image": "/images/wuwa/Baizhi_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Baizhi_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "In this world, there are only those things which are not yet known, not those which cannot be known. I seem to be one step closer to the truth I seek.",
       "An unwavering faith will resonate with like-minded souls.",
@@ -101,7 +148,10 @@
       "📖",
       "💉",
       "🔬"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Baizhi_Cutout_Portrait.webp": "/images/wuwa/Baizhi_Full_Portrait.webp"
+    }
   },
   {
     "id": "brant",
@@ -114,8 +164,8 @@
     "release_version": "2.1",
     "gender": "Male",
     "icon_image": "/images/wuwa/Brant_Icon.webp",
-    "splash_image": "/images/wuwa/Brant_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Brant_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "When sailing the seas, always remember to set your course first, and then... adapt to whatever comes your way!",
       "With this, the stage is set for a grand opening. Come on, trim the sails!",
@@ -127,6 +177,12 @@
       "⚓",
       "🎩",
       "⛵"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Brant_Cutout_Portrait.webp": "/images/wuwa/Brant_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Tern Brant"
     ]
   },
   {
@@ -140,8 +196,8 @@
     "release_version": "2.8",
     "gender": "Female",
     "icon_image": "/images/wuwa/Buling_Icon.webp",
-    "splash_image": "/images/wuwa/Buling_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Buling_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Let me check the feng shui here… hmm… oh? Ah... Ha! I knew it!",
       "Boss, what matter do you seek answers for today?",
@@ -153,7 +209,10 @@
       "📱",
       "📜",
       "🔮"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Buling_Cutout_Portrait.webp": "/images/wuwa/Buling_Full_Portrait.webp"
+    }
   },
   {
     "id": "calcharo",
@@ -166,8 +225,8 @@
     "release_version": "1.0",
     "gender": "Male",
     "icon_image": "/images/wuwa/Calcharo_Icon.webp",
-    "splash_image": "/images/wuwa/Calcharo_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Calcharo_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Search, rescue, transportation, recon, group combat... Dogs are loyal and skilled in many ways. Me? I don't keep dogs. It's too dangerous... for the dogs, that is.",
       "...Out in the wild, food preferences don't matter. I only care about what's edible.",
@@ -179,6 +238,12 @@
       "💰",
       "👻",
       "🐕"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Calcharo_Cutout_Portrait.webp": "/images/wuwa/Calcharo_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Kalcharo"
     ]
   },
   {
@@ -192,8 +257,8 @@
     "release_version": "1.4",
     "gender": "Female",
     "icon_image": "/images/wuwa/Camellya_Icon.webp",
-    "splash_image": "/images/wuwa/Camellya_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Camellya_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Napping in the sun on a warm afternoon is so cozy, I just need to find a quiet place. Sleeping in the warmth, nestled among branches and leaves...",
       "Oops, watch out for my thorns. Don't get your fingers pierced. Hmm... on second thought, not much can harm you anyway.",
@@ -205,6 +270,12 @@
       "🗡️",
       "💃",
       "🌺"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Camellya_Cutout_Portrait.webp": "/images/wuwa/Camellya_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Camellia"
     ]
   },
   {
@@ -218,8 +289,8 @@
     "release_version": "2.2",
     "gender": "Female",
     "icon_image": "/images/wuwa/Cantarella_Icon.webp",
-    "splash_image": "/images/wuwa/Cantarella_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Cantarella_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "The sea is a mirror. It reflects the shape of your soul in its tides.",
       "I've spent too much time in the depths of the sea. At times, I wish for a breath of fresh air above the surface.",
@@ -231,6 +302,12 @@
       "💤",
       "☠️",
       "🧪"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Cantarella_Cutout_Portrait.webp": "/images/wuwa/Cantarella_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Fisalia"
     ]
   },
   {
@@ -244,8 +321,8 @@
     "release_version": "2.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Carlotta_Icon.webp",
-    "splash_image": "/images/wuwa/Carlotta_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Carlotta_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "To shine or to die? Merely two sides of the same coin.",
       "New investments, new deals… I promise you won't be disappointed.",
@@ -257,6 +334,12 @@
       "🎨",
       "💼",
       "💎"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Carlotta_Cutout_Portrait.webp": "/images/wuwa/Carlotta_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Montelli"
     ]
   },
   {
@@ -270,8 +353,8 @@
     "release_version": "2.4",
     "gender": "Female",
     "icon_image": "/images/wuwa/Cartethyia_Icon.webp",
-    "splash_image": "/images/wuwa/Cartethyia_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Cartethyia_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "The crown of winds... has been engulfed by the sea. Tell me, are you the one who summoned this blade?",
       "Can you feel it? The frequency of the wind... it's resonating between us.",
@@ -283,6 +366,13 @@
       "💨",
       "👑",
       "⚔️"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Cartethyia_Cutout_Portrait.webp": "/images/wuwa/Cartethyia_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Fleurdelys",
+      "Kartethyia"
     ]
   },
   {
@@ -296,8 +386,8 @@
     "release_version": "1.1",
     "gender": "Female",
     "icon_image": "/images/wuwa/Changli_Icon.webp",
-    "splash_image": "/images/wuwa/Changli_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Changli_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Eons of time on this vast land, all encapsulated in a humble game... I am fortunate to have you as my opponent.",
       "Plan with convention, then conquer by ingenuity.",
@@ -309,7 +399,10 @@
       "🧠",
       "🐦",
       "♟️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Changli_Cutout_Portrait.webp": "/images/wuwa/Changli_Full_Portrait.webp"
+    }
   },
   {
     "id": "chisa",
@@ -322,8 +415,8 @@
     "release_version": "2.8",
     "gender": "Female",
     "icon_image": "/images/wuwa/Chisa_Icon.webp",
-    "splash_image": "/images/wuwa/Chisa_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Chisa_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Handcrafting, tailoring, plus... mathematics. Yes, I'd say I'm quite good at these.",
       "The structure is more complex, but also... more distinctly identifiable.",
@@ -335,6 +428,12 @@
       "📐",
       "👁️",
       "✂️"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Chisa_Cutout_Portrait.webp": "/images/wuwa/Chisa_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Kuchiba"
     ]
   },
   {
@@ -348,8 +447,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Chixia_Icon.webp",
-    "splash_image": "/images/wuwa/Chixia_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Chixia_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "I've always wanted to become a hero! A hero matching Speedster and Fiamma, bringing hope and courage to all!",
       "Victor Savor! That sauce is so good, you'll munch an old shoe with it.",
@@ -361,6 +460,12 @@
       "🌶️",
       "🔫",
       "🦸"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Chixia_Cutout_Portrait.webp": "/images/wuwa/Chixia_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Ma Xiaofang"
     ]
   },
   {
@@ -374,8 +479,8 @@
     "release_version": "2.3",
     "gender": "Female",
     "icon_image": "/images/wuwa/Ciaccona_Icon.webp",
-    "splash_image": "/images/wuwa/Ciaccona_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Ciaccona_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Hear that? A twinkling star just tinkled to the ground!",
       "Off we go! May my poems light the way on your path ahead!",
@@ -384,9 +489,16 @@
     "emojis": [
       "🍃",
       "📖",
-      "✨",
+      "✒️",
       "🎤",
       "🎼"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Ciaccona_Cutout_Portrait.webp": "/images/wuwa/Ciaccona_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Toccata",
+      "Chiaccona"
     ]
   },
   {
@@ -400,8 +512,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Danjin_Icon.webp",
-    "splash_image": "/images/wuwa/Danjin_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Danjin_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "My Crimson Blades are lasting longer, and my whole body feels so light... I never knew this sword could feel so light in my hands.",
       "Wherever I go, I swear to vanquish evil, whether it's out in the daylight or hiding in the dark.",
@@ -413,7 +525,10 @@
       "💢",
       "🔴",
       "🩸"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Danjin_Cutout_Portrait.webp": "/images/wuwa/Danjin_Full_Portrait.webp"
+    }
   },
   {
     "id": "denia",
@@ -426,8 +541,8 @@
     "release_version": "3.3",
     "gender": "Female",
     "icon_image": "/images/wuwa/Denia_Icon.webp",
-    "splash_image": "/images/wuwa/Denia_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Denia_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "A birthday cake, of course. The kind with tons of fresh fruit and way too much whipped cream. And candles on top, for sure... Why? Because I've never actually had one before.",
       "Good sleep, good food, and... good friends together. Every single day.",
@@ -439,6 +554,12 @@
       "🥤",
       "🕵️",
       "🕳️"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Denia_Cutout_Portrait.webp": "/images/wuwa/Denia_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Dania"
     ]
   },
   {
@@ -452,8 +573,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Encore_Icon.webp",
-    "splash_image": "/images/wuwa/Encore_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Encore_Cutout_Portrait.webp",
+    "splash_focus": "30% 20%",
     "quotes": [
       "One sheep, two sheep... Three... Um? Where was I?",
       "Ooh… Watch out! The ghosts of food you didn't finish will crawl out of your tummy and give you bad dreams... Boo! Gotcha!",
@@ -465,7 +586,10 @@
       "📖",
       "🖤",
       "🐑"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Encore_Cutout_Portrait.webp": "/images/wuwa/Encore_Full_Portrait.webp"
+    }
   },
   {
     "id": "galbrena",
@@ -478,8 +602,8 @@
     "release_version": "2.7",
     "gender": "Female",
     "icon_image": "/images/wuwa/Galbrena_Icon.webp",
-    "splash_image": "/images/wuwa/Galbrena_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Galbrena_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Sorbet, shaved ice, gelato… they're pretty much the same. The hellfire inside me never dies down. Cold things help keep it in check. But an added bit of sweetness works even better.",
       "Hah... what now? Trying to make a pact with the \"devil\"?",
@@ -491,7 +615,10 @@
       "👼",
       "🔥",
       "👿"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Galbrena_Cutout_Portrait.webp": "/images/wuwa/Galbrena_Full_Portrait.webp"
+    }
   },
   {
     "id": "hiyuki",
@@ -504,8 +631,8 @@
     "release_version": "3.3",
     "gender": "Female",
     "icon_image": "/images/wuwa/Hiyuki_Icon.webp",
-    "splash_image": "/images/wuwa/Hiyuki_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Hiyuki_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "You hear the ring of my blade, do you not? It is the sound of my conviction to see through your wishes. Any of them.",
       "To refine one's skill is a lifelong pursuit. Perhaps we may reach greater heights together.",
@@ -517,7 +644,10 @@
       "🎐",
       "🌸",
       "⛩️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Hiyuki_Cutout_Portrait.webp": "/images/wuwa/Hiyuki_Full_Portrait.webp"
+    }
   },
   {
     "id": "hsin",
@@ -530,8 +660,8 @@
     "release_version": "3.7",
     "gender": "Female",
     "icon_image": "/images/wuwa/Hsin_Icon.webp",
-    "splash_image": "/images/wuwa/Hsin_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Hsin_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Oh... Shedding again.... Hm? Mischievous little thing... Off you go.",
       "To walk among their joys, and stand guard... over the everglowing lanterns.",
@@ -543,6 +673,12 @@
       "❤️",
       "🌕",
       "🦊"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Hsin_Cutout_Portrait.webp": "/images/wuwa/Hsin_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Xin"
     ]
   },
   {
@@ -556,8 +692,8 @@
     "release_version": "2.6",
     "gender": "Female",
     "icon_image": "/images/wuwa/Iuno_Icon.webp",
-    "splash_image": "/images/wuwa/Iuno_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Iuno_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "I am the moon that never falls, here to rewrite the ending.",
       "From one moon to another, through endless cycles... until it's beyond measurement.",
@@ -569,6 +705,12 @@
       "🔮",
       "😤",
       "🌙"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Iuno_Cutout_Portrait.webp": "/images/wuwa/Iuno_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Juno"
     ]
   },
   {
@@ -582,8 +724,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Jianxin_Icon.webp",
-    "splash_image": "/images/wuwa/Jianxin_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Jianxin_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Release the wants, and the mind quiets. Cleanse the thoughts, and the soul clears.",
       "Unite the strengths that are both seen and unseen, and purge oneself of all that is unclean. Only then may one know the Tao's grandness; it is the final test every true Taoist must take.",
@@ -592,10 +734,13 @@
     "emojis": [
       "👊",
       "⛰️",
-      "🍑",
+      "🛡️",
       "💨",
       "☯️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Jianxin_Cutout_Portrait.webp": "/images/wuwa/Jianxin_Full_Portrait.webp"
+    }
   },
   {
     "id": "jingran",
@@ -608,8 +753,8 @@
     "release_version": "3.6",
     "gender": "Male",
     "icon_image": "/images/wuwa/Jingran_Icon.webp",
-    "splash_image": "/images/wuwa/Jingran_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Jingran_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Spirits kneel at my feet. Illusory dread can't take hold of me.",
       "The flame in the Life Lamp is fueled by my life. Don't pity me. I'd sooner burn through my years than save them.",
@@ -621,7 +766,10 @@
       "🌶️",
       "💀",
       "🏮"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Jingran_Cutout_Portrait.webp": "/images/wuwa/Jingran_Full_Portrait.webp"
+    }
   },
   {
     "id": "jinhsi",
@@ -634,11 +782,12 @@
     "release_version": "1.1",
     "gender": "Female",
     "icon_image": "/images/wuwa/Jinhsi_Icon.webp",
-    "splash_image": "/images/wuwa/Jinhsi_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Jinhsi_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Walking alone may lead to a faster pace, but a group can cover greater distances. Moving forward, I will stand by my companions… and I will stand by you as we face whatever the future holds, together.",
-      "Have you been to the Jinzhou Theater? It's a place of endless joy and laughter, especially when a show concludes on a happy note. I've always cherished that sight, which is why I want to ensure everyone finds their own happy ending."
+      "Have you been to the Jinzhou Theater? It's a place of endless joy and laughter, especially when a show concludes on a happy note. I've always cherished that sight, which is why I want to ensure everyone finds their own happy ending.",
+      "People prayed to the Sentinel not out of weakness, but because they had no other recourse. As leader, I will guide my people towards a future where humanity takes control of our own destiny."
     ],
     "emojis": [
       "✨",
@@ -646,6 +795,12 @@
       "🏯",
       "🕰️",
       "🐉"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Jinhsi_Cutout_Portrait.webp": "/images/wuwa/Jinhsi_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Jinxi"
     ]
   },
   {
@@ -659,8 +814,8 @@
     "release_version": "1.0",
     "gender": "Male",
     "icon_image": "/images/wuwa/Jiyan_Icon.webp",
-    "splash_image": "/images/wuwa/Jiyan_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Jiyan_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Should you find yourself lost, follow the banner of the Qingloong.",
       "I have never regretted braving the long night.",
@@ -672,7 +827,10 @@
       "🎖️",
       "🔱",
       "🐲"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Jiyan_Cutout_Portrait.webp": "/images/wuwa/Jiyan_Full_Portrait.webp"
+    }
   },
   {
     "id": "lily",
@@ -685,8 +843,8 @@
     "release_version": "3.8",
     "gender": "Female",
     "icon_image": "/images/wuwa/Lily_Icon.webp",
-    "splash_image": "/images/wuwa/Lily_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Lily_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Past sorrows scatter with the wind. I pray this fragrance guides you forward.",
       "In your dream, I'll be there to light the way.",
@@ -698,6 +856,12 @@
       "🚂",
       "💤",
       "💐"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Lily_Cutout_Portrait.webp": "/images/wuwa/Lily_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Grace"
     ]
   },
   {
@@ -711,8 +875,8 @@
     "release_version": "1.0",
     "gender": "Male",
     "icon_image": "/images/wuwa/Lingyang_Icon.webp",
-    "splash_image": "/images/wuwa/Lingyang_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Lingyang_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Awoo - Lion up! Victory is mine at this year's Greens-plucking Tournament!",
       "Opening greeting - Foul spirits begone, all safe and sound!",
@@ -724,7 +888,10 @@
       "🥁",
       "🤸",
       "🦁"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Lingyang_Cutout_Portrait.webp": "/images/wuwa/Lingyang_Full_Portrait.webp"
+    }
   },
   {
     "id": "lucilla",
@@ -737,8 +904,8 @@
     "release_version": "3.4",
     "gender": "Female",
     "icon_image": "/images/wuwa/Lucilla_Icon.webp",
-    "splash_image": "/images/wuwa/Lucilla_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Lucilla_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Life's a reel of memories. And memories? Life, recut.",
       "I swear, the new jokes and memes around campus are evolving faster than I can keep up...",
@@ -750,7 +917,10 @@
       "👒",
       "📝",
       "🎞️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Lucilla_Cutout_Portrait.webp": "/images/wuwa/Lucilla_Full_Portrait.webp"
+    }
   },
   {
     "id": "lucy",
@@ -763,8 +933,8 @@
     "release_version": "3.4",
     "gender": "Female",
     "icon_image": "/images/wuwa/Lucy_Icon.webp",
-    "splash_image": "/images/wuwa/Lucy_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Lucy_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Used to dream of going to the Moon. Escape there, I thought, and I could leave everything behind. That dream came true... just not in any way I would've ever wanted.",
       "...Askin' about my cyberware? Guess you're not sportin' a scanner. Sorry, but I ain't interested in talking about me or my specs... Rather change the subject.",
@@ -776,6 +946,12 @@
       "🌃",
       "🚀",
       "🌕"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Lucy_Cutout_Portrait.webp": "/images/wuwa/Lucy_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Lucyna Kushinada"
     ]
   },
   {
@@ -789,8 +965,8 @@
     "release_version": "1.4",
     "gender": "Female",
     "icon_image": "/images/wuwa/Lumi_Icon.webp",
-    "splash_image": "/images/wuwa/Lumi_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Lumi_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Is it just me, or is the light bulb on my tail brighter than before?",
       "I jot down all the interesting sights, people, and events in my travel journal. If words don't cut it, I sketch it out. I've filled up so many journals since joining Lollo Logistics!",
@@ -802,7 +978,10 @@
       "📦",
       "💡",
       "🐭"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Lumi_Cutout_Portrait.webp": "/images/wuwa/Lumi_Full_Portrait.webp"
+    }
   },
   {
     "id": "lupa",
@@ -815,8 +994,8 @@
     "release_version": "2.4",
     "gender": "Female",
     "icon_image": "/images/wuwa/Lupa_Icon.webp",
-    "splash_image": "/images/wuwa/Lupa_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Lupa_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Every winter, my tail becomes a hive of static... Very annoying when I'm grooming...",
       "More... Get me more... One more round, Warrior! I want a rematch!",
@@ -828,6 +1007,12 @@
       "🏆",
       "🚩",
       "🐺"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Lupa_Cutout_Portrait.webp": "/images/wuwa/Lupa_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Silva"
     ]
   },
   {
@@ -841,8 +1026,8 @@
     "release_version": "3.1",
     "gender": "Male",
     "icon_image": "/images/wuwa/Luuk_Herssen_Icon.webp",
-    "splash_image": "/images/wuwa/Luuk_Herssen_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Luuk_Herssen_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "I won't break. I am the bone that endures blizzards, the white-hot lamp over a surgical table. I burn, but my scalpel never falters.",
       "May this gold become your most reliable blade.",
@@ -854,7 +1039,10 @@
       "✨",
       "💉",
       "👨‍⚕️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Luuk_Herssen_Cutout_Portrait.webp": "/images/wuwa/Luuk_Herssen_Full_Portrait.webp"
+    }
   },
   {
     "id": "lynae",
@@ -867,8 +1055,8 @@
     "release_version": "3.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Lynae_Icon.webp",
-    "splash_image": "/images/wuwa/Lynae_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Lynae_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Outlaw Blue, Apollo Orange, Hazard Yellow, Acid Green... Wanna guess what color is my next pick?",
       "The spectrum I'm seeing got a whole lot clearer...!",
@@ -880,6 +1068,12 @@
       "🍬",
       "🌈",
       "🎨"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Lynae_Cutout_Portrait.webp": "/images/wuwa/Lynae_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Linae"
     ]
   },
   {
@@ -893,8 +1087,8 @@
     "release_version": "3.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Mornye_Icon.webp",
-    "splash_image": "/images/wuwa/Mornye_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Mornye_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "I need not wait for a starry night, nor tilt my gaze to seek the sky. For I have placed it at my back, in my hands, and upon my eyelids.",
       "Constructing reality mapping for accumulated theories. Rest assured, I'm quite proficient at this.",
@@ -906,7 +1100,10 @@
       "💻",
       "🤖",
       "🔭"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Mornye_Cutout_Portrait.webp": "/images/wuwa/Mornye_Full_Portrait.webp"
+    }
   },
   {
     "id": "mortefi",
@@ -919,8 +1116,8 @@
     "release_version": "1.0",
     "gender": "Male",
     "icon_image": "/images/wuwa/Mortefi_Icon.webp",
-    "splash_image": "/images/wuwa/Mortefi_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Mortefi_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Precision, elegance, and harmony... These are the beautiful parallels between classical music and science.",
       "I still have much experiment data to process...",
@@ -932,7 +1129,10 @@
       "😒",
       "🎻",
       "🥼"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Mortefi_Cutout_Portrait.webp": "/images/wuwa/Mortefi_Full_Portrait.webp"
+    }
   },
   {
     "id": "phoebe",
@@ -945,8 +1145,8 @@
     "release_version": "2.1",
     "gender": "Female",
     "icon_image": "/images/wuwa/Phoebe_Icon.webp",
-    "splash_image": "/images/wuwa/Phoebe_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Phoebe_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Do I have what it takes to fight the forces of darkness?",
       "Thanks to you, my light will shine upon those in need.",
@@ -958,6 +1158,12 @@
       "📖",
       "🙏",
       "⛪"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Phoebe_Cutout_Portrait.webp": "/images/wuwa/Phoebe_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Marino"
     ]
   },
   {
@@ -971,8 +1177,8 @@
     "release_version": "2.5",
     "gender": "Female",
     "icon_image": "/images/wuwa/Phrolova_Icon.webp",
-    "splash_image": "/images/wuwa/Phrolova_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Phrolova_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Come, let us finish this performance we've all been waiting for. Together.",
       "The shadowed, sorrowful second movement conceals unease and terror. Are you not afraid? It will raise its dagger with force, tearing through the veil between life and death.",
@@ -984,6 +1190,12 @@
       "♾️",
       "🎼",
       "🎻"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Phrolova_Cutout_Portrait.webp": "/images/wuwa/Phrolova_Full_Portrait.webp"
+    },
+    "aliases": [
+      "Frolova"
     ]
   },
   {
@@ -997,8 +1209,8 @@
     "release_version": "3.6",
     "gender": "Female",
     "icon_image": "/images/wuwa/Qingxiao_Icon.webp",
-    "splash_image": "/images/wuwa/Qingxiao_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Qingxiao_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "On the qin strings do eons sing, eternal peace my blade shall bring.",
       "Cultivation takes time. Practice daily, and progress will follow.",
@@ -1010,7 +1222,10 @@
       "🎶",
       "🧘",
       "🗡️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Qingxiao_Cutout_Portrait.webp": "/images/wuwa/Qingxiao_Full_Portrait.webp"
+    }
   },
   {
     "id": "qiuyuan",
@@ -1023,8 +1238,8 @@
     "release_version": "2.7",
     "gender": "Male",
     "icon_image": "/images/wuwa/Qiuyuan_Icon.webp",
-    "splash_image": "/images/wuwa/Qiuyuan_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Qiuyuan_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "A sharp sword is honed on whetstones, clashing blades, and shattered armor, then tempered in the fire of life. Even if it breaks, it must remain sharp.",
       "Clarity within, precision without. You've learned this well.",
@@ -1036,7 +1251,10 @@
       "🗡️",
       "🕶️",
       "🎋"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Qiuyuan_Cutout_Portrait.webp": "/images/wuwa/Qiuyuan_Full_Portrait.webp"
+    }
   },
   {
     "id": "rebecca",
@@ -1049,8 +1267,8 @@
     "release_version": "3.4",
     "gender": "Female",
     "icon_image": "/images/wuwa/Rebecca_Icon.webp",
-    "splash_image": "/images/wuwa/Rebecca_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Rebecca_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Ya like Guts? My own custom job. Talks the talk, packs a mean punch. Before I chromed up my arms, the recoil would send me flyin'. Total pain in the buns.",
       "Pizza is peak. Cheap, easy and, most importantly, it's great party fuel. Perfect for sharin' while kickin' it with the crew.",
@@ -1062,7 +1280,10 @@
       "😜",
       "🌃",
       "🔫"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Rebecca_Cutout_Portrait.webp": "/images/wuwa/Rebecca_Full_Portrait.webp"
+    }
   },
   {
     "id": "roccia",
@@ -1075,8 +1296,8 @@
     "release_version": "2.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Roccia_Icon.webp",
-    "splash_image": "/images/wuwa/Roccia_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Roccia_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "All the world's a stage, and we are mere players.",
       "Tornado makers, dimension-warping lamps... I've got all kinds of props if you're interested.",
@@ -1088,7 +1309,10 @@
       "🧰",
       "🎪",
       "🤡"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Roccia_Cutout_Portrait.webp": "/images/wuwa/Roccia_Full_Portrait.webp"
+    }
   },
   {
     "id": "sanhua",
@@ -1101,8 +1325,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Sanhua_Icon.webp",
-    "splash_image": "/images/wuwa/Sanhua_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Sanhua_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Beautiful beings are beautiful... precisely because of their transiency.",
       "Liberation comes from accepting change and transience.",
@@ -1114,7 +1338,10 @@
       "😐",
       "👁️",
       "🛡️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Sanhua_Cutout_Portrait.webp": "/images/wuwa/Sanhua_Full_Portrait.webp"
+    }
   },
   {
     "id": "shorekeeper",
@@ -1127,8 +1354,8 @@
     "release_version": "1.3",
     "gender": "Female",
     "icon_image": "/images/wuwa/Shorekeeper_Icon.webp",
-    "splash_image": "/images/wuwa/Shorekeeper_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Shorekeeper_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "The stars rest in silence, awaiting their fated journey.",
       "I'll fulfill it, be it a direct command or any other wish you have.",
@@ -1140,6 +1367,12 @@
       "💙",
       "🏝️",
       "🦋"
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Shorekeeper_Cutout_Portrait.webp": "/images/wuwa/Shorekeeper_Full_Portrait.webp"
+    },
+    "aliases": [
+      "The Shorekeeper"
     ]
   },
   {
@@ -1153,8 +1386,8 @@
     "release_version": "3.2",
     "gender": "Female",
     "icon_image": "/images/wuwa/Sigrika_Icon.webp",
-    "splash_image": "/images/wuwa/Sigrika_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Sigrika_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "When the True Name is unveiled, the rune illuminates.",
       "From something flat to something with great depth, the meaning of the runes unfolds before my eyes. It feels infinite...",
@@ -1164,9 +1397,12 @@
       "💨",
       "🎓",
       "🍯",
-      "🐦",
+      "🤗",
       "📜"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Sigrika_Cutout_Portrait.webp": "/images/wuwa/Sigrika_Full_Portrait.webp"
+    }
   },
   {
     "id": "suisui",
@@ -1179,8 +1415,8 @@
     "release_version": "3.5",
     "gender": "Female",
     "icon_image": "/images/wuwa/Suisui_Icon.webp",
-    "splash_image": "/images/wuwa/Suisui_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Suisui_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "I want wealth that knows no border. I want goods to find their way, people to find their place. I want the warm light of every home burning, always burning, forever.",
       "May peace and plenty bless this land for good.",
@@ -1192,7 +1428,10 @@
       "🏠",
       "🌾",
       "💰"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Suisui_Cutout_Portrait.webp": "/images/wuwa/Suisui_Full_Portrait.webp"
+    }
   },
   {
     "id": "suoming",
@@ -1205,8 +1444,8 @@
     "release_version": "3.7",
     "gender": "Female",
     "icon_image": "/images/wuwa/Suoming_Icon.webp",
-    "splash_image": "/images/wuwa/Suoming_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Suoming_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "When the Blight Rain and Miasmic Thunder fade, what remains is only... locked obsessions.",
       "Each form of the Nine Shadows demanded rigorous practice to master. Ah, those old training days are coming back to me.",
@@ -1218,7 +1457,10 @@
       "🌧️",
       "🔒",
       "☂️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Suoming_Cutout_Portrait.webp": "/images/wuwa/Suoming_Full_Portrait.webp"
+    }
   },
   {
     "id": "taoqi",
@@ -1231,8 +1473,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Taoqi_Icon.webp",
-    "splash_image": "/images/wuwa/Taoqi_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Taoqi_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Had a great sleep. Ugh... time for work... Gotta get up... but... still 'eepy... Just one more nap...",
       "More paperwork? Let's see... All set. Now, what should I have for dinner?",
@@ -1244,7 +1486,10 @@
       "🥣",
       "🗡️",
       "😴"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Taoqi_Cutout_Portrait.webp": "/images/wuwa/Taoqi_Full_Portrait.webp"
+    }
   },
   {
     "id": "verina",
@@ -1257,8 +1502,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Verina_Icon.webp",
-    "splash_image": "/images/wuwa/Verina_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Verina_Cutout_Portrait.webp",
+    "splash_focus": "80% 45%",
     "quotes": [
       "Can you hear it? Shh... That's the sound of sprouting.",
       "Look, it's bearing tiny fruits! Another miracle, but the journey of a plant doesn't end here.",
@@ -1270,7 +1515,10 @@
       "👧",
       "🌼",
       "🌱"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Verina_Cutout_Portrait.webp": "/images/wuwa/Verina_Full_Portrait.webp"
+    }
   },
   {
     "id": "xiangli-yao",
@@ -1283,8 +1531,8 @@
     "release_version": "1.2",
     "gender": "Male",
     "icon_image": "/images/wuwa/Xiangli_Yao_Icon.webp",
-    "splash_image": "/images/wuwa/Xiangli_Yao_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Xiangli_Yao_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "As truthseekers, we gauge the universe from within a nutshell. I'd love to hear your insights.",
       "Amidst disruptions, let's find our way to the right path.",
@@ -1296,7 +1544,10 @@
       "🤓",
       "⚙️",
       "🦾"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Xiangli_Yao_Cutout_Portrait.webp": "/images/wuwa/Xiangli_Yao_Full_Portrait.webp"
+    }
   },
   {
     "id": "yangyang",
@@ -1309,8 +1560,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Yangyang_Icon.webp",
-    "splash_image": "/images/wuwa/Yangyang_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Yangyang_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Buoyant and languid... where will the wind take you?",
       "The Streams are getting louder. What do they have to tell me?",
@@ -1322,7 +1573,10 @@
       "😊",
       "🎵",
       "🕊️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Yangyang_Cutout_Portrait.webp": "/images/wuwa/Yangyang_Full_Portrait.webp"
+    }
   },
   {
     "id": "yangyang-xuanling",
@@ -1335,8 +1589,8 @@
     "release_version": "3.5",
     "gender": "Female",
     "icon_image": "/images/wuwa/Yangyang_Xuanling_Icon.webp",
-    "splash_image": "/images/wuwa/Yangyang_Xuanling_Portrait.webp",
-    "splash_focus": "center 25%",
+    "splash_image": "/images/wuwa/Yangyang_Xuanling_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "These wings will soar across the skies and the wilds, reach shores no one has set foot on before... and build a bridge that channels all voices of the world.",
       "Sounds could be weighty. Jadeite could be made light.",
@@ -1348,7 +1602,10 @@
       "🔊",
       "💎",
       "🦚"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Yangyang_Xuanling_Cutout_Portrait.webp": "/images/wuwa/Yangyang_Xuanling_Full_Portrait.webp"
+    }
   },
   {
     "id": "yinlin",
@@ -1361,8 +1618,8 @@
     "release_version": "1.0",
     "gender": "Female",
     "icon_image": "/images/wuwa/Yinlin_Icon.webp",
-    "splash_image": "/images/wuwa/Yinlin_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Yinlin_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "This puppet? I call it Zapstring. It used to be a basic puppet made by some novice, but I've revamped it for battle. It hasn't let me down yet, despite its wear and tear.",
       "No rush. The impatient ones will fall right into our lap.",
@@ -1374,7 +1631,10 @@
       "🚓",
       "🕵️",
       "🎎"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Yinlin_Cutout_Portrait.webp": "/images/wuwa/Yinlin_Full_Portrait.webp"
+    }
   },
   {
     "id": "youhu",
@@ -1387,8 +1647,8 @@
     "release_version": "1.3",
     "gender": "Female",
     "icon_image": "/images/wuwa/Youhu_Icon.webp",
-    "splash_image": "/images/wuwa/Youhu_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Youhu_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "Huh, you're lucky to have come across me - the undisputed master of antique appraisal! Now, what do we have here? Hand over your goodies and I'll take a look!",
       "Just so you know, while I charge little for antique appraisals, fighting's gonna be a different price!",
@@ -1400,7 +1660,10 @@
       "🎲",
       "🔍",
       "🏺"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Youhu_Cutout_Portrait.webp": "/images/wuwa/Youhu_Full_Portrait.webp"
+    }
   },
   {
     "id": "yuanwu",
@@ -1413,8 +1676,8 @@
     "release_version": "1.0",
     "gender": "Male",
     "icon_image": "/images/wuwa/Yuanwu_Icon.webp",
-    "splash_image": "/images/wuwa/Yuanwu_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Yuanwu_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "A steaming cup of tea makes an excellent remedy for sore muscles after an intense workout. It's quite effective, you should give it a try.",
       "Have I been keeping some kind of secret healthy drink in this flask, you ask? It's really just regular hot tea.",
@@ -1423,10 +1686,13 @@
     "emojis": [
       "⚡",
       "👊",
-      "🥁",
+      "🥊",
       "🎩",
       "🍵"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Yuanwu_Cutout_Portrait.webp": "/images/wuwa/Yuanwu_Full_Portrait.webp"
+    }
   },
   {
     "id": "zani",
@@ -1439,8 +1705,8 @@
     "release_version": "2.3",
     "gender": "Female",
     "icon_image": "/images/wuwa/Zani_Icon.webp",
-    "splash_image": "/images/wuwa/Zani_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Zani_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "I love my job! Really. No joke. Was I smiling? No? Then you get the idea.",
       "Alright, what's the first thing on today's to-do list?",
@@ -1452,7 +1718,10 @@
       "💼",
       "😑",
       "🏦"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Zani_Cutout_Portrait.webp": "/images/wuwa/Zani_Full_Portrait.webp"
+    }
   },
   {
     "id": "zhezhi",
@@ -1465,8 +1734,8 @@
     "release_version": "1.2",
     "gender": "Female",
     "icon_image": "/images/wuwa/Zhezhi_Icon.webp",
-    "splash_image": "/images/wuwa/Zhezhi_Portrait.webp",
-    "splash_focus": "center 35%",
+    "splash_image": "/images/wuwa/Zhezhi_Cutout_Portrait.webp",
+    "splash_focus": "50% 42%",
     "quotes": [
       "My family's debt… It'll probably take me my whole life to pay it off by myself…",
       "I hope… that one day, I can spend all my time painting what I truly want, leaving a piece of the real me in this world.",
@@ -1478,6 +1747,9 @@
       "💸",
       "🍬",
       "🖌️"
-    ]
+    ],
+    "splash_full_images": {
+      "/images/wuwa/Zhezhi_Cutout_Portrait.webp": "/images/wuwa/Zhezhi_Full_Portrait.webp"
+    }
   }
 ]

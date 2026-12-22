@@ -23,6 +23,7 @@ import StatsModal from './StatsModal'
 import ShareButtons from './ShareButtons'
 import { KOFI_URL } from './KofiBanner'
 import GlobalStatsLine from './GlobalStatsLine'
+import PlayMore from './PlayMore'
 
 function getYesterdayStr(): string {
   const today = getEffectiveDate()
@@ -271,6 +272,8 @@ export default function Game() {
             isDebug={isDebug}
           />
         )}
+
+        {showResult && !isDebug && <PlayMore mode="classic" date={todayStr} />}
 
         {/* Related agents */}
         {showResult && relatedAgents && (

@@ -21,6 +21,7 @@ import SearchInput from './SearchInput'
 import ModeNav from './ModeNav'
 import { KOFI_URL } from './KofiBanner'
 import GlobalStatsLine from './GlobalStatsLine'
+import PlayMore from './PlayMore'
 
 export interface RenderChallengeProps {
   wrongGuesses: number
@@ -261,6 +262,8 @@ export default function GenericModeGame({
             onOpenStats={() => setStatsOpen(true)}
           />
         )}
+
+        {isOver && !isDebug && <PlayMore mode={mode} date={todayStr} />}
 
         {/* Guess history */}
         {guesses.length > 0 && (

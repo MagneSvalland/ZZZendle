@@ -12,42 +12,50 @@ interface Props {
   onGuess: (agentId: string) => void
 }
 
-// Matches agents whose name, or any word in it, starts with the query —
-// "a" lists the A-names rather than every name containing an "a", while
-// "anby" still finds "Soldier 0 - Anby". Names that start with the query
-// sort first. Prefix matching keeps even a single letter to about ten
-// results, so every match is shown (and only that many icons load) without
-// needing a result cap.
+// How well a name matches the query, best first: 0 = the name starts with it,
+// 1 = a later word does ("anby" finds "Soldier 0 - Anby"), 2 = it appears
+// anywhere in the name, so even one letter gives a list to browse. -1 = no
+// match. Icons come from one preloaded sprite, so long lists cost no requests.
 function matchRank(name: string, query: string): number {
   const n = name.toLowerCase()
   if (n.startsWith(query)) return 0
-  return n.split(/[\s-]+/).some(word => word.startsWith(query)) ? 1 : -1
+  if (n.split(/[\s-]+/).some(word => word.startsWith(query))) return 1
+  return n.includes(query) ? 2 : -1
 }
 
 export default function SearchInput({ agents, guessedIds, disabled, onGuess }: Props) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
-  const [highlighted, setHighlighted] = useState(0)
+  const [highlighted, setHighlighted] = useState(-1)
   const containerRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
 
   const q = query.trim().toLowerCase()
-  const displayed = !q ? [] : agents
-    .filter((agent) => !guessedIds.includes(agent.id))
+  const available = agents.filter((agent) => !guessedIds.includes(agent.id))
+  // An empty box lists everyone A-Z, to browse when no name comes to mind.
+  const displayed = !q ? available.sort((a, b) => a.name.localeCompare(b.name)) : available
     .map((agent) => {
       // Aliases (e.g. "Eldreda" for Sunbringer) count as a word match, so the
-      // agent's real name still sorts first when both match.
-      const aliasHit = agent.aliases?.some(alias => matchRank(alias, q) >= 0)
+      // agent's real name still sorts first when both match. Only word starts
+      // count: a hit in the middle of an unseen alias would look random.
+      const aliasHit = agent.aliases?.some(alias => [0, 1].includes(matchRank(alias, q)))
       const rank = matchRank(agent.name, q)
-      return { agent, rank: rank >= 0 ? rank : aliasHit ? 1 : -1 }
+      return { agent, rank: aliasHit && rank !== 0 ? 1 : rank }
     })
     .filter((m) => m.rank >= 0)
     .sort((a, b) => a.rank - b.rank)
     .map((m) => m.agent)
 
+  // Nothing is preselected while browsing, so Enter on an empty box never guesses.
   useEffect(() => {
-    setHighlighted(0)
-  }, [query])
+    setHighlighted(q ? 0 : -1)
+  }, [q])
+
+  function moveHighlight(to: number) {
+    setHighlighted(to)
+    listRef.current?.children[to]?.scrollIntoView({ block: 'nearest' })
+  }
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -62,23 +70,26 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
   function select(agent: Agent) {
     onGuess(agent.id)
     setQuery('')
+    setHighlighted(-1)
     setOpen(false)
     inputRef.current?.focus()
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {
     if (!open || displayed.length === 0) {
-      if (e.key === 'Enter' && displayed.length === 1) {
+      if (e.key === 'Enter' && q && displayed.length === 1) {
         select(displayed[0])
+      } else if (e.key === 'ArrowDown') {
+        setOpen(true)
       }
       return
     }
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      setHighlighted((h) => Math.min(h + 1, displayed.length - 1))
+      moveHighlight(Math.min(highlighted + 1, displayed.length - 1))
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      setHighlighted((h) => Math.max(h - 1, 0))
+      moveHighlight(Math.max(highlighted - 1, 0))
     } else if (e.key === 'Enter') {
       e.preventDefault()
       if (displayed[highlighted]) select(displayed[highlighted])
@@ -99,6 +110,7 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
           setOpen(true)
         }}
         onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
         onKeyDown={handleKeyDown}
         placeholder={disabled ? 'Game over' : IS_WUWA ? 'Search for a resonator…' : 'Search for an agent…'}
         className="
@@ -111,8 +123,8 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
         "
       />
 
-      {open && query.length > 0 && displayed.length > 0 && !disabled && (
-        <ul className="absolute z-50 mt-1.5 w-full rounded-xl border border-zinc-700/50 bg-zinc-900/95 shadow-2xl shadow-black/60 max-h-64 overflow-y-auto backdrop-blur-md">
+      {open && displayed.length > 0 && !disabled && (
+        <ul ref={listRef} className="absolute z-50 mt-1.5 w-full rounded-xl border border-zinc-700/50 bg-zinc-900/95 shadow-2xl shadow-black/60 max-h-64 overflow-y-auto backdrop-blur-md">
           {displayed.map((agent, i) => (
             <li key={agent.id}>
               <button
@@ -121,7 +133,7 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
                   e.preventDefault()
                   select(agent)
                 }}
-                onMouseEnter={() => setHighlighted(i)}
+                onMouseMove={() => setHighlighted(i)}
                 className={`
                   flex w-full items-center gap-3 px-4 py-2.5 text-left transition-all duration-150
                   ${i === highlighted

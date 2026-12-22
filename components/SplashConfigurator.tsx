@@ -80,7 +80,7 @@ function isSkinPortrait(agent: Agent, src: string): boolean {
 }
 
 function defaultFocusFor(agent: Agent): number {
-  return parseInt(agent.splash_focus?.match(/(\d+)/)?.[1] ?? '65')
+  return parseInt(agent.splash_focus?.match(/(\d+)%?$/)?.[1] ?? '65')
 }
 
 // ── Day card ───────────────────────────────────────────────────────────────

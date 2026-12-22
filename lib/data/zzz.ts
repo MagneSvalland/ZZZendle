@@ -1,0 +1,5 @@
+export { default as agents } from '@/data/agents.json'
+export { default as schedule } from '@/data/schedule.json'
+export { default as classicOverrides } from '@/data/classic-overrides.json'
+export { default as dailyPicks } from '@/data/daily-picks.json'
+export { default as iconSprite } from '@/data/agent-icon-sprite.json'

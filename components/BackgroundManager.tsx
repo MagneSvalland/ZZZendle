@@ -2,7 +2,7 @@
 
 import { storageKey } from '@/lib/game'
 import { useState, useEffect, useRef } from 'react'
-import { BACKGROUNDS, DEFAULT_KEY } from '@/lib/backgrounds'
+import { BACKGROUNDS, DEFAULT_KEY, backgroundVars } from '@/lib/backgrounds'
 import Snowfall from './Snowfall'
 
 const LS_KEY = storageKey('background')
@@ -17,7 +17,8 @@ const FORCE_KEY = storageKey('background-force-version')
 function applyBg(key: string) {
   const bg = BACKGROUNDS.find(b => b.key === key) ?? BACKGROUNDS[0]
   const el = document.getElementById('zzz-bg-image')
-  if (el) el.style.backgroundImage = `url("${bg.url}")`
+  if (!el) return
+  for (const [prop, value] of Object.entries(backgroundVars(bg))) el.style.setProperty(prop, value)
 }
 
 export default function BackgroundManager() {

@@ -7,9 +7,11 @@ import DevPanel from "@/components/DevPanel";
 import VisitorAnalytics from "@/components/VisitorAnalytics";
 import Footer from "@/components/Footer";
 import BackgroundManager from "@/components/BackgroundManager";
-import { DEFAULT_BG_URL } from "@/lib/backgrounds";
+import { DEFAULT_BG, backgroundVars } from "@/lib/backgrounds";
 import { SEASON_SCRIPT } from "@/lib/season";
 import { preload } from "react-dom";
+import type { CSSProperties } from "react";
+import GameSwitch from "@/components/GameSwitch";
 import { iconSprite as sprite } from "@/lib/gameData";
 import { SITE_URL } from "@/lib/links";
 import { SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "@/lib/seo";
@@ -38,8 +40,8 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   icons: IS_WUWA
-    ? { icon: '/images/wuwa/icon.svg' }
-    : { icon: '/icon.png', apple: '/apple-icon.png' },
+    ? { icon: '/images/wuwa/mark.svg', apple: '/images/wuwa/mark-180.png' }
+    : { icon: [{ url: '/favicon.ico', sizes: '48x48' }, '/icon.png'], apple: '/apple-icon.png' },
 };
 
 // Structured data so Google knows the site's name (also as "ZZZ Wordle") and
@@ -64,6 +66,8 @@ const jsonLd = {
     },
   ],
 };
+
+const DEFAULT_BG_VARS = backgroundVars(DEFAULT_BG)
 
 export default function RootLayout({
   children,
@@ -94,19 +98,19 @@ export default function RootLayout({
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
           <div
             id="zzz-bg-image"
-            className="absolute inset-0"
+            className="bg-image absolute inset-0"
             style={{
-              backgroundImage: `url("${DEFAULT_BG_URL}")`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundAttachment: 'fixed',
-            }}
+              backgroundImage: DEFAULT_BG_VARS['background-image'],
+              '--bg-x': DEFAULT_BG_VARS['--bg-x'],
+              '--bg-x-narrow': DEFAULT_BG_VARS['--bg-x-narrow'],
+            } as CSSProperties}
           />
           <div className="bg-shade absolute inset-0" />
         </div>
 
         <DevAuthProvider>
           <div className="relative z-10 flex flex-col flex-1">
+            <GameSwitch />
             {children}
           </div>
           <Footer />
