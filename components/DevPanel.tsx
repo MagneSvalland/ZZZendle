@@ -1,14 +1,14 @@
 'use client'
 
+import { GAME, storageKey } from '@/lib/game'
 import { useState, useEffect } from 'react'
 import { useDevAuth } from '@/contexts/DevAuthContext'
 import { getEffectiveDate, DEBUG_DATE_KEY } from '@/lib/date'
 import { getAgentForMode } from '@/lib/getAgentOfTheDay'
 import { SPLASH_SCHEDULE_EXT_KEY } from './SplashConfigurator'
-import agentsData from '@/data/agents.json'
+import { agents as allAgents } from '@/lib/gameData'
 import type { Agent } from '@/lib/types'
 
-const allAgents = agentsData as Agent[]
 const MODES = ['classic', 'emoji', 'quote', 'splash'] as const
 
 function getSplashAgent(date: string): Agent | null {
@@ -27,13 +27,13 @@ function stepDate(dateStr: string, days: number): string {
 }
 
 function clearGameStates(dateStr: string) {
-  localStorage.removeItem(`zzzendle-game-${dateStr}`)
+  localStorage.removeItem(`${GAME.storagePrefix}-game-${dateStr}`)
   for (const m of MODES) {
-    localStorage.removeItem(`zzzendle-${m}-game-${dateStr}`)
-    localStorage.removeItem(`zzzendle-debug-agent-${m}`)
+    localStorage.removeItem(`${GAME.storagePrefix}-${m}-game-${dateStr}`)
+    localStorage.removeItem(`${GAME.storagePrefix}-debug-agent-${m}`)
   }
   // also clear old global key if it exists
-  localStorage.removeItem('zzzendle-debug-agent')
+  localStorage.removeItem(storageKey('debug-agent'))
 }
 
 export default function DevPanel() {
@@ -46,7 +46,7 @@ export default function DevPanel() {
   useEffect(() => {
     setDate(getEffectiveDate())
     // Clean up legacy global debug key on mount
-    localStorage.removeItem('zzzendle-debug-agent')
+    localStorage.removeItem(storageKey('debug-agent'))
   }, [])
 
   // Keep date in sync when panel opens
@@ -145,8 +145,8 @@ export default function DevPanel() {
                       <button
                         onClick={() => {
                           const key = mode === 'classic'
-                            ? `zzzendle-game-${date}`
-                            : `zzzendle-${mode}-game-${date}`
+                            ? `${GAME.storagePrefix}-game-${date}`
+                            : `${GAME.storagePrefix}-${mode}-game-${date}`
                           localStorage.removeItem(key)
                           if (mode === 'splash') {
                             try {

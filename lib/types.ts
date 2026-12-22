@@ -1,4 +1,5 @@
-export type Rank = 'A' | 'S' | 'I'
+// Letters are ZZZ ranks, numbers are WuWa star ratings.
+export type Rank = 'A' | 'S' | 'I' | '4' | '5'
 export type Gender = 'Male' | 'Female'
 export type MatchResult = 'exact' | 'partial' | 'none'
 

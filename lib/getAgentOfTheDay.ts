@@ -1,23 +1,18 @@
-import scheduleData from '@/data/schedule.json'
-import agentsData from '@/data/agents.json'
-import classicOverridesData from '@/data/classic-overrides.json'
-import dailyPicksData from '@/data/daily-picks.json'
+import { agents, schedule, classicOverrides, dailyPicks, type FrozenPicks } from './gameData'
+import { GAME } from './game'
 import type { Agent } from './types'
 
-const schedule = scheduleData as Record<string, string>
-const agents = agentsData as Agent[]
-// Manual pins for classic mode (date -> agent id), checked before the seeded
+export type { FrozenPicks }
+
+// classicOverrides: manual pins for classic mode (date -> agent id), checked before the seeded
 // pick. Applied inside buildPickHistory (not layered on top of it) so the
 // pin still counts toward the 30-day cooldown for later dates.
-const classicOverrides = classicOverridesData as Record<string, string>
-
-export type FrozenPicks = Record<string, { classic: string | null; emoji: string | null; quote: string | null }>
-// Picks already shown to players (date -> agent ids), written by
+//
+// dailyPicks: picks already shown to players (date -> agent ids), written by
 // scripts/freeze-picks.ts from what is live on main. Any change to the data
 // (a new agent, a splash schedule edit) reshuffles every later seeded pick,
 // so a frozen day is never recomputed — otherwise a mid-day deploy swaps the
 // puzzle under people who already solved it.
-const dailyPicks = dailyPicksData as FrozenPicks
 
 export interface PickData {
   agents: Agent[]
@@ -66,7 +61,7 @@ function addDays(dateStr: string, n: number): string {
 
 const COOLDOWN_DAYS = 30
 // Always start from launch so every date shares the same historical context.
-const LAUNCH_DATE = '2026-06-20'
+const LAUNCH_DATE = GAME.launchDate
 
 // Agents got several quotes on this date. Before it, each agent's first quote
 // is used, so earlier days keep the line they were played with.

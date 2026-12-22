@@ -1,22 +1,24 @@
 'use client'
 
+import { storageKey } from '@/lib/game'
 import { useState, useEffect, useRef } from 'react'
-import { BACKGROUNDS, DEFAULT_KEY } from '@/lib/backgrounds'
+import { BACKGROUNDS, DEFAULT_KEY, backgroundVars } from '@/lib/backgrounds'
 import Snowfall from './Snowfall'
 
-const LS_KEY = 'zzzendle-background'
+const LS_KEY = storageKey('background')
 // Bumped whenever a new background should be force-shown to everyone once,
 // even visitors who already saved a different preference — otherwise a
 // returning visitor's old choice silently wins and they never see that a
 // new background exists unless they open the picker themselves. Set to the
 // new background's key so bumping it and adding the option happen together.
-const FORCE_VERSION = 'sunbringer'
-const FORCE_KEY = 'zzzendle-background-force-version'
+const FORCE_VERSION = DEFAULT_KEY
+const FORCE_KEY = storageKey('background-force-version')
 
 function applyBg(key: string) {
   const bg = BACKGROUNDS.find(b => b.key === key) ?? BACKGROUNDS[0]
   const el = document.getElementById('zzz-bg-image')
-  if (el) el.style.backgroundImage = `url("${bg.url}")`
+  if (!el) return
+  for (const [prop, value] of Object.entries(backgroundVars(bg))) el.style.setProperty(prop, value)
 }
 
 export default function BackgroundManager() {
@@ -69,7 +71,7 @@ export default function BackgroundManager() {
               title={bg.label}
               className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-150 ${
                 activeKey === bg.key
-                  ? 'border-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.5)]'
+                  ? 'border-yellow-400 shadow-[0_0_8px_rgb(var(--glow)/0.5)]'
                   : 'border-zinc-700 opacity-80 hover:border-zinc-500 hover:opacity-100'
               }`}
             >

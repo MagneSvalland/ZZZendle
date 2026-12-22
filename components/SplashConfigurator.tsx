@@ -1,14 +1,14 @@
 'use client'
 
+import { storageKey } from '@/lib/game'
 import { useState, useEffect, useMemo, type MouseEvent } from 'react'
-import agentsData from '@/data/agents.json'
+import { agents } from '@/lib/gameData'
 import type { Agent } from '@/lib/types'
 import { useDevAuth } from '@/contexts/DevAuthContext'
 import { addDays, contiguousExt, dropMismatchedSplash, portraitsByAgent, type SplashDayConfig, type SplashConfig } from '@/lib/scheduleLogic'
 import { SPLASH_ZOOM_LEVELS } from '@/lib/splashZoom'
 import { getEffectiveDate, isLocalOrigin } from '@/lib/date'
 
-const agents = agentsData as Agent[]
 // Populated at runtime from /api/schedule-data (see the mount effect below)
 // instead of a static JSON import. A build-time import is baked into the
 // bundle and can go stale relative to what's actually on disk — that's what
@@ -26,10 +26,10 @@ export type { SplashDayConfig, SplashConfig }
 const DEFAULT_FOCUS_X = 50
 const FOCUS_MIN = 25
 const FOCUS_MAX = 90
-export const SPLASH_CONFIG_KEY = 'zzzendle-splash-config'
-export const SPLASH_SCHEDULE_EXT_KEY = 'zzzendle-schedule-ext-splash'
-export const SPLASH_PENDING_REMOVE_KEY = 'zzzendle-schedule-pending-remove'
-export const SPLASH_AGENT_OVERRIDE_KEY = 'zzzendle-schedule-agent-override'
+export const SPLASH_CONFIG_KEY = storageKey('splash-config')
+export const SPLASH_SCHEDULE_EXT_KEY = storageKey('schedule-ext-splash')
+export const SPLASH_PENDING_REMOVE_KEY = storageKey('schedule-pending-remove')
+export const SPLASH_AGENT_OVERRIDE_KEY = storageKey('schedule-agent-override')
 
 // Every upcoming scheduled day, however far out — no artificial cutoff, so a
 // day you just added never silently falls out of view.
@@ -80,14 +80,14 @@ function isSkinPortrait(agent: Agent, src: string): boolean {
 }
 
 function defaultFocusFor(agent: Agent): number {
-  return parseInt(agent.splash_focus?.match(/(\d+)/)?.[1] ?? '65')
+  return parseInt(agent.splash_focus?.match(/(\d+)%?$/)?.[1] ?? '65')
 }
 
 // ── Day card ───────────────────────────────────────────────────────────────
 function FocusMarker({ x, y }: { x: number; y: number }) {
   return (
     <div
-      className="absolute w-2.5 h-2.5 -ml-[5px] -mt-[5px] rounded-full border-2 border-yellow-400 bg-yellow-400/40 shadow-[0_0_4px_rgba(250,204,21,0.9)] pointer-events-none"
+      className="absolute w-2.5 h-2.5 -ml-[5px] -mt-[5px] rounded-full border-2 border-yellow-400 bg-yellow-400/40 shadow-[0_0_4px_rgb(var(--glow)/0.9)] pointer-events-none"
       style={{ left: `${x}%`, top: `${y}%` }}
     />
   )
@@ -230,7 +230,7 @@ function DayCard({
                   type="button"
                   onClick={(e) => handlePortraitClick(e, lockedSrc)}
                   title="Click to set zoom focus"
-                  className="relative w-12 aspect-[5/8] rounded overflow-hidden border-2 border-yellow-400 shadow-[0_0_10px_rgba(250,204,21,0.5)] cursor-crosshair"
+                  className="relative w-12 aspect-[5/8] rounded overflow-hidden border-2 border-yellow-400 shadow-[0_0_10px_rgb(var(--glow)/0.5)] cursor-crosshair"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={lockedSrc} alt="" className="w-full h-full object-cover object-top pointer-events-none" />
@@ -255,7 +255,7 @@ function DayCard({
                       title={`${portraitName(agent, src)} — click to set zoom focus`}
                       className={`relative w-12 aspect-[5/8] rounded overflow-hidden border-2 transition-all duration-150 cursor-crosshair ${
                         isActive
-                          ? 'border-yellow-400 shadow-[0_0_10px_rgba(250,204,21,0.5)]'
+                          ? 'border-yellow-400 shadow-[0_0_10px_rgb(var(--glow)/0.5)]'
                           : 'border-zinc-700 hover:border-zinc-400 opacity-70 hover:opacity-100'
                       }`}
                     >

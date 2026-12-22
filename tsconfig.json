@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "active-game-data": ["./lib/data/zzz"]
     }
   },
   "include": [
@@ -28,6 +29,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
+    ".next-wuwa/types/**/*.ts",
+    ".next-wuwa/dev/types/**/*.ts",
     "**/*.mts"
   ],
   "exclude": ["node_modules"]

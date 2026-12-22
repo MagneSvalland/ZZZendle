@@ -1,0 +1,5 @@
+export { default as agents } from '@/data/wuwa/agents.json'
+export { default as schedule } from '@/data/wuwa/schedule.json'
+export { default as classicOverrides } from '@/data/wuwa/classic-overrides.json'
+export { default as dailyPicks } from '@/data/wuwa/daily-picks.json'
+export { default as iconSprite } from '@/data/wuwa/agent-icon-sprite.json'

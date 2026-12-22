@@ -1,10 +1,11 @@
 'use client'
 
+import { storageKey } from '@/lib/game'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { isSeasonActive } from '@/lib/season'
 
-const LS_KEY = 'zzzendle-snow'
+const LS_KEY = storageKey('snow')
 
 type Flake = { x: number; y: number; r: number; speed: number; drift: number; phase: number; alpha: number }
 

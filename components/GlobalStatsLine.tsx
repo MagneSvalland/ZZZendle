@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME } from '@/lib/game'
 import { useEffect, useState } from 'react'
 import type { GlobalSummary } from '@/lib/globalStats'
 
@@ -8,7 +9,7 @@ import type { GlobalSummary } from '@/lib/globalStats'
 // visits only GET. Renders nothing while loading, when the stats backend
 // isn't configured (e.g. local dev without Redis) or when a request fails.
 
-const sentKey = (mode: string, date: string) => `zzzendle-stats-sent-${mode}-${date}`
+const sentKey = (mode: string, date: string) => `${GAME.storagePrefix}-stats-sent-${mode}-${date}`
 
 export default function GlobalStatsLine({
   mode,

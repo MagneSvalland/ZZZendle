@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseHash, summarize } from './globalStats'
+import { parseHash, statsKey, summarize } from './globalStats'
 
 describe('parseHash', () => {
   it('turns a flat HGETALL reply into a histogram', () => {
@@ -43,5 +43,12 @@ describe('summarize', () => {
 
   it('flags a solo best result', () => {
     expect(summarize({ '1': 1, '4': 30 }, 1)).toMatchObject({ bestShare: null, soloBest: true })
+  })
+})
+
+describe('statsKey', () => {
+  it('keeps the original ZZZ keys and separates WuWa, so both can share a database', () => {
+    expect(statsKey('classic', '2026-12-22', false)).toBe('stats:classic:2026-12-22')
+    expect(statsKey('classic', '2026-12-22', true)).toBe('wuwa:stats:classic:2026-12-22')
   })
 })

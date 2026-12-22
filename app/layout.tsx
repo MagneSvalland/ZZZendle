@@ -1,15 +1,18 @@
+import { GAME, IS_WUWA } from '@/lib/game'
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Saira } from "next/font/google";
 import "./globals.css";
 import { DevAuthProvider } from "@/contexts/DevAuthContext";
 import DevPanel from "@/components/DevPanel";
 import VisitorAnalytics from "@/components/VisitorAnalytics";
 import Footer from "@/components/Footer";
 import BackgroundManager from "@/components/BackgroundManager";
-import { DEFAULT_BG_URL } from "@/lib/backgrounds";
+import { DEFAULT_BG, backgroundVars } from "@/lib/backgrounds";
 import { SEASON_SCRIPT } from "@/lib/season";
 import { preload } from "react-dom";
-import sprite from "@/data/agent-icon-sprite.json";
+import type { CSSProperties } from "react";
+import GameSwitch from "@/components/GameSwitch";
+import { iconSprite as sprite } from "@/lib/gameData";
 import { SITE_URL } from "@/lib/links";
 import { SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "@/lib/seo";
 
@@ -23,16 +26,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// WuWa theme only (globals.css). Not preloaded, so the ZZZ site never downloads it.
+const saira = Saira({
+  variable: "--font-saira",
+  subsets: ["latin"],
+  preload: false,
+});
+
 // Pages set their own title/canonical/Open Graph via pageMetadata (lib/seo.ts).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
-  icons: {
-    icon: '/icon.png',
-    apple: '/apple-icon.png',
-  },
+  icons: IS_WUWA
+    ? { icon: '/images/wuwa/mark.svg', apple: '/images/wuwa/mark-180.png' }
+    : { icon: [{ url: '/favicon.ico', sizes: '48x48' }, '/icon.png'], apple: '/apple-icon.png' },
 };
 
 // Structured data so Google knows the site's name (also as "ZZZ Wordle") and
@@ -43,7 +52,7 @@ const jsonLd = {
     {
       "@type": "WebSite",
       name: SITE_NAME,
-      alternateName: ["ZZZ Wordle", "Zenless Zone Zero Wordle"],
+      alternateName: [`${GAME.shortName} Wordle`, `${GAME.gameName} Wordle`],
       url: SITE_URL,
     },
     {
@@ -58,6 +67,8 @@ const jsonLd = {
   ],
 };
 
+const DEFAULT_BG_VARS = backgroundVars(DEFAULT_BG)
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -70,7 +81,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-game={GAME.id}
+      className={`${geistSans.variable} ${geistMono.variable} ${saira.variable} h-full antialiased`}
       // SEASON_SCRIPT adds data-season before React hydrates.
       suppressHydrationWarning
     >
@@ -86,19 +98,19 @@ export default function RootLayout({
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
           <div
             id="zzz-bg-image"
-            className="absolute inset-0"
+            className="bg-image absolute inset-0"
             style={{
-              backgroundImage: `url("${DEFAULT_BG_URL}")`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundAttachment: 'fixed',
-            }}
+              backgroundImage: DEFAULT_BG_VARS['background-image'],
+              '--bg-x': DEFAULT_BG_VARS['--bg-x'],
+              '--bg-x-narrow': DEFAULT_BG_VARS['--bg-x-narrow'],
+            } as CSSProperties}
           />
-          <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.75)' }} />
+          <div className="bg-shade absolute inset-0" />
         </div>
 
         <DevAuthProvider>
           <div className="relative z-10 flex flex-col flex-1">
+            <GameSwitch />
             {children}
           </div>
           <Footer />

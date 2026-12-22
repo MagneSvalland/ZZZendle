@@ -1,10 +1,11 @@
+import { GAME } from '@/lib/game'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   path: '/privacy',
   title: 'Privacy Policy',
-  description: 'How ZZZendle handles data: what is stored in your browser, what analytics are collected and who to contact.',
+  description: `How ${GAME.siteName} handles data: what is stored in your browser, what analytics are collected and who to contact.`,
 })
 
 const CONTACT_EMAIL = 'magne.svalland@outlook.com'
@@ -30,13 +31,13 @@ export default function PrivacyPage() {
         <p className="mt-1 text-xs text-zinc-500">Last updated: {LAST_UPDATED}</p>
 
         <p className="mt-4">
-          ZZZendle is a free, non-commercial fan game. It has no accounts, no ads and no tracking cookies.
+          {GAME.siteName} is a free, non-commercial fan game. It has no accounts, no ads and no tracking cookies.
           This page explains the little data that is handled when you play.
         </p>
 
         <Section title="Who is responsible">
           <p>
-            ZZZendle is run by Magne Svalland, Norway. Contact:{' '}
+            {GAME.siteName} is run by Magne Svalland, Norway. Contact:{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-yellow-500/80 hover:text-yellow-300 transition-colors">
               {CONTACT_EMAIL}
             </a>

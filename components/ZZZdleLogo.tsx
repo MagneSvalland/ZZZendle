@@ -1,3 +1,5 @@
+import { IS_WUWA } from '@/lib/game'
+
 interface Props {
   className?: string
   zSize?: string
@@ -8,6 +10,7 @@ export default function ZZZdleLogo({
   zSize = 'text-4xl',
   dleSize = 'text-4xl',
 }: Props) {
+  if (IS_WUWA) return <WuWandleLogo />
   // Rendered as the page's <h1> — it's the only heading at the top of each
   // game page (each page shows exactly one logo).
   return (
@@ -25,6 +28,36 @@ export default function ZZZdleLogo({
       >
         endle
       </span>
+    </h1>
+  )
+}
+
+const MARK_STAR = 'M32 3Q36.6 26.4 54 31Q36.6 35.6 32 62Q27.4 35.6 10 31Q27.4 26.4 32 3Z'
+
+// WuWa wordmark: a Tacet Mark style star in front of the name.
+function WuWandleLogo() {
+  return (
+    <h1 aria-label="WuWandle" className="flex items-center leading-none select-none font-semibold uppercase text-2xl sm:text-4xl">
+      {/* Same drawing as public/images/wuwa/mark.svg (the favicon) */}
+      <svg aria-hidden="true" viewBox="0 0 64 64" className="mr-[0.15em] h-[1.25em] w-[1.25em] sm:mr-[0.2em] sm:h-[1.5em] sm:w-[1.5em] shrink-0 drop-shadow-[0_0_6px_rgb(var(--glow)/0.45)]">
+        <mask id="wuwa-gap">
+          <rect width="64" height="64" fill="#fff" />
+          <path d={MARK_STAR} fill="#000" stroke="#000" strokeWidth="3.4" />
+        </mask>
+        <path
+          mask="url(#wuwa-gap)"
+          fill="#fff"
+          d="M15.5 15Q18.5 28 29.5 31Q18.5 34 15.5 50.5Q12.5 34 1.5 31Q12.5 28 15.5 15ZM48.5 15Q51.5 28 62.5 31Q51.5 34 48.5 50.5Q45.5 34 34.5 31Q45.5 28 48.5 15Z"
+        />
+        <path
+          className="fill-yellow-400"
+          fillRule="evenodd"
+          d={`${MARK_STAR}M32 18Q34.4 28.6 42.5 31Q34.4 33.4 32 47Q29.6 33.4 21.5 31Q29.6 28.6 32 18Z`}
+        />
+        <path className="wuwa-gem" d="M32 24.5l2.6 6.5-2.6 8.5-2.6-8.5z" fill="rgb(var(--glow-2))" />
+      </svg>
+      <span aria-hidden="true" className="text-white" style={{ letterSpacing: '0.08em' }}>WuWa</span>
+      <span aria-hidden="true" className="text-yellow-400" style={{ letterSpacing: '0.08em' }}>ndle</span>
     </h1>
   )
 }

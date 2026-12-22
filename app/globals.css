@@ -3,6 +3,9 @@
 :root {
   --background: #0a0a0f;
   --foreground: #e8eaf0;
+  /* Accent glows, as RGB channels: rgb(var(--glow) / 0.5) */
+  --glow: 250 204 21;
+  --glow-2: 163 230 53;
 }
 
 @theme inline {
@@ -29,8 +32,8 @@ body::before {
     0deg,
     transparent,
     transparent 2px,
-    rgba(250, 204, 21, 0.008) 2px,
-    rgba(250, 204, 21, 0.008) 4px
+    rgb(var(--glow) / 0.008) 2px,
+    rgb(var(--glow) / 0.008) 4px
   );
   pointer-events: none;
   z-index: 9999;
@@ -42,17 +45,21 @@ body::before {
 @keyframes logo-pulse {
   0%, 100% {
     text-shadow:
-      0 0 18px rgba(250, 204, 21, 0.55),
-      0 0 40px rgba(250, 204, 21, 0.25),
-      0 0 80px rgba(163, 230, 53, 0.14);
+      0 0 18px rgb(var(--glow) / 0.55),
+      0 0 40px rgb(var(--glow) / 0.25),
+      0 0 80px rgb(var(--glow-2) / 0.14);
   }
   50% {
     text-shadow:
-      0 0 28px rgba(250, 204, 21, 0.85),
-      0 0 60px rgba(250, 204, 21, 0.45),
-      0 0 110px rgba(163, 230, 53, 0.28);
+      0 0 28px rgb(var(--glow) / 0.85),
+      0 0 60px rgb(var(--glow) / 0.45),
+      0 0 110px rgb(var(--glow-2) / 0.28);
   }
 }
+
+@keyframes popup-in { from { opacity: 0; transform: translateY(110%); } }
+.popup-in { animation: popup-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .popup-in { animation: none; } }
 
 @keyframes row-in {
   from { opacity: 0; transform: translateX(-14px); }
@@ -74,13 +81,13 @@ body::before {
 @keyframes logo-img-glow {
   0%, 100% {
     filter: brightness(0) invert(1)
-      drop-shadow(0 0 8px rgba(250, 204, 21, 0.50))
-      drop-shadow(0 0 18px rgba(250, 204, 21, 0.22));
+      drop-shadow(0 0 8px rgb(var(--glow) / 0.50))
+      drop-shadow(0 0 18px rgb(var(--glow) / 0.22));
   }
   50% {
     filter: brightness(0) invert(1)
-      drop-shadow(0 0 14px rgba(250, 204, 21, 0.80))
-      drop-shadow(0 0 32px rgba(250, 204, 21, 0.38));
+      drop-shadow(0 0 14px rgb(var(--glow) / 0.80))
+      drop-shadow(0 0 32px rgb(var(--glow) / 0.38));
   }
 }
 
@@ -110,3 +117,146 @@ body::before {
 /* Seasonal decorations: only shown when <html data-season="xmas"> (lib/season.ts). */
 .xmas-only { display: none; }
 [data-season="xmas"] .xmas-only { display: block; }
+
+/* Page background image, positioned per image (lib/backgrounds.ts). */
+.bg-image {
+  background-size: cover;
+  background-position: var(--bg-x, 50%) center;
+  background-attachment: fixed;
+}
+@media (max-aspect-ratio: 1/1) {
+  .bg-image { background-position-x: var(--bg-x-narrow, 50%); }
+}
+
+/* Darkens the page background image so text stays readable. */
+.bg-shade { background: rgba(0, 0, 0, 0.75); }
+
+/* ─── Wuthering Waves theme (<html data-game="wuwa">) ───────────────────
+   Re-points the palette the shared components already use: "yellow" becomes
+   pale gold, "zinc" a sea-dark ink. Then the shapes: square corners, hairlines
+   and bracketed panels, like the game's own menus. */
+
+[data-game="wuwa"] {
+  color-scheme: dark;
+  --background: #071016;
+  --foreground: #e6edee;
+  --glow: 226 200 140;
+  --glow-2: 127 214 220;
+
+  --color-yellow-300: #f2e2b9;
+  --color-yellow-400: #e2c88c;
+  --color-yellow-500: #cfb071;
+  --color-yellow-600: #a88b52;
+  --color-yellow-950: #2b2415;
+  --color-amber-300: #a9e6ea;
+  --color-amber-400: #7fd6dc;
+  --color-amber-500: #55b9c1;
+
+  --color-zinc-300: #c9d6d9;
+  --color-zinc-400: #9db0b5;
+  --color-zinc-500: #7b9097;
+  --color-zinc-600: #627780;
+  --color-zinc-700: #2f444c;
+  --color-zinc-800: #172830;
+  --color-zinc-900: #0d1b22;
+  --color-zinc-950: #081318;
+
+  --color-green-700: #1f7a68;
+  --color-red-700: #7d2f3b;
+
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+}
+
+[data-game="wuwa"] body {
+  font-family: var(--font-saira), Arial, Helvetica, sans-serif;
+}
+
+[data-game="wuwa"] .bg-shade {
+  background:
+    linear-gradient(180deg, rgba(5, 13, 18, 0.35), rgba(5, 13, 18, 0.1) 30%, rgba(5, 13, 18, 0.5));
+}
+
+/* Small print stays readable on top of bright art. */
+[data-game="wuwa"] footer {
+  background: linear-gradient(transparent, rgba(5, 13, 18, 0.8) 45%);
+}
+
+[data-game="wuwa"] .game-panel {
+  position: relative;
+  border-color: rgb(157 176 181 / 0.16);
+  background: rgba(8, 19, 24, 0.74);
+}
+
+/* Corner brackets */
+[data-game="wuwa"] .game-panel::before,
+[data-game="wuwa"] .game-panel::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--color-yellow-400);
+  pointer-events: none;
+}
+[data-game="wuwa"] .game-panel::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+[data-game="wuwa"] .game-panel::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+
+/* Mode tabs: a plain row with a lit underline instead of a pill bar */
+[data-game="wuwa"] .mode-nav {
+  gap: 0;
+  padding: 0;
+  border-width: 0 0 1px;
+  background: transparent;
+  backdrop-filter: none;
+}
+[data-game="wuwa"] .mode-nav a {
+  position: relative;
+  padding: 0.6rem clamp(0.7rem, 3vw, 1.5rem);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  letter-spacing: 0.04em;
+}
+[data-game="wuwa"] .mode-nav a[aria-current="page"] {
+  background: linear-gradient(0deg, rgb(var(--glow) / 0.14), transparent 75%);
+}
+[data-game="wuwa"] .mode-nav a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--color-yellow-400);
+}
+
+/* Guess tiles: one cut corner */
+[data-game="wuwa"] .guess-tile {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+
+@media (max-width: 639px) {
+  [data-game="wuwa"] .mode-nav { flex-wrap: nowrap; }
+  [data-game="wuwa"] .mode-nav a { flex-direction: column; gap: 0.25rem; padding-inline: 0.55rem; font-size: 0.8rem; letter-spacing: 0; }
+  [data-game="wuwa"] .mode-nav svg { width: 1.4em; height: 1.4em; }
+  /* "Broadblade" has to fit on one line */
+  [data-game="wuwa"] .guess-tile { padding-inline: 1px; font-size: 9.5px; letter-spacing: -0.01em; }
+}
+
+@keyframes wuwa-wave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+@keyframes wuwa-gem { 50% { opacity: 0.45; } }
+
+.wuwa-wave rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wuwa-wave 2.6s ease-in-out infinite;
+}
+.wuwa-gem { animation: wuwa-gem 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wuwa-wave rect, .wuwa-gem { animation: none; }
+}

@@ -4,6 +4,16 @@
 // into just an average and a "top X%" before responding. The raw counts never
 // leave the server, so the size of the player base isn't exposed.
 
+import { IS_WUWA } from './game'
+
+/**
+ * Redis key of one mode's histogram for one day. Both sites can share a
+ * database: ZZZ keeps its original keys, WuWa gets its own prefix.
+ */
+export function statsKey(mode: string, date: string, wuwa = IS_WUWA): string {
+  return `${wuwa ? 'wuwa:' : ''}stats:${mode}:${date}`
+}
+
 export type Histogram = Record<string, number>
 
 export interface GlobalSummary {

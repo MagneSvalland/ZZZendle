@@ -1,11 +1,12 @@
+import { GAME } from '@/lib/game'
 import EndlessGame from '@/components/EndlessGame'
 import AboutSection from '@/components/AboutSection'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   path: '/endless',
-  title: 'Endless Mode – Unlimited Zenless Zone Zero Wordle',
-  description: 'Play unlimited rounds of the Zenless Zone Zero guessing game with a random agent every time. No daily limit.',
+  title: `Endless Mode – Unlimited ${GAME.gameName} Wordle`,
+  description: `Play unlimited rounds of the ${GAME.gameName} guessing game with a random ${GAME.noun} every time. No daily limit.`,
 })
 
 export default function EndlessPage() {

@@ -4,12 +4,11 @@ import { writeFile } from 'fs/promises'
 import path from 'path'
 import { promisify } from 'util'
 import { compactFutureSchedule, dropMismatchedSplash, portraitsByAgent, remapDates } from '@/lib/scheduleLogic'
-import agentsData from '@/data/agents.json'
+import { agents, DATA_DIR } from '@/lib/gameData'
+import { IS_WUWA } from '@/lib/game'
 import { getEffectiveDate } from '@/lib/date'
 import { isDevRequest } from '@/lib/devAuth'
 import type { Agent } from '@/lib/types'
-
-const agents = agentsData as Agent[]
 
 const execAsync = promisify(exec)
 
@@ -22,8 +21,8 @@ export async function POST(req: NextRequest) {
   const overrides: Record<string, string> = agentOverride ?? {}
 
   const root = path.join(process.cwd())
-  const splashPath = path.join(root, 'data', 'splash-config.json')
-  const schedulePath = path.join(root, 'data', 'schedule.json')
+  const splashPath = path.join(root, DATA_DIR, 'splash-config.json')
+  const schedulePath = path.join(root, DATA_DIR, 'schedule.json')
 
   // Set once the data files are written — a later git failure must still
   // tell the client its staged days landed, or a retry re-adds them.
@@ -76,6 +75,9 @@ export async function POST(req: NextRequest) {
       await writeFile(schedulePath, JSON.stringify(sorted, null, 2))
     }
     written = true
+
+    // The WuWa version is local only: save the files, never commit or push.
+    if (IS_WUWA) return NextResponse.json({ ok: true })
 
     // Lock today's and tomorrow's classic/emoji/quote answers (from what is
     // live on main) before this schedule change ships — a new splash agent

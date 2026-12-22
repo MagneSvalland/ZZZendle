@@ -1,5 +1,7 @@
 'use client'
 
+import SectionDivider from './SectionDivider'
+import { GAME, storageKey, IS_WUWA } from '@/lib/game'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import Image from 'next/image'
 import type { Agent, GameState, GuessComparison, StreakData } from '@/lib/types'
@@ -10,7 +12,7 @@ import { loadStats, recordResult, getPuzzleNumber, buildShareText, computeNextSt
 import { getEffectiveDate } from '@/lib/date'
 import { loadTileScheme, saveTileScheme, TILE_SCHEMES, DEFAULT_TILE_SCHEME, type TileColorScheme } from '@/lib/tileColorScheme'
 import SocialLinks from './SocialLinks'
-import agentsRaw from '@/data/agents.json'
+import { agents as allAgents } from '@/lib/gameData'
 import SearchInput from './SearchInput'
 import GuessList from './GuessList'
 import AgentIcon from './AgentIcon'
@@ -21,8 +23,7 @@ import StatsModal from './StatsModal'
 import ShareButtons from './ShareButtons'
 import { KOFI_URL } from './KofiBanner'
 import GlobalStatsLine from './GlobalStatsLine'
-
-const allAgents = agentsRaw as Agent[]
+import PlayMore from './PlayMore'
 
 function getYesterdayStr(): string {
   const today = getEffectiveDate()
@@ -75,8 +76,8 @@ export default function Game() {
     setYesterdayAgent(getAgentForMode('classic', getYesterdayStr()))
     setTileScheme(loadTileScheme())
 
-    const debugId = localStorage.getItem('zzzendle-debug-agent-classic')
-    const gk = debugId ? 'zzzendle-debug-classic-game' : `zzzendle-game-${today}`
+    const debugId = localStorage.getItem(storageKey('debug-agent-classic'))
+    const gk = debugId ? storageKey('debug-classic-game') : `${GAME.storagePrefix}-game-${today}`
     gameKeyRef.current = gk
 
     if (debugId) {
@@ -95,7 +96,7 @@ export default function Game() {
         setGuesses(state.guesses)
         setStatus(state.status)
       }
-      const savedStreak = localStorage.getItem('zzzendle-streak')
+      const savedStreak = localStorage.getItem(storageKey('streak'))
       if (savedStreak) setStreakData(JSON.parse(savedStreak))
       setStats(loadStats('classic'))
     } catch { /* ignore */ }
@@ -111,7 +112,7 @@ export default function Game() {
     if (isDebug) return
     const updated = computeNextStreak(currentStreak, won, today)
     setStreakData(updated)
-    localStorage.setItem('zzzendle-streak', JSON.stringify(updated))
+    localStorage.setItem(storageKey('streak'), JSON.stringify(updated))
   }
 
   function handleGuess(agentId: string) {
@@ -132,7 +133,7 @@ export default function Game() {
         statsRecordedRef.current = true
         setStats(recordResult('classic', true, newGuesses.length))
       }
-      window.dispatchEvent(new CustomEvent('zzzendle-mode-complete'))
+      window.dispatchEvent(new CustomEvent(storageKey('mode-complete')))
     }
   }
 
@@ -141,8 +142,8 @@ export default function Game() {
     const eligible = allAgents.filter(a => !recentIds.has(a.id))
     const pool = eligible.length > 0 ? eligible : allAgents
     const pick = pool[Math.floor(Math.random() * pool.length)]
-    localStorage.setItem('zzzendle-debug-agent-classic', pick.id)
-    localStorage.removeItem('zzzendle-debug-classic-game')
+    localStorage.setItem(storageKey('debug-agent-classic'), pick.id)
+    localStorage.removeItem(storageKey('debug-classic-game'))
     window.location.reload()
   }
 
@@ -169,7 +170,7 @@ export default function Game() {
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4">
         <ZZZdleLogo />
         <p className="text-zinc-400 text-center">
-          No agent scheduled for today ({todayStr}).
+          No {GAME.noun} scheduled for today ({todayStr}).
           <br />
           Add an entry to <code className="text-yellow-400">data/schedule.json</code> to continue.
         </p>
@@ -193,9 +194,9 @@ export default function Game() {
     <div className="flex-1 flex items-start justify-center px-4 py-8 sm:py-12">
       <div className="
         w-full max-w-5xl flex flex-col gap-6
-        rounded-2xl border border-yellow-500/10
+        game-panel rounded-2xl border border-yellow-500/10
         bg-white/[0.018] backdrop-blur-sm
-        shadow-[0_0_60px_rgba(250,204,21,0.04),0_0_120px_rgba(163,230,53,0.02)]
+        shadow-[0_0_60px_rgb(var(--glow)/0.04),0_0_120px_rgb(var(--glow-2)/0.02)]
         p-4 sm:p-8
       ">
         {/* Header */}
@@ -236,14 +237,14 @@ export default function Game() {
         {/* Mode navigation */}
         <ModeNav />
 
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-zinc-700/60 to-transparent" />
+        <SectionDivider />
 
         {/* Prompt */}
         {!showResult && (
           <div className="text-center">
             <p className="text-zinc-300 text-sm">
               Guess today&apos;s{' '}
-              <span className="text-yellow-400 font-semibold">Zenless Zone Zero</span> agent
+              <span className="text-yellow-400 font-semibold">{GAME.gameName}</span> {GAME.noun}
             </p>
           </div>
         )}
@@ -272,6 +273,8 @@ export default function Game() {
           />
         )}
 
+        {showResult && !isDebug && <PlayMore mode="classic" date={todayStr} />}
+
         {/* Related agents */}
         {showResult && relatedAgents && (
           <RelatedAgentsPanel targetAgent={targetAgent} related={relatedAgents} />
@@ -288,25 +291,29 @@ export default function Game() {
             <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendExact}`} />
             Exact match
           </span>
-          <span className="flex items-center gap-1.5">
-            <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendPartial}`} />
-            Partial match
-          </span>
+          {!IS_WUWA && (
+            <span className="flex items-center gap-1.5">
+              <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendPartial}`} />
+              Partial match
+            </span>
+          )}
           <span className="flex items-center gap-1.5">
             <span className={`w-3 h-3 rounded-sm inline-block ${TILE_SCHEMES[tileScheme].legendNone}`} />
             No match
           </span>
-          <button
-            type="button"
-            onClick={() => {
-              const next = tileScheme === 'vivid' ? 'classic' : 'vivid'
-              setTileScheme(next)
-              saveTileScheme(next)
-            }}
-            className="text-zinc-600 hover:text-yellow-400 transition-colors underline decoration-dotted"
-          >
-            {tileScheme === 'vivid' ? 'Miss the old yellow/gray colors? Switch back' : 'Prefer the new colors? Switch back'}
-          </button>
+          {!IS_WUWA && (
+            <button
+              type="button"
+              onClick={() => {
+                const next = tileScheme === 'vivid' ? 'classic' : 'vivid'
+                setTileScheme(next)
+                saveTileScheme(next)
+              }}
+              className="text-zinc-600 hover:text-yellow-400 transition-colors underline decoration-dotted"
+            >
+              {tileScheme === 'vivid' ? 'Miss the old yellow/gray colors? Switch back' : 'Prefer the new colors? Switch back'}
+            </button>
+          )}
         </div>
 
         {/* Stats modal */}
@@ -374,7 +381,7 @@ function ResultPanel({
     <div
       className={`w-full rounded-xl border p-6 flex flex-col sm:flex-row items-center gap-6 ${
         won
-          ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_30px_rgba(250,204,21,0.05)]'
+          ? 'border-yellow-500/30 bg-yellow-950/10 shadow-[0_0_30px_rgb(var(--glow)/0.05)]'
           : 'border-red-500/35 bg-red-950/15'
       }`}
     >
@@ -417,7 +424,7 @@ function ResultPanel({
           <>
             <div className="text-red-400 font-black text-xl tracking-tight">Better luck tomorrow</div>
             <div className="text-zinc-400 text-sm">
-              Today&apos;s agent was{' '}
+              Today&apos;s {GAME.noun} was{' '}
               <span className="text-white font-semibold">{targetAgent.name}</span>
             </div>
           </>
@@ -428,7 +435,7 @@ function ResultPanel({
             targetAgent.faction,
             targetAgent.attribute,
             targetAgent.specialty,
-            `${targetAgent.rank}-Rank`,
+            GAME.rankLabel(targetAgent.rank),
             targetAgent.gender,
           ].map((attr) => (
             <span
@@ -440,7 +447,7 @@ function ResultPanel({
           ))}
         </div>
 
-        <p className="text-zinc-400 text-xs mt-1">Come back tomorrow for the next agent!</p>
+        <p className="text-zinc-400 text-xs mt-1">Come back tomorrow for the next {GAME.noun}!</p>
         <div className="flex gap-2 mt-2 flex-wrap">
           {shareText && <ShareButtons shareText={shareText} />}
           <button
@@ -476,15 +483,15 @@ function RelatedAgentsPanel({
 }) {
   const sections = [
     { label: `Other ${targetAgent.faction}`, agents: related.faction },
-    { label: `Other ${targetAgent.attribute} agents`, agents: related.attribute },
-    { label: `Other ${targetAgent.specialty} agents`, agents: related.specialty },
+    { label: `Other ${targetAgent.attribute} ${GAME.noun}s`, agents: related.attribute },
+    { label: `Other ${targetAgent.specialty} ${GAME.noun}s`, agents: related.specialty },
   ].filter(s => s.agents.length > 0)
 
   if (sections.length === 0) return null
 
   return (
     <div className="w-full flex flex-col gap-3">
-      <div className="text-[10px] text-zinc-400 uppercase tracking-wider px-1">Related agents</div>
+      <div className="text-[10px] text-zinc-400 uppercase tracking-wider px-1">Related {GAME.noun}s</div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {sections.map(({ label, agents }) => (
           <div key={label} className="bg-zinc-900/50 rounded-xl border border-zinc-800/60 p-3.5">
@@ -499,7 +506,7 @@ function RelatedAgentsPanel({
                     <AgentIcon agent={agent} sizes="28px" />
                   </div>
                   <span className="text-xs text-zinc-300 truncate">{agent.name}</span>
-                  <span className="ml-auto text-[10px] text-zinc-600 shrink-0">{agent.rank}</span>
+                  <span className="ml-auto text-[10px] text-zinc-600 shrink-0">{IS_WUWA ? GAME.rankLabel(agent.rank) : agent.rank}</span>
                 </div>
               ))}
             </div>

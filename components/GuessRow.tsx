@@ -1,5 +1,6 @@
 'use client'
 
+import { GAME } from '@/lib/game'
 import AgentIcon from './AgentIcon'
 import type { Agent, GuessComparison, MatchResult } from '@/lib/types'
 import { TILE_SCHEMES, DEFAULT_TILE_SCHEME, type TileColorScheme } from '@/lib/tileColorScheme'
@@ -31,13 +32,16 @@ function Tile({
 }) {
   const preset = TILE_SCHEMES[scheme]
   const color = preset[result]
+  const icon = GAME.valueIcon(value)
   return (
     <div className="flex flex-col gap-1 items-center" style={{ perspective: '600px' }}>
       <span className={LABEL}>{label}</span>
       <div
-        className={`tile-pop ${TILE_BASE} ${wide ? TILE_W_WIDE : TILE_W} ${preset.tileShadow} ${color}`}
+        className={`tile-pop guess-tile ${TILE_BASE} ${wide ? TILE_W_WIDE : TILE_W} ${preset.tileShadow} ${color}`}
         style={{ animationDelay: `${delay}ms` }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {icon && <img src={icon} alt="" className="mb-0.5 h-5 w-5 object-contain sm:h-6 sm:w-6" />}
         <span className={`${TILE_TEXT} ${preset.textShadow}`}>{value}</span>
       </div>
     </div>
@@ -64,7 +68,7 @@ function ReleaseTile({
   return (
     <div className="flex flex-col gap-1 items-center" style={{ perspective: '600px' }}>
       <span className={LABEL}>Version</span>
-      <div className={`tile-pop ${TILE_BASE} ${TILE_W} ${preset.tileShadow} ${color}`} style={{ animationDelay: `${delay}ms` }}>
+      <div className={`tile-pop guess-tile ${TILE_BASE} ${TILE_W} ${preset.tileShadow} ${color}`} style={{ animationDelay: `${delay}ms` }}>
         <span className={`leading-tight flex items-center gap-0.5 sm:gap-1 ${preset.textShadow}`}>
           {version}
           {arrow && <span className="text-xs sm:text-sm leading-none">{arrow}</span>}
@@ -122,17 +126,17 @@ export default function GuessRow({ comparison, guessNumber, scheme = DEFAULT_TIL
           >
             {agent.name}
           </span>
-          <span className="text-[10px] text-zinc-400">{agent.rank}-Rank</span>
+          <span className="text-[10px] text-zinc-400">{GAME.rankLabel(agent.rank)}</span>
         </div>
       </div>
 
       {/* Tiles — scrolling is handled by the shared container in GuessList */}
       <div className="flex-1">
         <div className="flex sm:justify-end gap-1 sm:gap-2 pb-1">
-          <Tile label="Faction"   value={agent.faction}           result={results.faction}    scheme={scheme} delay={0} wide />
-          <Tile label="Element"   value={agent.attribute}         result={results.attribute}  scheme={scheme} delay={70} />
-          <Tile label="Specialty" value={agent.specialty}         result={results.specialty}  scheme={scheme} delay={140} />
-          <Tile label="Rarity"    value={`${agent.rank}-Rank`}   result={results.rank}       scheme={scheme} delay={210} />
+          <Tile label={GAME.labels.faction} value={agent.faction}           result={results.faction}    scheme={scheme} delay={0} wide />
+          <Tile label={GAME.labels.attribute} value={agent.attribute}         result={results.attribute}  scheme={scheme} delay={70} />
+          <Tile label={GAME.labels.specialty} value={agent.specialty}         result={results.specialty}  scheme={scheme} delay={140} />
+          <Tile label="Rarity"    value={GAME.rankLabel(agent.rank)} result={results.rank}       scheme={scheme} delay={210} />
           <Tile label="Gender"    value={agent.gender}            result={results.gender}     scheme={scheme} delay={280} />
           <ReleaseTile            version={agent.release_version} result={results.release}    scheme={scheme} delay={350} />
         </div>

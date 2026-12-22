@@ -1,5 +1,6 @@
 'use client'
 
+import { IS_WUWA, GAME } from '@/lib/game'
 import { useState, useEffect } from 'react'
 import type { Agent } from '@/lib/types'
 import GenericModeGame, { type RenderChallengeProps } from './GenericModeGame'
@@ -182,6 +183,9 @@ function SplashChallenge({
 
       // 4. Auto skin-detection
       if (!src) { setConfigLoaded(true); return }
+      // Skin detection is tuned for ZZZ's art style. WuWa characters have a
+      // checked focus point each, so use that.
+      if (IS_WUWA) { setConfigLoaded(true); return }
       const cacheKey = src
       if (focusCache.has(cacheKey)) {
         setFocusPos(focusCache.get(cacheKey)!)
@@ -228,7 +232,7 @@ function SplashChallenge({
       <div className="w-72 h-72 rounded-xl bg-zinc-800 border border-zinc-700/50 flex flex-col items-center justify-center gap-3 text-center px-6">
         <span className="text-4xl">🖼️</span>
         <p className="text-zinc-500 text-sm leading-relaxed">
-          No splash art available for this agent.
+          No splash art available for this {GAME.noun}.
         </p>
       </div>
     )
@@ -237,7 +241,7 @@ function SplashChallenge({
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="text-[10px] text-yellow-500 uppercase tracking-widest font-semibold">
-        Who is this agent?
+        Who is this {GAME.noun}?
       </div>
 
       {/* Hidden img for error detection */}
@@ -256,7 +260,7 @@ function SplashChallenge({
 
       <div
         className="w-72 h-72 rounded-xl overflow-hidden border border-zinc-700/50 bg-zinc-800 relative"
-        aria-label="Cropped splash art — guess the agent"
+        aria-label={`Cropped splash art, guess the ${GAME.noun}`}
       >
         <div
           style={{

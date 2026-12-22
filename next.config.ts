@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+const isWuwa = process.env.NEXT_PUBLIC_GAME === "wuwa";
+
 const nextConfig: NextConfig = {
+  // Separate build folder so both games can run side by side locally. Vercel
+  // builds each site on its own and expects the default folder.
+  distDir: isWuwa && !process.env.VERCEL ? ".next-wuwa" : ".next",
+  turbopack: {
+    // Only bundle the active game's data (see lib/gameData.ts).
+    resolveAlias: { "active-game-data": isWuwa ? "./lib/data/wuwa.ts" : "./lib/data/zzz.ts" },
+  },
   images: {
     // Agent images are already small (icons ~33 KB) and every <Image> in the
     // app points at /images/agents/. Serving them as plain static files avoids

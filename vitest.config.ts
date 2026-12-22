@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname),
+      'active-game-data': path.resolve(__dirname, `lib/data/${process.env.NEXT_PUBLIC_GAME === 'wuwa' ? 'wuwa' : 'zzz'}.ts`),
     },
   },
 })
