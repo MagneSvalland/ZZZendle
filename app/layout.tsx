@@ -114,8 +114,12 @@ export default function RootLayout({
             {children}
           </div>
           <Footer />
-          <DevPanel />
-          <BackgroundManager />
+          {/* Phones: a row below the footer, so the buttons never cover the
+              game. Larger screens: each one is fixed in its own corner. */}
+          <div className="relative z-50 flex items-center justify-center gap-2 px-4 pb-4 sm:static sm:p-0">
+            <BackgroundManager />
+            <DevPanel />
+          </div>
         </DevAuthProvider>
         {process.env.VERCEL_ENV === "production" && <VisitorAnalytics />}
       </body>

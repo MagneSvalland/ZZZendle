@@ -60,9 +60,9 @@ export default function BackgroundManager() {
   }
 
   return (
-    <div ref={rootRef} className="fixed bottom-4 left-4 z-50">
+    <div ref={rootRef} className="z-50 sm:fixed sm:bottom-4 sm:left-4">
       {open && (
-        <div className="absolute bottom-12 left-0 mb-2 flex gap-2 rounded-xl border border-zinc-800 bg-zinc-900/95 p-3 shadow-2xl backdrop-blur-sm">
+        <div className="absolute inset-x-4 bottom-12 mb-2 flex flex-wrap justify-center gap-2 sm:left-0 sm:right-auto sm:w-max sm:flex-nowrap rounded-xl border border-zinc-800 bg-zinc-900/95 p-3 shadow-2xl backdrop-blur-sm">
           {BACKGROUNDS.map(bg => (
             <button
               key={bg.key}
