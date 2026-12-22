@@ -1,18 +1,19 @@
-// Freezes classic/emoji/quote picks through tomorrow (ET) into
-// data/daily-picks.json. Picks come from origin/main's data — what players
+// Freezes classic/emoji/quote picks through tomorrow (ET) into the active
+// game's daily-picks.json (data/ for ZZZ, data/wuwa/ for WuWa). Picks come from origin/main's data — what players
 // are being served right now — not from this branch's possibly edited data,
 // so freezing before a data change locks in today's puzzle as it is live.
 // Existing entries are never overwritten.
 //
-//   npm run freeze-picks   (also runs as part of `npm run dev`)
+//   npm run freeze-picks   (does both games; also runs as part of `npm run dev`)
 import { execSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import { computePickIds, type FrozenPicks } from '@/lib/getAgentOfTheDay'
 import { getEffectiveDate } from '@/lib/date'
+import { DATA_DIR } from '@/lib/gameData'
 
 const ROOT = path.resolve(__dirname, '..')
-const OUT = path.join(ROOT, 'data/daily-picks.json')
+const OUT = path.join(ROOT, DATA_DIR, 'daily-picks.json')
 const REF = 'origin/main'
 
 // Runs on every `npm run dev` and admin-panel save, so being offline or
@@ -23,7 +24,7 @@ try {
   console.warn('freeze-picks: git fetch failed, using the last fetched origin/main')
 }
 const show = (file: string) =>
-  execSync(`git show ${REF}:data/${file}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+  execSync(`git show ${REF}:${DATA_DIR}/${file}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
 const fromMain = (file: string, fallback?: string) => {
   try {
     return JSON.parse(show(file))
@@ -59,4 +60,4 @@ const dates = Object.keys(merged).sort()
 // One line per day keeps the file (and its diffs) readable.
 const lines = dates.map(d => `  ${JSON.stringify(d)}: ${JSON.stringify(merged[d])}`)
 fs.writeFileSync(OUT, `{\n${lines.join(',\n')}\n}\n`)
-console.log(`daily-picks.json: frozen through ${through} (${dates.length - Object.keys(existing).length} new days)`)
+console.log(`${DATA_DIR}/daily-picks.json: frozen through ${through} (${dates.length - Object.keys(existing).length} new days)`)

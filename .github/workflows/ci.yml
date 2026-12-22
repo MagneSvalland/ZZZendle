@@ -25,7 +25,7 @@ jobs:
       - name: Require frozen picks when data changes
         if: github.event_name == 'pull_request'
         run: |
-          if ! git diff --quiet origin/${{ github.base_ref }}...HEAD -- data/agents.json data/schedule.json data/classic-overrides.json; then
+          if ! git diff --quiet origin/${{ github.base_ref }}...HEAD -- data/agents.json data/schedule.json data/classic-overrides.json data/wuwa/agents.json data/wuwa/schedule.json data/wuwa/classic-overrides.json; then
             echo "CHECK_FROZEN_PICKS=1" >> "$GITHUB_ENV"
           fi
       - run: npm test

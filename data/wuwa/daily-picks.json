@@ -1,1 +1,25 @@
-{}
+{
+  "2026-12-01": {"classic":"jianxin","emoji":"yinlin","quote":"lily"},
+  "2026-12-02": {"classic":"buling","emoji":"lumi","quote":"sigrika"},
+  "2026-12-03": {"classic":"denia","emoji":"yuanwu","quote":"hsin"},
+  "2026-12-04": {"classic":"aalto","emoji":"aemeath","quote":"carlotta"},
+  "2026-12-05": {"classic":"yinlin","emoji":"chixia","quote":"ciaccona"},
+  "2026-12-06": {"classic":"roccia","emoji":"danjin","quote":"camellya"},
+  "2026-12-07": {"classic":"chixia","emoji":"roccia","quote":"jingran"},
+  "2026-12-08": {"classic":"lumi","emoji":"lucilla","quote":"aalto"},
+  "2026-12-09": {"classic":"shorekeeper","emoji":"yangyang","quote":"rebecca"},
+  "2026-12-10": {"classic":"qingxiao","emoji":"lynae","quote":"yangyang"},
+  "2026-12-11": {"classic":"sigrika","emoji":"jiyan","quote":"encore"},
+  "2026-12-12": {"classic":"galbrena","emoji":"anna","quote":"augusta"},
+  "2026-12-13": {"classic":"baizhi","emoji":"zani","quote":"jinhsi"},
+  "2026-12-14": {"classic":"rebecca","emoji":"phoebe","quote":"baizhi"},
+  "2026-12-15": {"classic":"danjin","emoji":"ciaccona","quote":"suoming"},
+  "2026-12-16": {"classic":"luuk-herssen","emoji":"shorekeeper","quote":"yuanwu"},
+  "2026-12-17": {"classic":"jingran","emoji":"sanhua","quote":"qiuyuan"},
+  "2026-12-18": {"classic":"lucilla","emoji":"lingyang","quote":"iuno"},
+  "2026-12-19": {"classic":"augusta","emoji":"qingxiao","quote":"taoqi"},
+  "2026-12-20": {"classic":"phrolova","emoji":"changli","quote":"xiangli-yao"},
+  "2026-12-21": {"classic":"mortefi","emoji":"hiyuki","quote":"phoebe"},
+  "2026-12-22": {"classic":"sanhua","emoji":"baizhi","quote":"chisa"},
+  "2026-12-23": {"classic":"xiangli-yao","emoji":"lucy","quote":"lupa"}
+}
