@@ -4,6 +4,7 @@ import { storageKey } from '@/lib/game'
 import { useState, useEffect, useRef } from 'react'
 import { BACKGROUNDS, DEFAULT_KEY, backgroundVars } from '@/lib/backgrounds'
 import Snowfall from './Snowfall'
+import HideUiButton from './HideUiButton'
 
 const LS_KEY = storageKey('background')
 // Bumped whenever a new background should be force-shown to everyone once,
@@ -96,6 +97,7 @@ export default function BackgroundManager() {
           🖼 background
         </button>
         <Snowfall />
+        <HideUiButton onHide={() => setOpen(false)} />
       </div>
     </div>
   )

@@ -260,3 +260,12 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .wuwa-wave rect, .wuwa-gem { animation: none; }
 }
+
+/* ─── "Hide UI" (components/HideUiButton.tsx) ─────────────────────────
+   Shows only the wallpaper and the snow, which are the aria-hidden children
+   of <body>. visibility keeps the game mounted, and out of reach of the
+   keyboard and screen readers. */
+html[data-ui-hidden] { overflow: hidden; }
+html[data-ui-hidden] body > :not([aria-hidden="true"]) { visibility: hidden; }
+html[data-ui-hidden] .bg-shade { opacity: 0; }
+.bg-shade { transition: opacity 0.3s ease; }
