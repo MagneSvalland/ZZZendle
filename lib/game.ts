@@ -69,7 +69,7 @@ const WUWA: GameConfig = {
   valueIcon: v => (WUWA_ICONS.has(v) ? `/images/wuwa/ui/${v}.webp` : null),
   siteUrl: 'https://wuwandle.com',
   devUrl: 'http://localhost:3001',
-  live: false,
+  live: true,
   card: '/images/cards/wuwa.webp',
   accent: '#e2c88c',
 }

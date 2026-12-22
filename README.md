@@ -4,6 +4,8 @@ A daily guessing game for **Zenless Zone Zero** agents, in the spirit of Wordle 
 
 Play it at **[zzzendle.com](https://www.zzzendle.com)**. 300+ daily users.
 
+The same code also runs the Wuthering Waves version, **[wuwandle.com](https://wuwandle.com)** (`npm run dev:wuwa`).
+
 ![ZZZendle Classic mode](docs/Classic-mode.png)
 
 ## Game modes
