@@ -67,11 +67,9 @@ const WUWA: GameConfig = {
   labels: { faction: 'Region', attribute: 'Attribute', specialty: 'Weapon' },
   rankLabel: r => `${r}★`,
   valueIcon: v => (WUWA_ICONS.has(v) ? `/images/wuwa/ui/${v}.webp` : null),
-  // Planned address. Set live to true once the site is up there; until then
-  // the link to it only shows in local development.
-  siteUrl: 'https://wuwa.zzzendle.com',
+  siteUrl: 'https://wuwandle.com',
   devUrl: 'http://localhost:3001',
-  live: false,
+  live: true,
   card: '/images/cards/wuwa.webp',
   accent: '#e2c88c',
 }

@@ -76,13 +76,13 @@ export async function POST(req: NextRequest) {
     }
     written = true
 
-    // The WuWa version is local only: save the files, never commit or push.
-    if (IS_WUWA) return NextResponse.json({ ok: true })
-
     // Lock today's and tomorrow's classic/emoji/quote answers (from what is
     // live on main) before this schedule change ships — a new splash agent
     // reshuffles every unfrozen seeded pick.
     await execAsync('npm run freeze-picks', { cwd: root })
+
+    // WuWa saves only write the files; committing and pushing them is manual.
+    if (IS_WUWA) return NextResponse.json({ ok: true })
 
     await execAsync('git add data/splash-config.json data/schedule.json data/daily-picks.json', { cwd: root })
     await execAsync('git commit -m "data: sync splash config from admin panel"', { cwd: root })

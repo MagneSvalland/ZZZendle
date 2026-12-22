@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "npm run sprite && npm run freeze-picks",
     "dev": "next dev",
-    "dev:wuwa": "node scripts/with-game.mjs wuwa \"npm run sprite && next dev -p 3001\"",
+    "dev:wuwa": "node scripts/with-game.mjs wuwa \"npm run sprite && npm run freeze-picks && next dev -p 3001\"",
     "prebuild": "npm run sprite",
     "build": "next build",
     "build:wuwa": "node scripts/with-game.mjs wuwa \"npm run sprite && next build\"",
@@ -14,7 +14,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "sprite": "node scripts/build-icon-sprite.mjs",
-    "freeze-picks": "vite-node --config vitest.config.ts scripts/freeze-picks.ts"
+    "freeze-picks": "node scripts/with-game.mjs zzz \"npm run freeze-one\" && node scripts/with-game.mjs wuwa \"npm run freeze-one\"",
+    "freeze-one": "vite-node --config vitest.config.ts scripts/freeze-picks.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

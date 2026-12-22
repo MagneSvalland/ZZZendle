@@ -1,4 +1,5 @@
 import 'server-only'
+import { GAME } from '@/lib/game'
 import { createHmac, timingSafeEqual } from 'crypto'
 import type { NextRequest } from 'next/server'
 
@@ -8,10 +9,11 @@ import type { NextRequest } from 'next/server'
 // value is an HMAC derived from the password, so changing DEV_PASSWORD
 // invalidates every existing session.
 
-export const DEV_COOKIE = 'zzzendle-dev-session'
+// Named per game, so the two sites don't share a login on localhost.
+export const DEV_COOKIE = `${GAME.storagePrefix}-dev-session`
 
 function sessionToken(password: string): string {
-  return createHmac('sha256', password).update('zzzendle-dev-session').digest('hex')
+  return createHmac('sha256', password).update(DEV_COOKIE).digest('hex')
 }
 
 function safeEqual(a: string, b: string): boolean {
