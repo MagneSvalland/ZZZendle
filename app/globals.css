@@ -267,5 +267,7 @@ body::before {
    keyboard and screen readers. */
 html[data-ui-hidden] { overflow: hidden; }
 html[data-ui-hidden] body > :not([aria-hidden="true"]) { visibility: hidden; }
+/* Anything with transition-all would also fade its visibility and linger. */
+html[data-ui-hidden] body > :not([aria-hidden="true"]) * { transition: none !important; }
 html[data-ui-hidden] .bg-shade { opacity: 0; }
 .bg-shade { transition: opacity 0.3s ease; }
