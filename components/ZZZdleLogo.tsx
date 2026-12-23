@@ -37,7 +37,7 @@ const MARK_STAR = 'M32 3Q36.6 26.4 54 31Q36.6 35.6 32 62Q27.4 35.6 10 31Q27.4 26
 // WuWa wordmark: a Tacet Mark style star in front of the name.
 function WuWandleLogo() {
   return (
-    <h1 aria-label="WuWandle" className="flex items-center leading-none select-none font-semibold uppercase text-2xl sm:text-4xl">
+    <h1 aria-label="WuWandle" className="flex items-center leading-none select-none font-semibold uppercase text-2xl max-[380px]:text-xl max-[340px]:text-base sm:text-4xl">
       {/* Same drawing as public/images/wuwa/mark.svg (the favicon) */}
       <svg aria-hidden="true" viewBox="0 0 64 64" className="mr-[0.15em] h-[1.25em] w-[1.25em] sm:mr-[0.2em] sm:h-[1.5em] sm:w-[1.5em] shrink-0 drop-shadow-[0_0_6px_rgb(var(--glow)/0.45)]">
         <mask id="wuwa-gap">
