@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "npm run sprite && npm run freeze-picks",
-    "dev": "next dev",
+    "predev": "npm run sprite && node scripts/with-game.mjs wuwa \"npm run sprite\" && npm run freeze-picks",
+    "dev": "node scripts/dev-both.mjs",
+    "dev:zzz": "npm run sprite && npm run freeze-picks && next dev",
     "dev:wuwa": "node scripts/with-game.mjs wuwa \"npm run sprite && npm run freeze-picks && next dev -p 3001\"",
     "prebuild": "npm run sprite",
     "build": "next build",

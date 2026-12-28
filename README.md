@@ -57,7 +57,8 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the dev server |
+| `npm run dev` | Start both games: ZZZ on port 3000, WuWa on 3001. The switch at the top of the page moves between them |
+| `npm run dev:zzz` / `npm run dev:wuwa` | Start only one of them |
 | `npm run build` | Production build |
 | `npm run lint` | Run ESLint |
 | `npm test` | Run the Vitest suite |
