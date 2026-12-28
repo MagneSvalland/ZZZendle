@@ -181,6 +181,7 @@ export default function SearchInput({ agents, guessedIds, disabled, onGuess }: P
         // one, and a blur inside a blur makes opening the list stutter.
         <ul
           ref={listRef}
+          data-agent-list
           onMouseDown={(e) => {
             const agent = displayed[rowIndex(e.target)]
             if (!agent) return

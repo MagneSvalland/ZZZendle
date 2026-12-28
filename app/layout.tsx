@@ -109,7 +109,9 @@ export default function RootLayout({
         </div>
 
         <DevAuthProvider>
-          <div className="relative z-10 flex flex-col flex-1">
+          {/* While the agent list is open, the game goes above the footer and the
+              button row, so the list is never covered. */}
+          <div className="relative z-10 has-[[data-agent-list]]:z-[60] flex flex-col flex-1">
             <GameSwitch />
             {children}
           </div>

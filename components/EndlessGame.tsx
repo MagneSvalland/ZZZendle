@@ -158,7 +158,7 @@ export default function EndlessGame() {
     <div className="flex-1 flex items-start justify-center px-4 py-8 sm:py-12">
       <div className="
         w-full max-w-5xl flex flex-col gap-6
-        game-panel rounded-2xl border border-yellow-500/10
+        game-panel z-[11] rounded-2xl border border-yellow-500/10
         bg-white/[0.018] backdrop-blur-sm
         shadow-[0_0_60px_rgb(var(--glow)/0.04),0_0_120px_rgb(var(--glow-2)/0.02)]
         p-4 sm:p-8
