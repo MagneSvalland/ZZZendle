@@ -891,9 +891,7 @@
     "focusX": 22
   },
   "2027-01-04": {
-    "portrait": "/images/agents/Agent_Phoenix_Reffaella_Portrait.png",
-    "focus": 53,
-    "focusX": 25
+    "portrait": "/images/agents/Agent_Phoenix_Reffaella_Portrait.png"
   },
   "2027-01-05": {
     "portrait": "/images/agents/Agent_Sigrid_de_L'Azur_Portrait.png"
@@ -905,9 +903,7 @@
     "portrait": "/images/agents/Agent_Cissia_Portrait.png"
   },
   "2027-01-08": {
-    "portrait": "/images/agents/Agent_Vivian_Banshee_Portrait.png",
-    "focus": 45,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Vivian_Banshee_Portrait.png"
   },
   "2027-01-09": {
     "portrait": "/images/agents/Agent_Zhao_Portrait.png",
@@ -923,9 +919,7 @@
     "portrait": "/images/agents/Agent_Remielle_Dan_HD_Portrait.png"
   },
   "2027-01-12": {
-    "portrait": "/images/agents/Agent_Alice_Thymefield_Portrait.png",
-    "focus": 25,
-    "focusX": 25
+    "portrait": "/images/agents/Agent_Alice_Thymefield_Portrait.png"
   },
   "2027-01-13": {
     "portrait": "/images/agents/Agent_Banyue_Portrait.png",
@@ -943,9 +937,7 @@
     "focusX": 50
   },
   "2027-01-16": {
-    "portrait": "/images/agents/Agent_Lucia_Elowen_Portrait.png",
-    "focus": 49,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Lucia_Elowen_Portrait.png"
   },
   "2027-01-17": {
     "portrait": "/images/agents/Agent_Roxy_Ifrita_Pryce_Portrait.png",
@@ -953,9 +945,7 @@
     "focusX": 52
   },
   "2027-01-18": {
-    "portrait": "/images/agents/Agent_Zhu_Yuan_Portrait.png",
-    "focus": 29,
-    "focusX": 46
+    "portrait": "/images/agents/Agent_Zhu_Yuan_Portrait.png"
   },
   "2027-01-19": {
     "portrait": "/images/agents/Agent_Dialyn_Portrait.png"
@@ -974,9 +964,7 @@
     "portrait": "/images/agents/Agent_Ellen_Joe_On_Campus_Portrait.png"
   },
   "2027-01-23": {
-    "portrait": "/images/agents/Agent_Evelyn_Chevalier_Portrait.png",
-    "focus": 58,
-    "focusX": 58
+    "portrait": "/images/agents/Agent_Evelyn_Chevalier_Portrait.png"
   },
   "2027-01-24": {
     "portrait": "/images/agents/Agent_Von_Lycaon_Portrait.png"
