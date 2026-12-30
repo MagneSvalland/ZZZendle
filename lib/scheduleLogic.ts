@@ -10,7 +10,8 @@ export function addDays(dateStr: string, n: number): string {
   return d.toLocaleDateString('en-CA')
 }
 
-export type SplashDayConfig = { portrait: string; focus: number; focusX?: number }
+/** Without `focus`, the picture's own zoom points are used (lib/splashPlan.ts). */
+export type SplashDayConfig = { portrait: string; focus?: number; focusX?: number }
 export type SplashConfig = Record<string, SplashDayConfig>
 export type DateMap = Record<string, string>
 
@@ -40,6 +41,23 @@ export function contiguousExt(
     if (configMap[oldDate]) nextConfig[cursor] = configMap[oldDate]
   })
   return { ext: nextExt, config: nextConfig }
+}
+
+// Gives every empty day between `from` and the last scheduled day the agent it
+// would get automatically. Without this, pinning one automatic day further
+// ahead would let compactFutureSchedule pull it forward to an earlier date.
+export function fillGaps(
+  schedule: Record<string, string>,
+  from: string,
+  pick: (date: string) => string | undefined,
+): Record<string, string> {
+  const result = { ...schedule }
+  const last = Object.keys(schedule).sort().at(-1) ?? from
+  for (let d = from; d < last; d = addDays(d, 1)) {
+    const id = result[d] ?? pick(d)
+    if (id) result[d] = id
+  }
+  return result
 }
 
 // Closes any gaps among a schedule's current-or-future days by packing them

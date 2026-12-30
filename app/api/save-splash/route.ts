@@ -3,12 +3,12 @@ import { exec } from 'child_process'
 import { writeFile } from 'fs/promises'
 import path from 'path'
 import { promisify } from 'util'
-import { compactFutureSchedule, dropMismatchedSplash, portraitsByAgent, remapDates } from '@/lib/scheduleLogic'
+import { compactFutureSchedule, dropMismatchedSplash, fillGaps, portraitsByAgent, remapDates } from '@/lib/scheduleLogic'
 import { agents, DATA_DIR } from '@/lib/gameData'
 import { IS_WUWA } from '@/lib/game'
 import { getEffectiveDate } from '@/lib/date'
 import { isDevRequest } from '@/lib/devAuth'
-import type { Agent } from '@/lib/types'
+import { getSplashDay } from '@/lib/splashPlan'
 
 const execAsync = promisify(exec)
 
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   if (!isDevRequest(req)) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 })
   }
-  const { splashConfig, extSchedule, removeDates, agentOverride } = await req.json()
+  const { splashConfig, extSchedule, removeDates, agentOverride, clearDates } = await req.json()
   const toRemove: string[] = Array.isArray(removeDates) ? removeDates : []
   const overrides: Record<string, string> = agentOverride ?? {}
 
@@ -37,18 +37,19 @@ export async function POST(req: NextRequest) {
     // was last loaded.
     const existingSplash = JSON.parse(await readFile(splashPath, 'utf-8').catch(() => '{}'))
     let mergedSplash = { ...existingSplash, ...splashConfig }
-    for (const d of toRemove) delete mergedSplash[d]
+    for (const d of [...toRemove, ...(clearDates ?? [])]) delete mergedSplash[d]
 
     const hasExt = extSchedule && Object.keys(extSchedule).length > 0
     const hasOverrides = Object.keys(overrides).length > 0
     let compactedSchedule: Record<string, string> | null = null
     if (hasExt || toRemove.length > 0 || hasOverrides) {
       const existing = JSON.parse(await readFile(schedulePath, 'utf-8'))
-      const merged = { ...existing, ...(extSchedule ?? {}) }
+      let merged: Record<string, string> = { ...existing, ...(extSchedule ?? {}) }
       // Reassign which agent sits on an already-scheduled date — e.g. from
       // the ◀ ▶ swap arrows. Applied after merging in new ext days, before
       // removals, so a removed date always ends up gone regardless of order.
       for (const [date, agentId] of Object.entries(overrides)) merged[date] = agentId
+      merged = fillGaps(merged, getEffectiveDate(), d => getSplashDay(d)?.agentId)
       for (const d of toRemove) delete merged[d]
       // Close whatever gap the removal (or anything else) left behind —
       // every day from today onward packs back-to-back, so e.g. removing a

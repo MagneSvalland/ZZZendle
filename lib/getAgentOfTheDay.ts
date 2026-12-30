@@ -1,5 +1,8 @@
-import { agents, schedule, classicOverrides, dailyPicks, type FrozenPicks } from './gameData'
+import { agents, schedule, classicOverrides, dailyPicks, splashConfig, splashFocus, type FrozenPicks } from './gameData'
 import { GAME } from './game'
+import { addDays } from './scheduleLogic'
+import { seedHash } from './seedHash'
+import { buildSplashPlan, getSplashDay, type SplashData } from './splashPlan'
 import type { Agent } from './types'
 
 export type { FrozenPicks }
@@ -14,22 +17,20 @@ export type { FrozenPicks }
 // so a frozen day is never recomputed — otherwise a mid-day deploy swaps the
 // puzzle under people who already solved it.
 
-export interface PickData {
-  agents: Agent[]
-  schedule: Record<string, string>
+export interface PickData extends SplashData {
   classicOverrides: Record<string, string>
   frozen: FrozenPicks
 }
 
-const liveData: PickData = { agents, schedule, classicOverrides, frozen: dailyPicks }
+const liveData: PickData = { agents, schedule, splashConfig, splashFocus, classicOverrides, frozen: dailyPicks }
 
 export function getAgentOfTheDay(dateStr: string): Agent | null {
-  const agentId = schedule[dateStr]
+  const agentId = getSplashDay(dateStr)?.agentId
   if (!agentId) return null
   return agents.find((a) => a.id === agentId) ?? null
 }
 
-/** Returns IDs of agents scheduled within the last `days` days (including today). */
+/** Returns IDs of splash agents within the last `days` days (including today). */
 export function getRecentAgentIds(days: number): Set<string> {
   const result = new Set<string>()
   const now = new Date()
@@ -37,26 +38,10 @@ export function getRecentAgentIds(days: number): Set<string> {
     const d = new Date(now)
     d.setDate(d.getDate() - i)
     const dateStr = d.toLocaleDateString('en-CA')
-    const id = schedule[dateStr]
+    const id = getSplashDay(dateStr)?.agentId
     if (id) result.add(id)
   }
   return result
-}
-
-function seedHash(s: string): number {
-  let h = 2166136261
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i)
-    h = Math.imul(h, 16777619)
-    h >>>= 0
-  }
-  return h
-}
-
-function addDays(dateStr: string, n: number): string {
-  const d = new Date(dateStr + 'T12:00:00')
-  d.setDate(d.getDate() + n)
-  return d.toLocaleDateString('en-CA')
 }
 
 const COOLDOWN_DAYS = 30
@@ -85,9 +70,10 @@ interface DayPicks { classic: Agent | null; emoji: Agent | null; quote: Agent | 
  * O(days_since_launch × COOLDOWN_DAYS) — fast for years.
  */
 function buildPickHistory(targetDate: string, data: PickData = liveData): Map<string, DayPicks> {
-  const { agents, schedule, classicOverrides, frozen } = data
+  const { agents, classicOverrides, frozen } = data
   const byId = (id: string | null) => (id && agents.find(a => a.id === id)) || null
   const history = new Map<string, DayPicks>()
+  const splash = buildSplashPlan(targetDate, data)
   let d = LAUNCH_DATE
 
   while (d <= targetDate) {
@@ -98,7 +84,7 @@ function buildPickHistory(targetDate: string, data: PickData = liveData): Map<st
       continue
     }
 
-    const splashId = schedule[d]
+    const splashId = splash.get(d)?.agentId
     const available = agents.filter(a => !a.available_from || a.available_from <= d)
 
     const classicRecent = new Set<string>()
@@ -144,16 +130,12 @@ export function computePickIds(targetDate: string, data: PickData): FrozenPicks 
 
 /**
  * Returns a deterministic, mode-specific agent for the given date.
- * Splash uses the manually curated schedule.
+ * Splash comes from lib/splashPlan.ts.
  * Classic/emoji/quote use a seeded pick with a 30-day cooldown so
  * the same agent cannot repeat within the window across each mode.
  */
 export function getAgentForMode(mode: string, dateStr: string): Agent | null {
-  const splashId = schedule[dateStr]
-
-  if (mode === 'splash') {
-    return splashId ? agents.find(a => a.id === splashId) ?? null : null
-  }
+  if (mode === 'splash') return getAgentOfTheDay(dateStr)
 
   const history = buildPickHistory(dateStr)
   const today   = history.get(dateStr)

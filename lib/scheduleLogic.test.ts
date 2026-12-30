@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { addDays, contiguousExt, compactFutureSchedule, dropMismatchedSplash, remapDates, type SplashConfig } from './scheduleLogic'
+import { fillGaps, addDays, contiguousExt, compactFutureSchedule, dropMismatchedSplash, remapDates, type SplashConfig } from './scheduleLogic'
 
 describe('addDays', () => {
   it('advances by the given number of days', () => {
@@ -173,5 +173,13 @@ describe('dropMismatchedSplash — swap arrows leaving stale focus behind', () =
   it('leaves past days and unscheduled days alone', () => {
     const splash: SplashConfig = { '2026-10-17': cfg('/a.png'), '2026-12-01': cfg('/a.png') }
     expect(dropMismatchedSplash(splash, { '2026-10-17': 'b' }, owns, today)).toEqual(splash)
+  })
+})
+
+describe('fillGaps', () => {
+  it('keeps a day pinned further ahead on its date', () => {
+    const filled = fillGaps({ '2027-02-28': 'a', '2027-03-03': 'pinned' }, '2027-02-28', d => `auto-${d.slice(-1)}`)
+    expect(filled).toEqual({ '2027-02-28': 'a', '2027-03-01': 'auto-1', '2027-03-02': 'auto-2', '2027-03-03': 'pinned' })
+    expect(compactFutureSchedule(filled, '2027-02-28').schedule).toEqual(filled)
   })
 })

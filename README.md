@@ -62,6 +62,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Production build |
 | `npm run lint` | Run ESLint |
 | `npm test` | Run the Vitest suite |
+| `npm run splash-focus` | Find zoom points for portraits that don't have any yet. Runs automatically with `npm run dev` and builds |
 | `npm run freeze-picks` | Lock the classic/emoji/quote answers through tomorrow, using the data live on `main`. Runs automatically with `npm run dev` and the admin panel save; CI requires it on PRs that change agents or the schedule |
 
 No environment variables are needed to play the game. The maintainer-only dev tools (🔒 button) need `DEV_PASSWORD` in `.env.local`. Set any value there if you want to try them locally.
@@ -74,8 +75,9 @@ components/     React components (game UIs, modals, nav, etc.)
 lib/            Game logic, date handling, stats, with *.test.ts files next to the code
 data/
   agents.json            Every agent and their attributes, quote, emojis and images
-  schedule.json          Which agent is the daily answer on each date
-  splash-config.json     Per-day zoom focus for Splash mode
+  schedule.json          Splash agents set by hand per date. Days without one are picked automatically
+  splash-config.json     Splash picture and zoom point set by hand per date (optional)
+  splash-focus.json      Zoom points for every portrait and skin (new pictures are added by `npm run splash-focus`)
   classic-overrides.json Per-date overrides for Classic mode
   daily-picks.json       Frozen classic/emoji/quote answers per date (written by `npm run freeze-picks`)
 public/images/agents/   Agent icons and portraits
@@ -105,6 +107,8 @@ Most content contributions only touch `data/agents.json`:
 ```
 
 Put the matching images in `public/images/agents/`, using the same file names as the JSON.
+
+Splash mode runs by itself (`lib/splashPlan.ts`): it picks the agent, takes turns between the default art and skins, and rotates the zoom points. For a new agent, set `available_from` to the release date and it becomes that day's splash answer. New pictures get zoom points automatically on the next `npm run dev` or build. Look over new entries in `splash-focus.json`: a crop must not show the whole face or a name.
 
 Please don't edit `data/schedule.json` or `data/splash-config.json` in pull requests. The maintainer manages the daily schedule, and changing it can spoil or change upcoming answers.
 

@@ -14,7 +14,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "sprite": "node scripts/build-icon-sprite.mjs",
+    "sprite": "node scripts/build-icon-sprite.mjs && npm run splash-focus",
+    "splash-focus": "node scripts/build-splash-focus.mjs",
     "freeze-picks": "node scripts/with-game.mjs zzz \"npm run freeze-one\" && node scripts/with-game.mjs wuwa \"npm run freeze-one\"",
     "freeze-one": "vite-node --config vitest.config.ts scripts/freeze-picks.ts"
   },
