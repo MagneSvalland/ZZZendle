@@ -8,7 +8,7 @@ import { useDevAuth } from '@/contexts/DevAuthContext'
 import { addDays, contiguousExt, dropMismatchedSplash, portraitsByAgent, type SplashDayConfig, type SplashConfig } from '@/lib/scheduleLogic'
 import { SPLASH_ZOOM_LEVELS } from '@/lib/splashZoom'
 import { getEffectiveDate, isLocalOrigin } from '@/lib/date'
-import { getSplashView } from '@/lib/splashPlan'
+import { getSplashDay, getSplashView } from '@/lib/splashPlan'
 
 // Populated at runtime from /api/schedule-data (see the mount effect below)
 // instead of a static JSON import. A build-time import is baked into the
@@ -27,7 +27,10 @@ export type { SplashDayConfig, SplashConfig }
 const DEFAULT_FOCUS_X = 50
 const FOCUS_MIN = 25
 const FOCUS_MAX = 90
-export const SPLASH_CONFIG_KEY = storageKey('splash-config')
+// v2: copies from before automatic splash hold zoom points that have since been
+// replaced, and saving would write them back. They are dropped on load.
+export const SPLASH_CONFIG_KEY = storageKey('splash-config-v2')
+const OLD_CONFIG_KEY = storageKey('splash-config')
 export const SPLASH_SCHEDULE_EXT_KEY = storageKey('schedule-ext-splash')
 export const SPLASH_PENDING_REMOVE_KEY = storageKey('schedule-pending-remove')
 export const SPLASH_AGENT_OVERRIDE_KEY = storageKey('schedule-agent-override')
@@ -80,10 +83,6 @@ function isSkinPortrait(agent: Agent, src: string): boolean {
   return (agent.alt_splash_images ?? []).includes(src)
 }
 
-function defaultFocusFor(agent: Agent): number {
-  return parseInt(agent.splash_focus?.match(/(\d+)%?$/)?.[1] ?? '65')
-}
-
 // ── Day card ───────────────────────────────────────────────────────────────
 function FocusMarker({ x, y }: { x: number; y: number }) {
   return (
@@ -125,7 +124,7 @@ function DayCard({
   const saved = config[dateStr]
   const selectedPortrait = (saved?.portrait && portraits.includes(saved.portrait)) ? saved.portrait : null
   // Whatever isn't set by hand is what the game picks by itself that day.
-  const auto = getSplashView(agent, dateStr)
+  const auto = getSplashView(agent, dateStr, selectedPortrait)
   const manualFocus = saved?.focus != null
   const focusYPct = manualFocus ? saved.focus! : auto.y
   const focusXPct = manualFocus ? saved.focusX ?? DEFAULT_FOCUS_X : auto.x
@@ -315,6 +314,50 @@ function DayCard({
   )
 }
 
+// ── Automatic days ──────────────────────────────────────────────────────────
+const AUTO_PREVIEW_DAYS = 30
+
+/** Read-only look at what the game picks by itself from `from` on. */
+function AutomaticDays({ from }: { from: string }) {
+  const dates = Array.from({ length: AUTO_PREVIEW_DAYS }, (_, i) => addDays(from, i))
+  getSplashDay(dates[dates.length - 1]) // plan the whole stretch once
+  return (
+    <div className="mt-8">
+      <h3 className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest mb-1">
+        Automatic from {fmtDate(from)}
+      </h3>
+      <p className="text-[10px] text-zinc-600 mb-4">
+        The next {AUTO_PREVIEW_DAYS} days after the schedule, as players will see them. It goes on like this forever. New agents or added days can change it.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        {dates.map(date => {
+          const day = getSplashDay(date)
+          const agent = day && agents.find(a => a.id === day.agentId)
+          if (!day?.portrait || !agent) return null
+          return (
+            <div key={date} className="w-24 flex flex-col gap-1">
+              <div className="text-[9px] text-zinc-500">{fmtDate(date)}</div>
+              <div
+                className="w-24 h-24 rounded-lg border border-zinc-700/50"
+                style={{
+                  backgroundImage: `url("${day.portrait}")`,
+                  backgroundSize: `${SPLASH_ZOOM_LEVELS[0]}%`,
+                  backgroundPosition: `${day.x}% ${day.y}%`,
+                  backgroundRepeat: 'no-repeat',
+                }}
+              />
+              <div className="text-[10px] text-zinc-300 leading-tight">{agent.name}</div>
+              {isSkinPortrait(agent, day.portrait) && (
+                <div className="self-start rounded bg-yellow-500/85 px-1 text-[8px] font-bold text-black">SKIN</div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 // ── Portrait options: default + each named skin as its own entry ─────────────
 type PortraitOption = {
   agent: Agent
@@ -454,6 +497,7 @@ export default function SplashConfigurator() {
         const base: SplashConfig = (fresh.splashConfig ?? {}) as SplashConfig
         const canUseLocalStorage = isLocalOrigin()
 
+        if (canUseLocalStorage) localStorage.removeItem(OLD_CONFIG_KEY)
         const cfgStr = canUseLocalStorage ? localStorage.getItem(SPLASH_CONFIG_KEY) : null
         const extStr = canUseLocalStorage ? localStorage.getItem(SPLASH_SCHEDULE_EXT_KEY) : null
         // A local copy can outlive changes made to the file elsewhere (another
@@ -549,7 +593,6 @@ export default function SplashConfigurator() {
 
   function addAgent(agentId: string, portrait: string) {
     resetSaveBanner()
-    const agent = agents.find(a => a.id === agentId)
     const today = new Date().toLocaleDateString('en-CA')
     // Find the next real open date — filling a gap in schedule.json before
     // continuing past the last already-scheduled day.
@@ -560,7 +603,7 @@ export default function SplashConfigurator() {
     } while (schedule[sentinel] !== undefined || ext[sentinel] !== undefined)
     const norm = contiguousExtLocal(
       { ...ext, [sentinel]: agentId },
-      { ...config, [sentinel]: { portrait, focus: agent ? defaultFocusFor(agent) : 65 } },
+      { ...config, [sentinel]: { portrait } },
     )
     persistExt(norm.ext)
     persistConfig(norm.config)
@@ -751,7 +794,7 @@ export default function SplashConfigurator() {
         )}
       </div>
       <p className="text-[10px] text-zinc-700 mb-5">
-        Click a portrait to select it. Drag Focus Y to control zoom position. Leave unconfigured to use auto skin-detection.
+        Splash runs by itself, so nothing here is required. Click a portrait to choose it and its zoom point for that day.
       </p>
 
       <div className="flex flex-col gap-3">
@@ -802,6 +845,8 @@ export default function SplashConfigurator() {
         </button>
 
       </div>
+
+      <AutomaticDays from={addDays(allDaysByDate.at(-1)?.dateStr ?? getEffectiveDate(), 1)} />
 
       {showPicker && (
         <AgentPicker

@@ -105,11 +105,14 @@ export function getSplashDay(date: string): SplashDay | null {
   return livePlan.get(date) ?? null
 }
 
-/** What to show for a given character, also when it isn't that date's answer (debug, an older saved round). */
-export function getSplashView(agent: Agent, date: string): { portrait: string | null; x: number; y: number } {
+/**
+ * What to show for a given character, also when it isn't that date's answer
+ * (debug, an older saved round). Pass `picture` to ask for a specific one.
+ */
+export function getSplashView(agent: Agent, date: string, picture?: string | null): { portrait: string | null; x: number; y: number } {
   const day = getSplashDay(date)
-  if (day?.agentId === agent.id) return day
-  const portrait = agent.splash_image ?? agent.alt_splash_images?.[0] ?? null
+  if (day?.agentId === agent.id && (!picture || day.portrait === picture)) return day
+  const portrait = picture ?? agent.splash_image ?? agent.alt_splash_images?.[0] ?? null
   const [x, y] = (portrait && splashFocus[portrait]?.[0]) || defaultPoint(agent)
   return { portrait, x, y }
 }
