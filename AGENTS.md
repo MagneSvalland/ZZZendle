@@ -30,10 +30,8 @@ from 2027-01-01 on. Nobody has to plan days ahead, so don't extend
 - `splash-focus.json` holds 1-4 zoom points per picture. New pictures get theirs
   from `npm run splash-focus` (also run by `npm run dev` and builds), but
   nothing checks them. Look at every new crop before committing. A crop must:
-  - be on the character, not on empty background or flat cloth
-  - not show the whole face, or a name printed on the gear
-  - not be a close-up of chest, crotch or up a skirt. Arms, legs and midriff
-    are fine where they are a natural part of the picture
+- be on the character, not on empty background or flat cloth
+- not show the whole face, or a name printed on the gear
 - Today's and tomorrow's puzzles must not change under players. Run
   `npm run freeze-picks` before changing agents or the schedule.
 

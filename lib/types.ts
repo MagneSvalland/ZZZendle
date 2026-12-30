@@ -16,6 +16,8 @@ export interface Agent {
   icon_image: string | null
   splash_image: string | null
   splash_focus: string | null
+  /** Comes up more often in automatic splash (lib/splashPlan.ts). Adult characters only. */
+  splash_boost?: boolean
   /** Other names that should find this agent in search (e.g. Sunbringer's three forms). */
   aliases?: string[]
   alt_splash_images?: string[]

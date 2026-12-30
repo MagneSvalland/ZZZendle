@@ -8,10 +8,12 @@
 //   splash-config.json  date -> picture, and optionally the zoom point
 //
 // What it does on its own:
-//   - character: one that hasn't been shown for a long time
+//   - character: one that hasn't been shown for a long time. Those marked
+//     splash_boost in agents.json come back sooner and are picked more often
 //   - a character with an available_from date gets that day (or the first one
 //     after it), even if someone else was scheduled
-//   - picture: a character's default art and skins take turns
+//   - picture: a character's default art and skins take turns, with at least
+//     two skin turns for each turn of the default art
 //   - zoom point: each picture rotates through its points in splash-focus.json
 import { agents, schedule, splashConfig, splashFocus } from './gameData'
 import { GAME } from './game'
@@ -35,6 +37,11 @@ export interface SplashData {
 export const AUTO_FROM = '2027-01-01'
 /** Share of the characters that must have been shown since someone's last turn. */
 const COOLDOWN_SHARE = 0.7
+/** The same for characters with splash_boost, who also get this many tickets in the draw. */
+const BOOST_COOLDOWN_SHARE = 0.45
+const BOOST_TICKETS = 2
+/** Skin turns between two turns of the default art. */
+const SKINS_PER_DEFAULT = 2
 
 const picturesOf = (a: Agent) => [...(a.alt_splash_images ?? []), a.splash_image].filter((p): p is string => !!p)
 
@@ -53,12 +60,16 @@ export function buildSplashPlan(through: string, data: SplashData): Map<string, 
   const agentLast = new Map<string, number>()
   const pictureLast = new Map<string, number>()
   const pictureCount = new Map<string, number>()
+  const skinRun = new Map<string, number>() // skin turns since the default art
 
   const pickAgent = (d: string, day: number): Agent | undefined => {
     const pool = agents.filter(a => a.splash_image && (!a.available_from || a.available_from <= d))
-    const cooldown = Math.floor(pool.length * COOLDOWN_SHARE)
-    const rested = pool.filter(a => day - (agentLast.get(a.id) ?? -Infinity) > cooldown)
-    return rested[seedHash(d + 'splash') % rested.length]
+    const rested = pool.filter(a => {
+      const cooldown = Math.floor(pool.length * (a.splash_boost ? BOOST_COOLDOWN_SHARE : COOLDOWN_SHARE))
+      return day - (agentLast.get(a.id) ?? -Infinity) > cooldown
+    })
+    const tickets = rested.flatMap(a => Array<Agent>(a.splash_boost ? BOOST_TICKETS : 1).fill(a))
+    return tickets[seedHash(d + 'splash') % tickets.length]
   }
 
   for (let d = GAME.launchDate, day = 0; d <= through; d = addDays(d, 1), day++) {
@@ -75,7 +86,10 @@ export function buildSplashPlan(through: string, data: SplashData): Map<string, 
       // Longest ago first. Skins are listed before the default art, so one
       // that has never been shown comes up at the character's next turn.
       const last = (p: string) => pictureLast.get(p) ?? -1
-      portrait = pictures.reduce((a, b) => (last(b) < last(a) ? b : a), pictures[0])
+      const skins = pictures.filter(p => p !== agent.splash_image)
+      const skinsOnly = skins.length > 0 && (skinRun.get(agent.id) ?? 0) < SKINS_PER_DEFAULT
+      const options = skinsOnly ? skins : pictures
+      portrait = options.reduce((a, b) => (last(b) < last(a) ? b : a), options[0])
     }
 
     let [x, y] = defaultPoint(agent)
@@ -86,8 +100,10 @@ export function buildSplashPlan(through: string, data: SplashData): Map<string, 
     plan.set(d, { agentId: agent.id, portrait, x, y })
     agentLast.set(agent.id, day)
     if (portrait) {
+      skinRun.set(agent.id, portrait === agent.splash_image ? 0 : (skinRun.get(agent.id) ?? 0) + 1)
       pictureLast.set(portrait, day)
-      pictureCount.set(portrait, (pictureCount.get(portrait) ?? 0) + 1)
+      // A zoom point set by hand doesn't use up a turn in the rotation.
+      if (manual?.focus == null) pictureCount.set(portrait, (pictureCount.get(portrait) ?? 0) + 1)
     }
   }
   return plan
