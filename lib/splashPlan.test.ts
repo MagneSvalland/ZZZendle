@@ -43,7 +43,10 @@ describe.each(Object.entries(games))('automatic splash: %s', (_, data) => {
     const picks = days.map(([, day]) => day.agentId)
     days.forEach(([date, day], i) => {
       if (data.schedule[date]) expect(day.agentId, date).toBe(data.schedule[date])
-      else if (date > last) expect(picks.slice(Math.max(0, i - 35), i), date).not.toContain(day.agentId)
+      else if (date > last) {
+        const gap = data.agents.find(a => a.id === day.agentId)!.splash_boost ? 22 : 35
+        expect(picks.slice(Math.max(0, i - gap), i), date).not.toContain(day.agentId)
+      }
     })
   })
 
@@ -52,6 +55,24 @@ describe.each(Object.entries(games))('automatic splash: %s', (_, data) => {
     for (const p of pictures) {
       const own = days.filter(([d, day]) => day.portrait === p && data.splashConfig[d]?.focus == null).map(([, v]) => `${v.x},${v.y}`)
       if (data.splashFocus[p].length > 1) own.slice(1).forEach((c, i) => expect(c, p).not.toBe(own[i]))
+    }
+  })
+
+  it('shows boosted characters more often, without dropping the others', () => {
+    const last = Object.keys(data.schedule).sort().at(-1)!
+    const count = (id: string) => days.filter(([d, day]) => d > last && day.agentId === id).length
+    const average = (list: typeof data.agents) => list.reduce((n, a) => n + count(a.id), 0) / list.length
+    const boosted = data.agents.filter(a => a.splash_boost)
+    const others = data.agents.filter(a => !a.splash_boost)
+    expect(average(boosted)).toBeGreaterThan(average(others) * 1.3)
+    expect(others.filter(a => count(a.id) === 0).map(a => a.id)).toEqual([])
+  })
+
+  it('gives skins at least as many turns as the default art', () => {
+    for (const a of data.agents.filter(a => a.alt_splash_images?.length)) {
+      const own = days.filter(([d, day]) => day.agentId === a.id && !data.splashConfig[d])
+      const defaults = own.filter(([, day]) => day.portrait === a.splash_image).length
+      expect(own.length - defaults, a.id).toBeGreaterThanOrEqual(defaults)
     }
   })
 
