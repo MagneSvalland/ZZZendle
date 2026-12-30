@@ -39,6 +39,49 @@ from 2027-01-01 on. Nobody has to plan days ahead, so don't extend
 editable. "save & deploy" commits and pushes the current branch for ZZZ, so be
 on `main`. For WuWa it only writes the files. Never press it in a test.
 
+## Adding a new character
+
+The maintainer says when, for example "add Kafka to ZZZ". Wait for the release:
+a character on a wiki may not be out yet. Fields are in `README.md`; copy a
+recent entry in `agents.json` for the rest (WuWa also has `splash_full_images`).
+
+1. Run `npm run freeze-picks`.
+2. Get facts, icon, portrait and skins from the official wikis. Both have open
+   JSON APIs, so no browser is needed:
+   - ZZZ, HoYoWiki: POST `{"menu_id":"8","page_num":1,"page_size":50,"filters":[],"use_es":true}`
+     to `https://sg-wiki-api.hoyolab.com/hoyowiki/zzz/wapi/get_entry_page_list`,
+     then GET `https://sg-wiki-api-static.hoyolab.com/hoyowiki/zzz/wapi/entry_page?entry_page_id=<id>`.
+     Headers: `x-rpc-language: en-us`, `x-rpc-wiki_app: zzz`, `Referer: https://wiki.hoyolab.com/`.
+   - WuWa, Kuro's wiki (Chinese): POST form data `catalogueId=1105&page=1&limit=200`
+     to `https://api.kurobbs.com/wiki/core/catalogue/item/getPage`, then `id=<entryId>`
+     (from `content.linkConfig.entryId`) to `.../item/getEntryDetail`. Header: `wiki_type: 9`.
+     Large outfit art is often missing there; ask the maintainer for it.
+   - Fandom blocks automated image downloads. Don't work around it.
+3. Save portraits and skins as WebP, quality 85, up to 1700 px wide, on a
+   transparent background. Never enlarge a small picture: ask for a better one.
+   ZZZ files are named `.png` even though they are WebP.
+4. Set `available_from` to the release date. Suggest quotes and emojis, and have
+   the maintainer look at them.
+5. Run `npm run sprite` for the game (WuWa: `node scripts/with-game.mjs wuwa "npm run sprite"`),
+   look at the new zoom points, run `npm test` and open a PR.
+
+Zoom points are in % of the picture. When replacing a picture, keep exactly the
+same framing, or they will hit something else. Compare every crop before and after.
+
+`npm run splash-editor` lets the maintainer move zoom points by hand. Save only
+writes the files; they still have to be committed.
+
+### If the pictures are missing locally
+
+The maintainer hides them on one computer with git sparse-checkout. They are not
+deleted, so don't "restore" or commit anything. Scripts, `npm run dev` and the
+splash editor need them: run `git sparse-checkout disable` first, and hide them
+again when done. In Git Bash, pipe the patterns, or it rewrites the paths:
+
+```
+printf '%s\n' '/*' '!/Images/' '!/public/images/' '!/public/*.jpeg' '!/public/*_background.*' '!/public/dhs8uis-*' '!/docs/**/*.png' '!/docs/**/*.jpg' '!/docs/**/*.jpeg' '!/docs/**/*.webp' | git sparse-checkout set --no-cone --stdin
+```
+
 ## Seasonal decorations
 
 They switch by the visitor's date in `lib/season.ts`: snow Dec 1-29, fireworks
