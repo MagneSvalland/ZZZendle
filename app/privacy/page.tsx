@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
         <Section title="Stored in your browser">
           <p>
-            Your guesses, streaks, stats and settings (background, snowfall) are saved in your browser&apos;s
+            Your guesses, streaks, stats and settings (background, seasonal effects) are saved in your browser&apos;s
             local storage so the game remembers where you left off. This data never leaves your device.
             You can delete it at any time by clearing your browser&apos;s site data.
           </p>

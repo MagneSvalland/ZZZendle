@@ -1,23 +1,26 @@
 # Seasonal events - ideas
 
-Christmas (snow + Santa hat) is live from December 2026. The plan is to see how
+Christmas (snow + Santa hat) and New Year (fireworks) are live from
+December 2026. The plan is to see how
 players react before building more. These ideas are parked until then.
 
 ## How seasons work today
 
 - `lib/season.ts`: `SEASON_SCRIPT` runs in `<head>` and sets
-  `<html data-season="xmas">` in December (or with `?xmas=1`).
-- CSS `.xmas-only` elements only show when that attribute is set.
-- `components/Snowfall.tsx`: snow + on/off toggle, remembered in localStorage.
+  `<html data-season>` to `xmas` (Dec 1-29) or `newyear` (Dec 30 - Jan 1).
+  Preview any date with `?season=xmas` or `?season=newyear`.
+- CSS `.xmas-only` elements only show in that season.
+- `components/SeasonalEffect.tsx`: picks the animation (`SnowCanvas` or
+  `FireworksCanvas`) and the on/off toggle, remembered in localStorage.
 
 New seasons can reuse this: add a season name to the script (e.g.
-`newyear`, `halloween`), a `.<season>-only` CSS rule and the decoration.
+`halloween`), a `.<season>-only` CSS rule and an entry in `SeasonalEffect`.
 
 ## Fixed dates
 
 | Date | Event | Idea |
 |---|---|---|
-| Dec 31 - Jan 1 | New Year | Fireworks instead of snow for a few hours around midnight |
+| Dec 30 - Jan 1 | New Year | Done: fireworks instead of snow, no Santa hat |
 | Feb 6, 2027 (moves each year) | Lunar New Year | Lanterns / red details. Fits ZZZ's Chinese-inspired agents (Yixuan, Ju Fufu, Yunkui Summit) |
 | Feb 14 | Valentine's | Hearts on the logo, "pairs" of agents in splash that day |
 | Apr 1 | April Fools | A harmless joke, e.g. splash image mirrored or upside down for the day |

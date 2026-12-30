@@ -114,7 +114,7 @@ body::before {
   animation: hint-in 0.25s ease-out both;
 }
 
-/* Seasonal decorations: only shown when <html data-season="xmas"> (lib/season.ts). */
+/* Seasonal decorations: only shown when <html data-season> matches (lib/season.ts). */
 .xmas-only { display: none; }
 [data-season="xmas"] .xmas-only { display: block; }
 
@@ -262,7 +262,7 @@ body::before {
 }
 
 /* ─── "Hide UI" (components/HideUiButton.tsx) ─────────────────────────
-   Shows only the wallpaper and the snow, which are the aria-hidden children
+   Shows only the wallpaper and the snow/fireworks, which are the aria-hidden children
    of <body>. visibility keeps the game mounted, and out of reach of the
    keyboard and screen readers. */
 html[data-ui-hidden] { overflow: hidden; }
