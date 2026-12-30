@@ -34,19 +34,19 @@ const OLD_CONFIG_KEY = storageKey('splash-config')
 export const SPLASH_SCHEDULE_EXT_KEY = storageKey('schedule-ext-splash')
 export const SPLASH_PENDING_REMOVE_KEY = storageKey('schedule-pending-remove')
 export const SPLASH_AGENT_OVERRIDE_KEY = storageKey('schedule-agent-override')
+const CLEARED_KEY = storageKey('splash-cleared')
 
-// Every upcoming scheduled day, however far out — no artificial cutoff, so a
-// day you just added never silently falls out of view.
+/** How far ahead the panel looks. Later days run by themselves. */
+const DAYS_SHOWN = 30
+
+/** Who is on a day: set in schedule.json, or otherwise picked automatically. */
+const agentIdOn = (dateStr: string) => schedule[dateStr] ?? getSplashDay(dateStr)?.agentId
+
 function getUpcomingBaseDays() {
-  const today = new Date().toLocaleDateString('en-CA')
-  const days: { dateStr: string; agent: Agent; isToday: boolean }[] = []
-  for (const dateStr of Object.keys(schedule).sort()) {
-    if (dateStr < today) continue
-    const agentId = schedule[dateStr]
-    const agent = agents.find(a => a.id === agentId)
-    if (agent) days.push({ dateStr, agent, isToday: dateStr === today })
-  }
-  return days
+  const today = getEffectiveDate()
+  return Array.from({ length: DAYS_SHOWN }, (_, i) => addDays(today, i))
+    .filter(dateStr => agents.some(a => a.id === agentIdOn(dateStr)))
+    .map(dateStr => ({ dateStr, isToday: dateStr === today }))
 }
 
 // Thin wrapper around the shared, pure `contiguousExt` (lib/scheduleLogic)
@@ -101,6 +101,7 @@ function DayCard({
   config,
   onPick,
   onClear,
+  onChangeAgent,
   onRemove,
   onRemoveSchedule,
   pendingRemoval,
@@ -114,6 +115,7 @@ function DayCard({
   config: SplashConfig
   onPick: (dateStr: string, portrait: string, focusX: number, focusY: number, agent: Agent) => void
   onClear: (dateStr: string) => void
+  onChangeAgent: (dateStr: string) => void
   onRemove?: (dateStr: string) => void
   onRemoveSchedule?: (dateStr: string) => void
   pendingRemoval?: boolean
@@ -204,6 +206,9 @@ function DayCard({
               ) : (
                 <span className="text-[9px] text-zinc-700 italic">automatic</span>
               )}
+              <button onClick={() => onChangeAgent(dateStr)} className="text-[9px] text-zinc-500 hover:text-yellow-400 transition-colors text-left">
+                ⇄ change agent
+              </button>
               {onRemove && (
                 <button onClick={() => onRemove(dateStr)} className="text-[9px] text-zinc-700 hover:text-red-400 transition-colors text-left">
                   ✕ remove day
@@ -314,50 +319,6 @@ function DayCard({
   )
 }
 
-// ── Automatic days ──────────────────────────────────────────────────────────
-const AUTO_PREVIEW_DAYS = 30
-
-/** Read-only look at what the game picks by itself from `from` on. */
-function AutomaticDays({ from }: { from: string }) {
-  const dates = Array.from({ length: AUTO_PREVIEW_DAYS }, (_, i) => addDays(from, i))
-  getSplashDay(dates[dates.length - 1]) // plan the whole stretch once
-  return (
-    <div className="mt-8">
-      <h3 className="text-[11px] font-semibold text-zinc-500 uppercase tracking-widest mb-1">
-        Automatic from {fmtDate(from)}
-      </h3>
-      <p className="text-[10px] text-zinc-600 mb-4">
-        The next {AUTO_PREVIEW_DAYS} days after the schedule, as players will see them. It goes on like this forever. New agents or added days can change it.
-      </p>
-      <div className="flex flex-wrap gap-3">
-        {dates.map(date => {
-          const day = getSplashDay(date)
-          const agent = day && agents.find(a => a.id === day.agentId)
-          if (!day?.portrait || !agent) return null
-          return (
-            <div key={date} className="w-24 flex flex-col gap-1">
-              <div className="text-[9px] text-zinc-500">{fmtDate(date)}</div>
-              <div
-                className="w-24 h-24 rounded-lg border border-zinc-700/50"
-                style={{
-                  backgroundImage: `url("${day.portrait}")`,
-                  backgroundSize: `${SPLASH_ZOOM_LEVELS[0]}%`,
-                  backgroundPosition: `${day.x}% ${day.y}%`,
-                  backgroundRepeat: 'no-repeat',
-                }}
-              />
-              <div className="text-[10px] text-zinc-300 leading-tight">{agent.name}</div>
-              {isSkinPortrait(agent, day.portrait) && (
-                <div className="self-start rounded bg-yellow-500/85 px-1 text-[8px] font-bold text-black">SKIN</div>
-              )}
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
 // ── Portrait options: default + each named skin as its own entry ─────────────
 type PortraitOption = {
   agent: Agent
@@ -389,11 +350,9 @@ const PORTRAIT_OPTIONS = expandPortraitOptions()
 function AgentPicker({
   onPick,
   onClose,
-  usedPortraits,
 }: {
   onPick: (agentId: string, portrait: string) => void
   onClose: () => void
-  usedPortraits: Set<string>
 }) {
   const [search, setSearch] = useState('')
 
@@ -431,19 +390,16 @@ function AgentPicker({
 
         <div className="overflow-y-auto grid grid-cols-4 sm:grid-cols-6 gap-2 pr-1">
           {filtered.map(opt => {
-            const alreadyUsed = usedPortraits.has(opt.portrait)
             return (
               <button
                 key={opt.portrait}
                 type="button"
-                onClick={() => !alreadyUsed && onPick(opt.agent.id, opt.portrait)}
+                onClick={() => onPick(opt.agent.id, opt.portrait)}
                 title={opt.displayName}
                 className={`flex flex-col items-center gap-1 rounded-xl border p-2 transition-all ${
-                  alreadyUsed
-                    ? 'border-zinc-800 opacity-30 cursor-not-allowed'
-                    : opt.isSkin
-                      ? 'border-yellow-500/25 hover:border-yellow-400/70 hover:bg-yellow-950/10 cursor-pointer'
-                      : 'border-zinc-700/50 hover:border-yellow-400/60 hover:bg-yellow-950/10 cursor-pointer'
+                  opt.isSkin
+                    ? 'border-yellow-500/25 hover:border-yellow-400/70 hover:bg-yellow-950/10 cursor-pointer'
+                    : 'border-zinc-700/50 hover:border-yellow-400/60 hover:bg-yellow-950/10 cursor-pointer'
                 }`}
               >
                 <div className="relative w-12 aspect-[5/8] rounded-lg overflow-hidden bg-zinc-800 border border-zinc-700/40 shrink-0">
@@ -472,7 +428,10 @@ export default function SplashConfigurator() {
   const [config, setConfig] = useState<SplashConfig>({})
   const [ext, setExt] = useState<Record<string, string>>({})
   const [pendingRemove, setPendingRemove] = useState<Set<string>>(new Set())
-  const [showPicker, setShowPicker] = useState(false)
+  const [pickerDate, setPickerDate] = useState<string | null>(null)
+  // Days whose saved picture and zoom point were cleared. Kept separately: a
+  // day that is merely missing from `config` stays as it is in the file.
+  const [cleared, setCleared] = useState<string[]>([])
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'done' | 'error'>('idle')
   const [saveError, setSaveError] = useState('')
   const [baseDays, setBaseDays] = useState<ReturnType<typeof getUpcomingBaseDays>>([])
@@ -503,10 +462,17 @@ export default function SplashConfigurator() {
         // A local copy can outlive changes made to the file elsewhere (another
         // machine, a manual edit) — drop entries that no longer match the
         // agent scheduled on that day so they can't shadow the file's.
-        const local: SplashConfig = dropMismatchedSplash(
-          cfgStr ? JSON.parse(cfgStr) : {}, schedule, portraitsByAgent(agents), getEffectiveDate(),
+        // Agents changed here but not saved yet count as scheduled.
+        const overrideStr = canUseLocalStorage ? localStorage.getItem(SPLASH_AGENT_OVERRIDE_KEY) : null
+        const overrides: Record<string, string> = overrideStr ? JSON.parse(overrideStr) : {}
+        setAgentOverride(overrides)
+        const local: SplashConfig = cfgStr ? JSON.parse(cfgStr) : {}
+        const clearedDays: string[] = JSON.parse((canUseLocalStorage && localStorage.getItem(CLEARED_KEY)) || '[]')
+        setCleared(clearedDays)
+        for (const d of clearedDays) delete base[d]
+        const cfg: SplashConfig = dropMismatchedSplash(
+          { ...base, ...local }, { ...schedule, ...overrides }, portraitsByAgent(agents), getEffectiveDate(),
         )
-        const cfg: SplashConfig = { ...base, ...local }
         const rawExt: Record<string, string> = extStr ? JSON.parse(extStr) : {}
         const norm = contiguousExtLocal(rawExt, cfg)
         setConfig(norm.config)
@@ -520,9 +486,6 @@ export default function SplashConfigurator() {
         const removeArr: string[] = removeStr ? JSON.parse(removeStr) : []
         setPendingRemove(new Set(removeArr))
 
-        const overrideStr = canUseLocalStorage ? localStorage.getItem(SPLASH_AGENT_OVERRIDE_KEY) : null
-        setAgentOverride(overrideStr ? JSON.parse(overrideStr) : {})
-
         setBaseDays(getUpcomingBaseDays())
         setScheduleReady(true)
       } catch { /* ignore */ }
@@ -533,6 +496,11 @@ export default function SplashConfigurator() {
   function persistConfig(next: SplashConfig) {
     setConfig(next)
     if (isLocalOrigin()) localStorage.setItem(SPLASH_CONFIG_KEY, JSON.stringify(next))
+  }
+
+  function persistCleared(next: string[]) {
+    setCleared(next)
+    if (isLocalOrigin()) localStorage.setItem(CLEARED_KEY, JSON.stringify(next))
   }
 
   function persistExt(next: Record<string, string>) {
@@ -568,15 +536,22 @@ export default function SplashConfigurator() {
     persistPendingRemove(next)
   }
 
-  function pickPortraitFocus(dateStr: string, portrait: string, focusX: number, focusY: number) {
+  function pickPortraitFocus(dateStr: string, portrait: string, focusX: number, focusY: number, agent: Agent) {
     resetSaveBanner()
+    // Pin an automatic day to the agent the picture was chosen for.
+    if (schedule[dateStr] === undefined && ext[dateStr] === undefined) {
+      persistAgentOverride({ ...agentOverride, [dateStr]: agent.id })
+    }
+    persistCleared(cleared.filter(d => d !== dateStr))
     persistConfig({ ...config, [dateStr]: { portrait, focus: focusY, focusX } })
   }
 
   function clearDay(dateStr: string) {
     resetSaveBanner()
-    const { [dateStr]: _, ...rest } = config
+    const rest = { ...config }
+    delete rest[dateStr]
     persistConfig(rest)
+    persistCleared([...new Set([...cleared, dateStr])])
   }
 
   function removeExtDay(dateStr: string) {
@@ -591,23 +566,14 @@ export default function SplashConfigurator() {
     persistConfig(norm.config)
   }
 
-  function addAgent(agentId: string, portrait: string) {
+  // Puts another agent (and picture) on a day, scheduled or automatic.
+  function changeAgent(dateStr: string, agentId: string, portrait: string) {
     resetSaveBanner()
-    const today = new Date().toLocaleDateString('en-CA')
-    // Find the next real open date — filling a gap in schedule.json before
-    // continuing past the last already-scheduled day.
-    const existing = Object.keys(ext).sort()
-    let sentinel = existing[existing.length - 1] ?? today
-    do {
-      sentinel = addDays(sentinel, 1)
-    } while (schedule[sentinel] !== undefined || ext[sentinel] !== undefined)
-    const norm = contiguousExtLocal(
-      { ...ext, [sentinel]: agentId },
-      { ...config, [sentinel]: { portrait } },
-    )
-    persistExt(norm.ext)
-    persistConfig(norm.config)
-    setShowPicker(false)
+    if (ext[dateStr] !== undefined) persistExt({ ...ext, [dateStr]: agentId })
+    else persistAgentOverride({ ...agentOverride, [dateStr]: agentId })
+    persistConfig({ ...config, [dateStr]: { portrait } })
+    persistCleared(cleared.filter(d => d !== dateStr))
+    setPickerDate(null)
   }
 
   // Swaps which agent sits on two days — either side can be an already-
@@ -617,8 +583,8 @@ export default function SplashConfigurator() {
   // "save & deploy" runs, same as every other edit here.
   function swapDay(dateA: string, kindA: 'base' | 'ext', dateB: string, kindB: 'base' | 'ext') {
     resetSaveBanner()
-    const agentA = kindA === 'ext' ? ext[dateA] : (agentOverride[dateA] ?? schedule[dateA])
-    const agentB = kindB === 'ext' ? ext[dateB] : (agentOverride[dateB] ?? schedule[dateB])
+    const agentA = kindA === 'ext' ? ext[dateA] : (agentOverride[dateA] ?? agentIdOn(dateA))
+    const agentB = kindB === 'ext' ? ext[dateB] : (agentOverride[dateB] ?? agentIdOn(dateB))
 
     if (kindA === 'ext' && kindB === 'ext') {
       persistExt({ ...ext, [dateA]: agentB, [dateB]: agentA })
@@ -650,7 +616,7 @@ export default function SplashConfigurator() {
   // the same group.
   const allDaysByDate = [
     ...baseDays.flatMap(({ dateStr }) => {
-      const agentId = agentOverride[dateStr] ?? schedule[dateStr]
+      const agentId = agentOverride[dateStr] ?? agentIdOn(dateStr)
       return agents.find(a => a.id === agentId) ? [{ dateStr, kind: 'base' as const }] : []
     }),
     ...extDays.map(({ dateStr }) => ({ dateStr, kind: 'ext' as const })),
@@ -664,18 +630,7 @@ export default function SplashConfigurator() {
     }
   }
 
-  // A portrait counts as "used" if some extended day already shows it
-  // (its saved config portrait, or the agent's default when unconfigured).
-  const extUsedPortraits = new Set(
-    Object.entries(ext).flatMap(([dateStr, agentId]) => {
-      const saved = config[dateStr]?.portrait
-      if (saved) return [saved]
-      const agent = agents.find(a => a.id === agentId)
-      return agent?.splash_image ? [agent.splash_image] : []
-    })
-  )
-
-  const cardProps = { config, onPick: pickPortraitFocus, onClear: clearDay }
+  const cardProps = { config, onPick: pickPortraitFocus, onClear: clearDay, onChangeAgent: setPickerDate }
 
   if (!isDevAuth) {
     return (
@@ -702,6 +657,7 @@ export default function SplashConfigurator() {
   function clearAll() {
     resetSaveBanner()
     persistConfig({})
+    persistCleared([])
     persistExt({})
     persistPendingRemove(new Set())
     persistAgentOverride({})
@@ -722,11 +678,13 @@ export default function SplashConfigurator() {
           extSchedule: ext,
           removeDates: [...pendingRemove],
           agentOverride,
+          clearDates: cleared,
         }),
       })
       const data = await res.json()
       if (data.ok) {
         setSaveState('done')
+        persistCleared([])
         // These days are now baked into schedule.json itself — clearing them
         // locally stops the next save from resending an identical payload
         // (which makes `git commit` fail with "nothing to commit").
@@ -746,6 +704,7 @@ export default function SplashConfigurator() {
         // already in schedule.json, so drop them here too or the next save
         // appends them a second time.
         if (data.written) {
+          persistCleared([])
           persistExt({})
           persistPendingRemove(new Set())
           persistAgentOverride({})
@@ -794,13 +753,13 @@ export default function SplashConfigurator() {
         )}
       </div>
       <p className="text-[10px] text-zinc-700 mb-5">
-        Splash runs by itself, so nothing here is required. Click a portrait to choose it and its zoom point for that day.
+        The next {DAYS_SHOWN} days. Splash runs by itself, so nothing here is required. Click a portrait to choose it and its zoom point, or change the agent, then save &amp; deploy.
       </p>
 
       <div className="flex flex-col gap-3">
 
         {baseDays.map(({ dateStr, isToday }) => {
-          const agentId = agentOverride[dateStr] ?? schedule[dateStr]
+          const agentId = agentOverride[dateStr] ?? agentIdOn(dateStr)
           const agent = agents.find(a => a.id === agentId)
           if (!agent) return null
           const { prev, next } = neighborsOf(dateStr)
@@ -811,7 +770,7 @@ export default function SplashConfigurator() {
               agent={agent}
               isToday={isToday}
               pendingRemoval={pendingRemove.has(dateStr)}
-              onRemoveSchedule={toggleRemoveBaseDay}
+              onRemoveSchedule={schedule[dateStr] ? toggleRemoveBaseDay : undefined}
               onSwapPrev={prev ? () => swapDay(dateStr, 'base', prev.dateStr, prev.kind) : undefined}
               onSwapNext={next ? () => swapDay(dateStr, 'base', next.dateStr, next.kind) : undefined}
               {...cardProps}
@@ -835,24 +794,12 @@ export default function SplashConfigurator() {
           )
         })}
 
-        <button
-          type="button"
-          onClick={() => setShowPicker(true)}
-          className="mt-2 self-start flex items-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-zinc-600 text-zinc-400 text-sm hover:border-yellow-500/50 hover:text-yellow-400 transition-all duration-150"
-        >
-          <span className="text-base font-bold leading-none">+</span>
-          <span>Add day</span>
-        </button>
-
       </div>
 
-      <AutomaticDays from={addDays(allDaysByDate.at(-1)?.dateStr ?? getEffectiveDate(), 1)} />
-
-      {showPicker && (
+      {pickerDate && (
         <AgentPicker
-          onPick={addAgent}
-          onClose={() => setShowPicker(false)}
-          usedPortraits={extUsedPortraits}
+          onPick={(agentId, portrait) => changeAgent(pickerDate, agentId, portrait)}
+          onClose={() => setPickerDate(null)}
         />
       )}
 

@@ -43,6 +43,23 @@ export function contiguousExt(
   return { ext: nextExt, config: nextConfig }
 }
 
+// Gives every empty day between `from` and the last scheduled day the agent it
+// would get automatically. Without this, pinning one automatic day further
+// ahead would let compactFutureSchedule pull it forward to an earlier date.
+export function fillGaps(
+  schedule: Record<string, string>,
+  from: string,
+  pick: (date: string) => string | undefined,
+): Record<string, string> {
+  const result = { ...schedule }
+  const last = Object.keys(schedule).sort().at(-1) ?? from
+  for (let d = from; d < last; d = addDays(d, 1)) {
+    const id = result[d] ?? pick(d)
+    if (id) result[d] = id
+  }
+  return result
+}
+
 // Closes any gaps among a schedule's current-or-future days by packing them
 // onto consecutive calendar dates starting at `todayStr` — so removing a
 // day (e.g. deleting an agent from a scheduled day) shifts every later day
