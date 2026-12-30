@@ -63,6 +63,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run lint` | Run ESLint |
 | `npm test` | Run the Vitest suite |
 | `npm run splash-focus` | Find zoom points for portraits that don't have any yet. Runs automatically with `npm run dev` and builds |
+| `npm run splash-editor` | Move, add and remove zoom points by hand for both games, on http://localhost:3010. Save only writes the `splash-focus.json` files; commit and push them to publish |
 | `npm run freeze-picks` | Lock the classic/emoji/quote answers through tomorrow, using the data live on `main`. Runs automatically with `npm run dev` and the admin panel save; CI requires it on PRs that change agents or the schedule |
 
 No environment variables are needed to play the game. The maintainer-only dev tools (🔒 button) need `DEV_PASSWORD` in `.env.local`. Set any value there if you want to try them locally.
