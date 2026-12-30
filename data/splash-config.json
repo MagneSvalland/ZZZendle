@@ -880,14 +880,10 @@
     "focusX": 50
   },
   "2027-01-01": {
-    "portrait": "/images/agents/Agent_Trigger_Portrait.png",
-    "focus": 65,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Trigger_Portrait.png"
   },
   "2027-01-02": {
-    "portrait": "/images/agents/Agent_Soukaku_Portrait.png",
-    "focus": 81,
-    "focusX": 90
+    "portrait": "/images/agents/Agent_Soukaku_Portrait.png"
   },
   "2027-01-03": {
     "portrait": "/images/agents/Agent_Pan_Yinhu_Culinary_Jewel_Portrait.png",
@@ -900,19 +896,13 @@
     "focusX": 25
   },
   "2027-01-05": {
-    "portrait": "/images/agents/Agent_Sigrid_de_L'Azur_Portrait.png",
-    "focus": 54,
-    "focusX": 46
+    "portrait": "/images/agents/Agent_Sigrid_de_L'Azur_Portrait.png"
   },
   "2027-01-06": {
-    "portrait": "/images/agents/Agent_Burnice_White_Portrait.png",
-    "focus": 66,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Burnice_White_Portrait.png"
   },
   "2027-01-07": {
-    "portrait": "/images/agents/Agent_Cissia_Portrait.png",
-    "focus": 64,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Cissia_Portrait.png"
   },
   "2027-01-08": {
     "portrait": "/images/agents/Agent_Vivian_Banshee_Portrait.png",
@@ -930,9 +920,7 @@
     "focusX": 30
   },
   "2027-01-11": {
-    "portrait": "/images/agents/Agent_Remielle_Dan_HD_Portrait.png",
-    "focus": 50,
-    "focusX": 85
+    "portrait": "/images/agents/Agent_Remielle_Dan_HD_Portrait.png"
   },
   "2027-01-12": {
     "portrait": "/images/agents/Agent_Alice_Thymefield_Portrait.png",
@@ -970,9 +958,7 @@
     "focusX": 46
   },
   "2027-01-19": {
-    "portrait": "/images/agents/Agent_Dialyn_Portrait.png",
-    "focus": 55,
-    "focusX": 71
+    "portrait": "/images/agents/Agent_Dialyn_Portrait.png"
   },
   "2027-01-20": {
     "portrait": "/images/agents/Agent_Anton_Ivanov_Portrait.png",
@@ -985,9 +971,7 @@
     "focusX": 12
   },
   "2027-01-22": {
-    "portrait": "/images/agents/Agent_Ellen_Joe_On_Campus_Portrait.png",
-    "focus": 28,
-    "focusX": 25
+    "portrait": "/images/agents/Agent_Ellen_Joe_On_Campus_Portrait.png"
   },
   "2027-01-23": {
     "portrait": "/images/agents/Agent_Evelyn_Chevalier_Portrait.png",
@@ -995,9 +979,7 @@
     "focusX": 58
   },
   "2027-01-24": {
-    "portrait": "/images/agents/Agent_Von_Lycaon_Portrait.png",
-    "focus": 58,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Von_Lycaon_Portrait.png"
   },
   "2027-01-25": {
     "portrait": "/images/agents/Agent_Robin_Cosmic_Beat_Portrait.png",
@@ -1005,14 +987,10 @@
     "focusX": 52
   },
   "2027-01-26": {
-    "portrait": "/images/agents/Agent_Orphie_Magnusson_and_Magus_Portrait.png",
-    "focus": 25,
-    "focusX": 58
+    "portrait": "/images/agents/Agent_Orphie_Magnusson_and_Magus_Portrait.png"
   },
   "2027-01-27": {
-    "portrait": "/images/agents/Agent_Piper_Wheel_Portrait.png",
-    "focus": 31,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Piper_Wheel_Portrait.png"
   },
   "2027-01-28": {
     "portrait": "/images/agents/Agent_Aria_Portrait.png",
@@ -1025,14 +1003,10 @@
     "focusX": 18
   },
   "2027-01-30": {
-    "portrait": "/images/agents/Agent_Hoshimi_Miyabi_Portrait.png",
-    "focus": 90,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Hoshimi_Miyabi_Portrait.png"
   },
   "2027-01-31": {
-    "portrait": "/images/agents/Agent_Grace_Howard_Portrait.png",
-    "focus": 53,
-    "focusX": 38
+    "portrait": "/images/agents/Agent_Grace_Howard_Portrait.png"
   },
   "2027-02-01": {
     "portrait": "/images/agents/Agent_Ye_Shunguang_Portrait.png",
@@ -1040,9 +1014,7 @@
     "focusX": 50
   },
   "2027-02-02": {
-    "portrait": "/images/agents/Agent_Ukinami_Yuzuha_Portrait.png",
-    "focus": 55,
-    "focusX": 31
+    "portrait": "/images/agents/Agent_Ukinami_Yuzuha_Portrait.png"
   },
   "2027-02-03": {
     "portrait": "/images/agents/Agent_Lighter_Portrait.png",
@@ -1050,14 +1022,10 @@
     "focusX": 50
   },
   "2027-02-04": {
-    "portrait": "/images/agents/Agent_Alexandrina_Sebastiane_Portrait.png",
-    "focus": 40,
-    "focusX": 80
+    "portrait": "/images/agents/Agent_Alexandrina_Sebastiane_Portrait.png"
   },
   "2027-02-05": {
-    "portrait": "/images/agents/Agent_Severian_Lowell_Portrait.png",
-    "focus": 55,
-    "focusX": 25
+    "portrait": "/images/agents/Agent_Severian_Lowell_Portrait.png"
   },
   "2027-02-06": {
     "portrait": "/images/agents/Agent_Promeia_Portrait.png",
@@ -1070,19 +1038,13 @@
     "focusX": 50
   },
   "2027-02-08": {
-    "portrait": "/images/agents/Agent_Komano_Manato_Portrait.png",
-    "focus": 72,
-    "focusX": 88
+    "portrait": "/images/agents/Agent_Komano_Manato_Portrait.png"
   },
   "2027-02-09": {
-    "portrait": "/images/agents/Agent_Sunna_Portrait.png",
-    "focus": 58,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Sunna_Portrait.png"
   },
   "2027-02-10": {
-    "portrait": "/images/agents/Agent_Sunbringer_Lindverne_Moonlit_Promenade_Portrait.png",
-    "focus": 63,
-    "focusX": 82
+    "portrait": "/images/agents/Agent_Sunbringer_Lindverne_Moonlit_Promenade_Portrait.png"
   },
   "2027-02-11": {
     "portrait": "/images/agents/Agent_Velina_Airgid_Portrait.png",
@@ -1090,29 +1052,19 @@
     "focusX": 25
   },
   "2027-02-12": {
-    "portrait": "/images/agents/Agent_Starlight_-_Billy_Kid_Portrait.png",
-    "focus": 25,
-    "focusX": 90
+    "portrait": "/images/agents/Agent_Starlight_-_Billy_Kid_Portrait.png"
   },
   "2027-02-13": {
-    "portrait": "/images/agents/Agent_Qingyi_Portrait.png",
-    "focus": 62,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Qingyi_Portrait.png"
   },
   "2027-02-14": {
-    "portrait": "/images/agents/Agent_Nangong_Yu_Portrait.png",
-    "focus": 60,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Nangong_Yu_Portrait.png"
   },
   "2027-02-15": {
-    "portrait": "/images/agents/Agent_Billy_Kid_Portrait.png",
-    "focus": 52,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Billy_Kid_Portrait.png"
   },
   "2027-02-16": {
-    "portrait": "/images/agents/Agent_Luciana_de_Montefio_Portrait.png",
-    "focus": 52,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Luciana_de_Montefio_Portrait.png"
   },
   "2027-02-17": {
     "portrait": "/images/agents/Agent_Nekomiya_Mana_Portrait.png",
@@ -1125,9 +1077,7 @@
     "focusX": 35
   },
   "2027-02-19": {
-    "portrait": "/images/agents/Agent_Seed_Portrait.png",
-    "focus": 52,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Seed_Portrait.png"
   },
   "2027-02-20": {
     "portrait": "/images/agents/Agent_Ben_Bigger_Portrait.png",
@@ -1140,14 +1090,10 @@
     "focusX": 50
   },
   "2027-02-22": {
-    "portrait": "/images/agents/Agent_Ju_Fufu_Portrait.png",
-    "focus": 60,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Ju_Fufu_Portrait.png"
   },
   "2027-02-23": {
-    "portrait": "/images/agents/Agent_Pyrois_Portrait.png",
-    "focus": 47,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Pyrois_Portrait.png"
   },
   "2027-02-24": {
     "portrait": "/images/agents/Agent_Sunbringer_Eldreda_Portrait.png",
@@ -1155,14 +1101,10 @@
     "focusX": 61
   },
   "2027-02-25": {
-    "portrait": "/images/agents/Agent_Yixuan_Portrait.png",
-    "focus": 73,
-    "focusX": 50
+    "portrait": "/images/agents/Agent_Yixuan_Portrait.png"
   },
   "2027-02-26": {
-    "portrait": "/images/agents/Agent_Soukaku_Portrait.png",
-    "focus": 25,
-    "focusX": 79
+    "portrait": "/images/agents/Agent_Soukaku_Portrait.png"
   },
   "2027-02-27": {
     "portrait": "/images/agents/Agent_Pan_Yinhu_Portrait.png",

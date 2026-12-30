@@ -8,6 +8,7 @@ import { useDevAuth } from '@/contexts/DevAuthContext'
 import { addDays, contiguousExt, dropMismatchedSplash, portraitsByAgent, type SplashDayConfig, type SplashConfig } from '@/lib/scheduleLogic'
 import { SPLASH_ZOOM_LEVELS } from '@/lib/splashZoom'
 import { getEffectiveDate, isLocalOrigin } from '@/lib/date'
+import { getSplashView } from '@/lib/splashPlan'
 
 // Populated at runtime from /api/schedule-data (see the mount effect below)
 // instead of a static JSON import. A build-time import is baked into the
@@ -123,9 +124,12 @@ function DayCard({
   const portraits = allPortraits(agent)
   const saved = config[dateStr]
   const selectedPortrait = (saved?.portrait && portraits.includes(saved.portrait)) ? saved.portrait : null
-  const focusYPct = saved?.focus ?? defaultFocusFor(agent)
-  const focusXPct = saved?.focusX ?? DEFAULT_FOCUS_X
-  const previewSrc = selectedPortrait ?? portraits[0] ?? null
+  // Whatever isn't set by hand is what the game picks by itself that day.
+  const auto = getSplashView(agent, dateStr)
+  const manualFocus = saved?.focus != null
+  const focusYPct = manualFocus ? saved.focus! : auto.y
+  const focusXPct = manualFocus ? saved.focusX ?? DEFAULT_FOCUS_X : auto.x
+  const previewSrc = selectedPortrait ?? auto.portrait
   // Extended days (added via the picker) are locked to the single portrait you
   // picked — no switcher, so default and skins stay individual.
   const isExt = !!onRemove
@@ -199,7 +203,7 @@ function DayCard({
                   ✕ clear config
                 </button>
               ) : (
-                <span className="text-[9px] text-zinc-700 italic">auto-detect</span>
+                <span className="text-[9px] text-zinc-700 italic">automatic</span>
               )}
               {onRemove && (
                 <button onClick={() => onRemove(dateStr)} className="text-[9px] text-zinc-700 hover:text-red-400 transition-colors text-left">

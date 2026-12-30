@@ -5,6 +5,8 @@
 // vitest.config.ts), so each site only ships its own data.
 import { IS_WUWA } from './game'
 import type { Agent } from './types'
+import type { SplashConfig } from './scheduleLogic'
+import type { SplashFocus } from './splashPlan'
 import * as data from 'active-game-data'
 
 export type FrozenPicks = Record<string, { classic: string | null; emoji: string | null; quote: string | null }>
@@ -15,6 +17,8 @@ export const agents = data.agents as Agent[]
 export const schedule = data.schedule as Record<string, string>
 export const classicOverrides = data.classicOverrides as Record<string, string>
 export const dailyPicks = data.dailyPicks as FrozenPicks
+export const splashConfig = data.splashConfig as SplashConfig
+export const splashFocus = data.splashFocus as unknown as SplashFocus
 export const iconSprite = data.iconSprite as IconSprite
 
 /** Folder of the active game's data files, relative to the project root. */

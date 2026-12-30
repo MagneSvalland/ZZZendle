@@ -10,7 +10,8 @@ export function addDays(dateStr: string, n: number): string {
   return d.toLocaleDateString('en-CA')
 }
 
-export type SplashDayConfig = { portrait: string; focus: number; focusX?: number }
+/** Without `focus`, the picture's own zoom points are used (lib/splashPlan.ts). */
+export type SplashDayConfig = { portrait: string; focus?: number; focusX?: number }
 export type SplashConfig = Record<string, SplashDayConfig>
 export type DateMap = Record<string, string>
 
