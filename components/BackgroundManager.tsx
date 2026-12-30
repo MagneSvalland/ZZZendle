@@ -3,7 +3,7 @@
 import { storageKey } from '@/lib/game'
 import { useState, useEffect, useRef } from 'react'
 import { BACKGROUNDS, DEFAULT_KEY, backgroundVars } from '@/lib/backgrounds'
-import Snowfall from './Snowfall'
+import SeasonalEffect from './SeasonalEffect'
 import HideUiButton from './HideUiButton'
 
 const LS_KEY = storageKey('background')
@@ -96,7 +96,7 @@ export default function BackgroundManager() {
         >
           🖼 background
         </button>
-        <Snowfall />
+        <SeasonalEffect />
         <HideUiButton onHide={() => setOpen(false)} />
       </div>
     </div>

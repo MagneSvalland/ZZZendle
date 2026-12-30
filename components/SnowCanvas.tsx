@@ -1,73 +1,11 @@
 'use client'
 
-import { storageKey } from '@/lib/game'
-import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { createPortal } from 'react-dom'
-import { isSeasonActive } from '@/lib/season'
-
-const LS_KEY = storageKey('snow')
+import { useEffect, useRef } from 'react'
 
 type Flake = { x: number; y: number; r: number; speed: number; drift: number; phase: number; alpha: number }
 
-function readPref(): boolean | null {
-  try {
-    const v = localStorage.getItem(LS_KEY)
-    return v === 'on' ? true : v === 'off' ? false : null
-  } catch {
-    return null
-  }
-}
-
-function writePref(on: boolean) {
-  try { localStorage.setItem(LS_KEY, on ? 'on' : 'off') } catch {}
-}
-
-const listeners = new Set<() => void>()
-function subscribe(cb: () => void) {
-  listeners.add(cb)
-  return () => { listeners.delete(cb) }
-}
-function notify() {
-  listeners.forEach(cb => cb())
-}
-
-function getSnowState(): 'hidden' | 'on' | 'off' {
-  if (!isSeasonActive()) return 'hidden'
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  return (readPref() ?? !reduced) ? 'on' : 'off'
-}
-
-/**
- * December snowfall over the page background, plus its on/off toggle
- * (rendered next to the background picker). Off by default for visitors who
- * prefer reduced motion; the choice is remembered.
- */
-export default function Snowfall() {
-  // 'hidden' outside the season and during SSR, so the server markup never
-  // includes the toggle.
-  const state = useSyncExternalStore(subscribe, getSnowState, () => 'hidden' as const)
-  if (state === 'hidden') return null
-  const on = state === 'on'
-
-  return (
-    <>
-      {/* Portaled to <body>: the toggle sits inside the picker's fixed z-50
-          box, which would otherwise lift the snow above the page content. */}
-      {on && createPortal(<SnowCanvas />, document.body)}
-      <button
-        type="button"
-        onClick={() => { writePref(!on); notify() }}
-        title={on ? 'Turn snow off' : 'Turn snow on'}
-        aria-pressed={on}
-        className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 py-1.5 text-[10px] text-yellow-500/80 backdrop-blur-sm transition-colors hover:text-yellow-300"
-      >
-        ❄ snow {on ? 'on' : 'off'}
-      </button>
-    </>
-  )
-}
-
-function SnowCanvas() {
+/** December snowfall. Shown and toggled by SeasonalEffect. */
+export default function SnowCanvas() {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
